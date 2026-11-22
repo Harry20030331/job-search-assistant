@@ -23,14 +23,17 @@ def agent_environment() -> dict:
 
 
 def codex_executable() -> str | None:
-    return os.environ.get("CODEX_EXECUTABLE") or shutil.which("codex")
+    return os.environ.get("CODEX_EXECUTABLE", "").strip() or shutil.which("codex")
 
 
 def login_status() -> dict:
     executable = codex_executable()
     if not executable:
         return {"logged_in": False, "reason": "codex is not on PATH"}
-    result = subprocess.run([executable, "login", "status"], capture_output=True, text=True, encoding="utf-8", errors="replace", env=agent_environment(), timeout=20)
+    try:
+        result = subprocess.run([executable, "login", "status"], capture_output=True, text=True, encoding="utf-8", errors="replace", env=agent_environment(), timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        return {"logged_in": False, "reason": "Codex CLI could not start; check CODEX_EXECUTABLE and the CLI installation", "executable": executable}
     # Don't retain auth details in a public preflight report.
     return {"logged_in": result.returncode == 0, "reason": "CLI authentication available" if result.returncode == 0 else "Run codex login in your terminal", "executable": executable}
 
@@ -43,12 +46,19 @@ def stop_owned_process(process: subprocess.Popen) -> None:
 
 
 def invoke(workspace: Path, prompt: str, schema_path: Path, destination: Path, settings: dict, *, smoke=False, google_network=False) -> dict:
+    destination.mkdir(parents=True, exist_ok=True)
+    def unavailable(code, error):
+        manifest = {"status": "access_blocked", "error_code": code, "error": error,
+                    "usage": {}, "shell_command_count": 0, "model": settings["agent_model"]}
+        write_json(destination / "invocation.json", manifest)
+        return manifest
     executable = codex_executable()
     if not executable:
-        return {"status": "access_blocked", "error": "codex executable not found"}
-    destination.mkdir(parents=True, exist_ok=True)
+        return unavailable("cli_not_found", "Codex executable not found; install the CLI or set CODEX_EXECUTABLE")
     final_path = destination / "final.json"
     command = [executable, "exec", "--model", settings["agent_model"], "-c", 'model_reasoning_effort="' + settings["agent_reasoning_effort"] + '"', "-c", "features.apps=false", "-c", "features.plugins=false", "-c", "features.multi_agent=false", "--json", "--ephemeral", "--ignore-user-config"]
+    if smoke:
+        command.extend(["-c", "features.shell_tool=false"])
     # ignore-user-config also drops the native sandbox selection. Preserve the
     # configured safe Windows backend explicitly instead of disabling isolation.
     if os.name == "nt":
@@ -59,9 +69,20 @@ def invoke(workspace: Path, prompt: str, schema_path: Path, destination: Path, s
         command.extend(["-c", "sandbox_workspace_write.network_access=true"])
     command.extend(["--sandbox", "read-only"] if smoke else ["--approve-for-me"])
     command.extend(["--skip-git-repo-check", "--cd", str(workspace), "--output-schema", str(schema_path), "-o", str(final_path), "-"])
-    version = subprocess.run([executable, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", env=agent_environment(), timeout=20).stdout.strip()
+    try:
+        version_probe = subprocess.run([executable, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", env=agent_environment(), timeout=20)
+        if version_probe.returncode:
+            return unavailable("cli_unavailable", "Codex CLI version check failed; check the CLI installation")
+        version = version_probe.stdout.strip()
+    except subprocess.TimeoutExpired:
+        return unavailable("cli_timeout", "Codex CLI did not respond to its version check")
+    except OSError:
+        return unavailable("cli_unavailable", "Codex CLI could not start; check CODEX_EXECUTABLE and the CLI installation")
     started = time.monotonic()
-    process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=agent_environment(), text=True, encoding="utf-8", errors="replace")
+    try:
+        process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=agent_environment(), text=True, encoding="utf-8", errors="replace")
+    except OSError:
+        return unavailable("cli_unavailable", "Codex CLI invocation could not start; check the CLI installation")
     lines: queue.Queue = queue.Queue()
 
     def pump(stream, name):
@@ -74,8 +95,17 @@ def invoke(workspace: Path, prompt: str, schema_path: Path, destination: Path, s
     threads = [threading.Thread(target=pump, args=(process.stdout, "stdout"), daemon=True), threading.Thread(target=pump, args=(process.stderr, "stderr"), daemon=True)]
     for thread in threads:
         thread.start()
-    process.stdin.write(prompt)
-    process.stdin.close()
+    try:
+        process.stdin.write(prompt)
+    except BrokenPipeError:
+        # A rejected model/schema can exit before consuming a large inline request.
+        # Still drain its actual event/error streams and record the failed attempt.
+        pass
+    finally:
+        try:
+            process.stdin.close()
+        except BrokenPipeError:
+            pass
     ended = set()
     command_ids = set()
     usage = {}

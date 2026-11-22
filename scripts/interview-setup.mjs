@@ -28,4 +28,5 @@ if(!args.length){
 }
 const status=await probeInterviewPython();
 console.log(JSON.stringify({interview_runtime:status.coreReady?'ready':'unavailable',google_libraries:status.googleReady,python_version:status.version,missing:status.missing,account_connected:'not_checked',model_login:'not_checked'}));
-if(!status.coreReady||!status.googleReady){console.error('Run npm run interview:setup. If INTERVIEW_PYTHON is set, it must identify a configured Python 3.12 environment.');process.exitCode=1}
+if(!status.coreReady){console.error('Run npm run interview:setup. If INTERVIEW_PYTHON is set, it must identify a configured Python 3.12 environment.');process.exitCode=1}
+else if(!status.googleReady)console.error('Practice is ready. Google libraries are optional and are required only for Google integration; npm run interview:setup installs them.');

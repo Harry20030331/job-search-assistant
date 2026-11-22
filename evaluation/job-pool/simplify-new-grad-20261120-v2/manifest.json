@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "memory-sourced-job-pool-manifest-v1",
+  "capturedAtUtc": "2026-11-21T03:55:16.364443+00:00",
+  "source": {
+    "repository": "https://github.com/SimplifyJobs/New-Grad-Positions",
+    "commit": "9538cdae1be93fe38f3e9781967580f417fc176f",
+    "path": "README.md",
+    "permalink": "https://github.com/SimplifyJobs/New-Grad-Positions/blob/9538cdae1be93fe38f3e9781967580f417fc176f/README.md",
+    "sha256": "a9ba29b35760a7bf5b04e6dc3a609cc17ddf56e3d60d6fa5a12cd76781990312"
+  },
+  "jobCount": 200,
+  "selectionAudit": {
+    "parsedRows": 2588,
+    "eligibleUniqueRows": 444,
+    "availableByCategory": {
+      "software-engineering": 329,
+      "product-management": 19,
+      "data-science-ai-ml": 96
+    },
+    "excluded": {
+      "internship_title": 2,
+      "explicit_senior_title": 4,
+      "source_marked_closed": 2001,
+      "no_direct_application_link": 1,
+      "outside_candidate_role_families": 136
+    },
+    "selectedByCategory": {
+      "product-management": 19,
+      "data-science-ai-ml": 50,
+      "software-engineering": 131
+    },
+    "distinctEmployers": 172,
+    "maximumPerEmployer": 3,
+    "companyCap": 3,
+    "selection": "Deterministic category targets, company round-robin in source order; source-wide geography retained."
+  },
+  "files": [
+    {
+      "filename": "jobs.json",
+      "sha256": "60334d43e452b63e4877f3c556f4e61bda853162401ffd6279cdcbd4f135d5a7"
+    },
+    {
+      "filename": "source-readme.md",
+      "sha256": "a9ba29b35760a7bf5b04e6dc3a609cc17ddf56e3d60d6fa5a12cd76781990312"
+    }
+  ],
+  "limits": [
+    "Employer pages are not verified.",
+    "Unknown facts remain null.",
+    "This source pool is not a fictional simulator case; explicit authored overlays are required before case use."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "employer-browser-evidence-v1",
+  "jobId": "SJNG-F167E30B3814",
+  "requestedUrl": "https://jobs.ashbyhq.com/brainco/c1788246-305f-4e4f-8b03-8444c76a466e/application?embed=true&utm_source=Simplify&ref=Simplify",
+  "finalUrl": "https://jobs.ashbyhq.com/brainco/c1788246-305f-4e4f-8b03-8444c76a466e?embed=true&utm_source=Simplify&ref=Simplify",
+  "text": "All Jobs\nAI Product Engineer, 2027 New Grad\nLocation\n\nSan Francisco Bay Area\n\nEmployment Type\n\nFull time\n\nLocation Type\n\nHybrid\n\nDepartment\n\nEngineering\n\nOverview\nApplication\nOur Mission\n\nRebuild how the world works, to make institutions work better for the people they serve.\n\nAbout Brain Co.\n\nBrain Co. builds AI-native operating systems for large, regulated institutions. Each system is built for a specific industry, powered by agents that push real workflows forward. Underneath it all is Atlas, our proprietary platform that keeps customers in control, secure by design, and never locked into one model.\n\nWhy Now\n\nBrain Co. is entering its next phase of production deployments on a national scale with an elite team built from Palantir, Google, Meta, and Nvidia, and a growing footprint across government, insurance, health, and financial services.\n\nJoining now means shaping both the company and a new category of applied AI. Every project here ships to production and is expected to create measurable customer value and impact.\n\nYou'll work alongside exceptional peers on some of the hardest problems in applied AI. It\u2019s the kind of work you'll still be proud of in ten years from now.\n\nAbout the Role\n\nAs an AI Product Engineer, you will work closely with cross-functional teams and leaders to design, build, and deploy AI-powered software that solves real-world problems. This is a highly hands-on role with ownership across the full product lifecycle, from understanding customer needs to shipping production-grade AI applications.\n\nYou\u2019ll contribute directly to live projects used by governments, healthcare systems, and industrial partners, turning cutting-edge AI into reliable, scalable products.\n\nIn This Role, You Will:\n\nBuild & Ship Real Products: Design and develop AI-powered features across front-end, back-end, and data workflows. Prototype and ship internal tools and customer-facing applications using modern web technologies\n\nTranslate Problems into Products: Work with product managers and other engineers to turn customer problems into clear product requirements and integrate AI models into real-world software systems\n\nOptimize & Improve: Improve the performance, reliability, and usability of deployed applications. Analyze data, evaluate AI outputs, and iterate based on real customer feedback\n\nMake a Real Impact: Own work that modernizes government workflows, improves healthcare outcomes, or optimizes critical infrastructure. See your work deployed and used by real users\u2014not just internal demos\n\nYou Will Thrive If You:\n\nExpect to complete a bachelor\u2019s or master\u2019s degree in Computer Science, Engineering, Machine Learning, Data Science, or a related field in Spring 2027.\n\nHave strong software development fundamentals demonstrated through internships, research, substantial coursework, or personal projects.\n\nCan build software using several of Python, TypeScript, React, REST APIs, SQL, and cloud platforms\n\nUnderstand the fundamentals of AI systems and product thinking, and are excited by real-world machine learning applications\n\nEnjoy solving ambiguous problems and learning quickly in fast-paced environments\n\nCommunicate clearly, collaborate well, and take ownership of your work\n\nAre excited to work directly on impactful problems rather than purely theoretical projects\n\nJob Details & Benefits\n\nEligibility: Completing a bachelor\u2019s degree in Spring 2027.\n\nCompetitive full-time compensation and benefits\n\nSupport and feedback from experienced engineers, researchers, and product leaders\n\nOpportunity to work on real production systems used globally\n\nMeaningful ownership from day one, with room to grow alongside the team\n\nDaily lunches (if onsite)\n\nApply for this Job\nPowered by\u00a0",
+  "title": "AI Product Engineer, 2027 New Grad @ Brain Co.",
+  "status": "rendered",
+  "headings": [
+    "AI Product Engineer, 2027 New Grad",
+    "Location",
+    "Employment Type",
+    "Location Type",
+    "Department",
+    "Our Mission",
+    "About Brain Co.",
+    "Why Now",
+    "About the Role",
+    "In This Role, You Will:",
+    "You Will Thrive If You:",
+    "Job Details & Benefits"
+  ],
+  "capturedAtUtc": "2026-11-21T03:23:59.567Z",
+  "executor": "Codex in-app Browser",
+  "textSha256": "23b6678a88ef312ccb6264147830a6816cb8ced91e15122bcc974c4ef4bd5c92"
+}

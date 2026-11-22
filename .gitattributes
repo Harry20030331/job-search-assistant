@@ -1,4 +1,16 @@
 *.pdf binary
+# Research manifests fingerprint exact fixture bytes, including original whitespace.
+evaluation/job-pool/** -text -whitespace
+evaluation/cases/maya/** -text -whitespace
+evaluation/cases/noah/** -text -whitespace
+evaluation/cases/lina/** -text -whitespace
+evaluation/cases/owen/** -text -whitespace
+evaluation/cases/iris/** -text -whitespace
+evaluation/cases/ravi/** -text -whitespace
+evaluation/cases/zoe/** -text -whitespace
+evaluation/cases/eli/** -text -whitespace
+evaluation/cases/ada/** -text -whitespace
+evaluation/cases/sam/** -text -whitespace
 # The frozen UI manifest hashes LF bytes on every checkout.
 src/review/reviewViews.ts text eol=lf
 src/review/statusView.ts text eol=lf
@@ -8,3 +20,18 @@ src/workbench/views.ts text eol=lf
 src/interview/browserActions.ts text eol=lf
 src/review/workflowViews.ts text eol=lf
 src/review/applicationStyles.ts text eol=lf
+src/workbench/profileView.ts text eol=lf
+src/workbench/start.ts text eol=lf
+src/workbench/interviewRequests.ts text eol=lf
+src/workbench/intakeView.ts text eol=lf
+src/workbench/searchRefreshView.ts text eol=lf
+src/workbench/designSystem.ts text eol=lf
+src/workbench/assets.ts text eol=lf
+src/review/statusLayout.ts text eol=lf
+src/workbench/profileStore.ts text eol=lf
+src/workbench/intakeRequests.ts text eol=lf
+src/workbench/workspaceTheme.ts text eol=lf
+src/workbench/assets/careeros-mark.svg text eol=lf
+src/workbench/exampleSnapshot.ts text eol=lf
+src/workbench/exampleWorkflow.ts text eol=lf
+src/workbench/exampleResumeBindings.ts text eol=lf

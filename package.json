@@ -60,6 +60,8 @@
     "example:shortlist": "tsx src/cli/exampleLoadCli.ts --snapshot shortlist",
     "example:review": "tsx src/cli/exampleLoadCli.ts --snapshot review",
     "session": "tsx src/cli/sessionMemoryCli.ts",
+    "memory:pilot": "tsx src/cli/memoryPilotCli.ts",
+    "memory:eval": "tsx src/cli/memoryEvalCli.ts",
     "start": "tsx src/cli/startCli.ts",
     "search:request": "tsx src/cli/searchRequestCli.ts",
     "interview:request": "tsx src/cli/interviewRequestCli.ts",

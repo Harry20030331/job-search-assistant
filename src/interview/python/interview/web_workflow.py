@@ -5,12 +5,13 @@ import argparse
 import json
 import tempfile
 import threading
+import traceback
 import uuid
 from pathlib import Path
 
 from interview.context_preparation import current_context, current_policy
 from interview.preparation import context_fingerprint, schema
-from interview.storage import Store, canonical, digest
+from interview.storage import Store, canonical, digest, write_json
 from interview.practice_jobs import HEARTBEAT_SECONDS, expired, job_scope, now, public_job, renew
 
 
@@ -88,17 +89,33 @@ def run(store, job_id, runner=None):
                 break  # Failure to renew must never revive an expired attempt.
     worker = threading.Thread(target=heartbeat, daemon=True)
     worker.start()
+    failure_code = "generation_failed"
+    output = None
     try:
         output = Path(tempfile.mkdtemp(prefix="interview-practice-")) / "generation"
         with store.connect() as db:
             db.execute("UPDATE web_practice_jobs SET output_path=? WHERE job_id=?", (str(output), job_id))
         if runner is None:
+            from functools import partial
             from interview.context_preparation_flow import run_node
-            runner = run_node
+            from interview.settings import load_practice_settings
+            runner = partial(run_node, settings=load_practice_settings())
         with job_scope(store, job_id):
-            runner(store.workspace, output, approval_id=row["approval_id"], material_format="simulation-v2", direct_questions=True)
-    except Exception:
-        pass  # Keep diagnostics private and preserve a pack already committed.
+            result = runner(store.workspace, output, approval_id=row["approval_id"], material_format="simulation-v2", direct_questions=True)
+        if isinstance(result, dict):
+            if result.get("status") in {"access_blocked", "environment_error", "agent_error"}:
+                failure_code = "generation_unavailable"
+            write_json(output / "worker-result.json", {key: result[key] for key in ("status", "error", "questions", "invocation") if key in result})
+    except Exception as error:
+        # The UI gets only an allowlisted code; retain the actual cause privately,
+        # including failures before run_node creates its usual result.json.
+        if isinstance(error, (OSError, ImportError)):
+            failure_code = "generation_unavailable"
+        if output is not None:
+            try:
+                write_json(output / "worker-error.json", {"exception_type": type(error).__name__, "error": str(error), "traceback": traceback.format_exc()})
+            except OSError:
+                pass  # Diagnostic failure must never reverse a committed pack.
     finally:
         stopped.set()
         worker.join(timeout=11)
@@ -106,7 +123,7 @@ def run(store, job_id, runner=None):
         db.execute("BEGIN IMMEDIATE")
         current = db.execute("SELECT * FROM web_practice_jobs WHERE job_id=?", (job_id,)).fetchone()
         if current["status"] == "running":
-            error = "generation_interrupted" if expired(current) else "generation_failed"
+            error = "generation_interrupted" if expired(current) else failure_code
             db.execute("UPDATE web_practice_jobs SET status='failed',updated_at=?,error_code=? WHERE job_id=?", (now(), error, job_id))
         result = public_job(db.execute("SELECT * FROM web_practice_jobs WHERE job_id=?", (job_id,)).fetchone())
     return result

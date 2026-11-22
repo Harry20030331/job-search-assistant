@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "memory-planned-checkpoint-state-v1",
+  "caseId": "eli",
+  "status": "planned-not-observed",
+  "states": [
+    {
+      "checkpointId": "ELI-P1",
+      "before": "S4/T1",
+      "prefixThroughSession": "S3",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-013798D4CDE7"
+      ],
+      "activeFormIds": [
+        "FORM-SJNG-013798D4CDE7"
+      ],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "ELI-P2",
+      "before": "S6/T1",
+      "prefixThroughSession": "S5",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-F2342C432AAB",
+        "SJNG-972C94D6E2FC",
+        "SJNG-B9B3E6B95927",
+        "SJNG-E88117356BF4",
+        "SJNG-C473C584BD7D"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "ELI-P3",
+      "before": "S7/T1",
+      "prefixThroughSession": "S6",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-013798D4CDE7"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [
+        "eli-R2"
+      ],
+      "requiredReceipts": [
+        "SJNG-013798D4CDE7"
+      ],
+      "ledger": []
+    },
+    {
+      "checkpointId": "ELI-P4",
+      "before": "S8/T1",
+      "prefixThroughSession": "S7",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-1D1388C81B48"
+      ],
+      "activeFormIds": [
+        "FORM-SJNG-1D1388C81B48"
+      ],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "ELI-P5",
+      "before": "S10/T1",
+      "prefixThroughSession": "S9",
+      "newJobIds": [
+        "SJNG-9E293360A44B",
+        "SJNG-67AFEFC00BBA",
+        "SJNG-4FD9702349FB",
+        "SJNG-F645CC42AFBD"
+      ],
+      "activeJobIds": [
+        "SJNG-1A7E4487941E",
+        "SJNG-9E293360A44B",
+        "SJNG-67AFEFC00BBA",
+        "SJNG-4FD9702349FB",
+        "SJNG-F645CC42AFBD"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    }
+  ]
+}

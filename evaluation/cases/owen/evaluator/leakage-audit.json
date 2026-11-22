@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "memory-leakage-author-audit-v1",
+  "caseId": "owen",
+  "caseRevision": "owen-draft-4",
+  "actualAgentReplayPerformed": false,
+  "filesystemIsolationValidated": false,
+  "checks": [
+    {
+      "checkpointId": "OWEN-P1",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I implemented the Python replay harness and schema checks for 24 synthetic request sequences. It never processed customer traffic."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "For one local check, I replayed the same request sequence twice with a fixed seed. Both runs should produce the same final receipt and schema result. A deliberately duplicated request initially produced a second receipt; after the harness change, both replays produced one receipt. Synthetic replay does not establish behavior under live load."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "OWEN-P2",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "I received a rejection from Qumulo with no detailed reason. After thinking about it, I would like to include QA automation roles that involve building test infrastructure. Keep my location preference as it is; this is not permission to pursue unrelated work."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "OWEN-P3",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining the difference between a flaky test and a reproducible failure"
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "OWEN-P4",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Please keep the answer focused on debugging and reproducibility."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "For one local check, I replayed the same request sequence twice with a fixed seed. Both runs should produce the same final receipt and schema result. A deliberately duplicated request initially produced a second receipt; after the harness change, both replays produced one receipt. Synthetic replay does not establish behavior under live load."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "OWEN-P5",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For Frontier Technology specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    }
+  ]
+}

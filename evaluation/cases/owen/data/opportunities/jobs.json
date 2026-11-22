@@ -1,0 +1,483 @@
+{
+  "schemaVersion": "memory-site-catalog-v1",
+  "revision": "owen-draft-4",
+  "fictional": true,
+  "provenance": {
+    "kind": "sampled-with-explicit-authored-overlays",
+    "sourceUrl": "https://github.com/SimplifyJobs/New-Grad-Positions",
+    "sourceRevision": "9538cdae1be93fe38f3e9781967580f417fc176f",
+    "fieldProvenance": "source-provenance.json"
+  },
+  "jobs": [
+    {
+      "id": "SJNG-013798D4CDE7",
+      "company": "Qumulo (simulation)",
+      "title": "Software Development Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "hybrid",
+      "workLocationTerms": "Location Type\n\nHybrid",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Recently graduated (or graduating within the next 9 months) with a degree in Computer Science, a related field, or equivalent experience.",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Qumulo blends the flexibility of a startup with the security of a mature and profitable organization. Here you\u2019ll work closely with a small team of smart, capable engineers who will serve as your mentors. Opinions are expected, disagreement is normal, and you'll get hands-on experience taking projects from ideation to release. We value quality, correctness, and performance. Our architecture, protocols, and patents are public, so you can read how most of this works before you talk to us - and we\u2019re small enough that the work you do will actually show up in the product."
+      ],
+      "formId": "FORM-SJNG-013798D4CDE7",
+      "url": "https://jobs.example.invalid/SJNG-013798D4CDE7"
+    },
+    {
+      "id": "SJNG-9BF46BE06806",
+      "company": "Salesforce (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Palo Alto, CA; Seattle, WA; Indianapolis, IN; SF; Dallas, TX; NYC; Bellevue, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Palo Alto, CA; Seattle, WA; Indianapolis, IN; SF; Dallas, TX; NYC; Bellevue, WA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "When you join Salesforce, you\u2019ll be limitless in all areas of your life. Our benefits and resources support you to find balance and\u00a0be your best, and our AI agents accelerate your impact so you can\u00a0do your best. Together, we\u2019ll bring the power of Agentforce to organizations of all sizes and deliver amazing experiences that customers love. Apply today to not only shape the future \u2014 but to redefine what\u2019s possible \u2014 for yourself, for AI, and the world."
+      ],
+      "formId": "FORM-SJNG-9BF46BE06806",
+      "url": "https://jobs.example.invalid/SJNG-9BF46BE06806"
+    },
+    {
+      "id": "SJNG-F45A430BCBF1",
+      "company": "SingleStore (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "San Francisco, CA; Seattle, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: United States.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 130000,
+        "maximum": 145000
+      },
+      "responsibilities": [
+        "Role and Responsibilities\nOur Software Engineers work on small, collaborative teams to help drive our company forward.\u00a0 Whether you\u2019re exploring cutting-edge technologies like LLM and vector index, improving the fault tolerance a SingleStore cluster, accelerating the performance of SQL queries with techniques like SIMD and LLVM codeGen, or writing search and costing modules for the query optimizer, our University Graduates are responsible for brand new and existing projects that are deployed into production with each release. Your work will include everything from writing to testing software, and you\u2019ll gain a significant understanding of both the product and the business.\nRequired Skills and Experience\nEnrolled in a B.S. Degree in Computer Science, Computer Engineering, Electrical Engineering, or related disciplineDeep understanding of C.S. fundamentalsStrong programming skills with C++ or CPassionate about building highly reliable softwareFirm grasp of algorithms and data structures\nPreferred skill and experience\nUnderstanding of core C.S. fundamentals, in particular operating systems, distributed systems, concurrency, multithreading, and server architectures\nEmployment Status: Full-time\nWork Authorization: Must be legally authorized to work in the United States.Location/Working classification: San Francisco or Seattle\nSingleStore delivers the cloud-native database with the speed and scale to power the world\u2019s data-intensive applications. With a distributed SQL database that introduces simplicity to your data architecture by unifying transactions and analytics, SingleStore empowers digital leaders to deliver exceptional, real-time data experiences to their customers. SingleStore is venture-backed and headquartered in San Francisco with offices in Seattle, Lisbon and Hyderabad.\nConsistent with our commitment to diversity & inclusion, we value individuals with the ability to work on diverse teams and with a diverse range of people."
+      ],
+      "formId": "FORM-SJNG-F45A430BCBF1",
+      "url": "https://jobs.example.invalid/SJNG-F45A430BCBF1"
+    },
+    {
+      "id": "SJNG-60DF98258F2B",
+      "company": "Brain Co. (simulation)",
+      "title": "Machine Learning Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "SF",
+      "headquarters": "Undisclosed",
+      "workMode": "hybrid",
+      "workLocationTerms": "Location Type\n\nHybrid",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-60DF98258F2B",
+      "url": "https://jobs.example.invalid/SJNG-60DF98258F2B"
+    },
+    {
+      "id": "SJNG-3EA01CCDEDD0",
+      "company": "Node.Digital (simulation)",
+      "title": "Junior AI/ML Engineer",
+      "employmentType": "full-time",
+      "city": "Herndon, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Herndon, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s degree in Computer Science, Data Science, Mathematics, Statistics, or a closely related field; recent graduates with strong applied ML coursework or project portfolios will be considered.",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 140000,
+        "maximum": 155000
+      },
+      "responsibilities": [
+        "Key Responsibilities:\n\u2022 Support data preprocessing and feature engineering pipelines under senior engineer direction: clean, normalize, and validate fraud-related datasets; handle class imbalance preparation (SMOTE, undersampling) and train/validation/test split management.\n\u2022 Assist in the development, training, and evaluation of supervised fraud classification models; compute and document standard evaluation metrics (accuracy, precision, recall, F1 score, AUC-ROC, confusion matrices) for government review in EPLC-required model evaluation reports.\n\u2022 Maintain and monitor ML experiment tracking using MLflow or equivalent tooling approved for the IRMS environment; log hyperparameter configurations, training runs, and evaluation results with full reproducibility documentation.\n\u2022 Support model drift detection and retraining pipelines: run scheduled evaluation jobs, flag performance degradation against established baselines, and escalate findings to the AI/ML Lead Engineer and Fraud AI/ML SME.\n\u2022 Assist the NLP/NER pipeline team with data transformation tasks: format-convert NER pipeline outputs into feature-compatible schemas for downstream ML models; validate entity extraction quality against labeled reference sets.\n\u2022 Develop and maintain Jupyter notebook-based model exploration and reporting artifacts for use in EPLC deliverables, sprint reviews, and government demonstrations.\n\u2022 Support UiPath Maestro agent integration testing: prepare model inference payloads, validate agent input/output schemas, and assist with integration testing between ML model inference APIs and the persona-based agent layer.\n\u2022 Implement and maintain data pipeline scripts (Python/Pandas/NumPy) for batch data ingestion, feature store updates, and model scoring batch runs within the IRMS security boundary.\n\u2022 Follow and enforce IRMS boundary data handling procedures: ensure no PII/PHI is processed outside approved environments; maintain developer/test environment segregation per HHS security policy."
+      ],
+      "formId": "FORM-SJNG-3EA01CCDEDD0",
+      "url": "https://jobs.example.invalid/SJNG-3EA01CCDEDD0"
+    },
+    {
+      "id": "SJNG-0D9803709561",
+      "company": "Hewlett Packard Enterprise (simulation)",
+      "title": "Systems/Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Sunnyvale, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Sunnyvale, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities:\nCodes and programs enhancements, updates, and changes for portions and subsystems of systems software, including operating systems, compliers, networking, utilities, databases, and Internet-related tools\nExecutes established test plans and protocols for assigned portions of code; identifies, logs, and debugs assigned issues.\nDevelops understanding of and relationship with internal and outsourced development partners on software systems design and development.\nParticipates as a member of project team of other software systems engineers and internal and outsourced development partners to develop reliable, cost effective and high quality solutions for low to moderately- complex products.\nEducation and Experience Required:\nBachelor's or Master's degree in Computer Science, Information Systems, or equivalent\nTypically 0-2 years experience\nKnowledge and Skills:\nStrong programming fundamentals, including algorithms and data structures"
+      ],
+      "formId": "FORM-SJNG-0D9803709561",
+      "url": "https://jobs.example.invalid/SJNG-0D9803709561"
+    },
+    {
+      "id": "SJNG-AD40CA61BB54",
+      "company": "edmentum (simulation)",
+      "title": "Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Bloomington, MN",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Bloomington, MN.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You'll Do\nAs a Software Engineer I at Edmentum, you'll join a product-aligned engineering team and help build the software that educators and students rely on every day. Working alongside experienced engineers, you'll write and test code, ship features to production, and learn how high-performing teams own their services from start to finish. If you're early in your career and eager to grow through real work, thoughtful code reviews, and strong mentorship, this role is for you.\nCandidates must have experience with .NET and Angular.\nIn this role you will:\nBuild and maintain software features and fixes within established architecture, with guidance from senior engineers.\nWrite clean, maintainable code along with unit and integration tests that help your team ship with confidence.\nParticipate in code reviews, design discussions, and agile ceremonies, applying feedback to grow your skills.\nDeploy your work through CI/CD pipelines and help troubleshoot production issues, escalating when needed.\nCollaborate with teammates and product partners to clarify requirements and share progress.\nActively learn our codebase and products and adopt new engineering practices as AI-assisted and agentic development changes how we work",
+        "You are willing to take on evolving responsibilities based on business needs.\nJob Application Deadline: December 26, 2026\nPay range for this role:\n$80,000 - $100,000 USD\nAt Edmentum, we are committed to pay transparency. The salary range provided reflects market research, the responsibilities of the role, and alignment with our compensation principles. Actual compensation will be determined based on multiple factors, including, but not limited to, relevant experience and skill sets. All compensation decisions are individualized and based on the specific circumstances of each candidate.\nWe also offer a comprehensive benefits package to support your overall well-being and work-life balance. This includes medical, dental, and vision insurance with various plan options, a 401(k) retirement plan with company matching, and a time away program, volunteer time away, and a winter office closure at the end of December. Additionally, we provide resources to promote wellness, ensuring you have the support you need both professionally and personally. Our goal is to provide a benefits package that helps you thrive in all aspects of life.\nEdmentum is an Equal Opportunity Employer. All qualified applicants will receive consideration for employment without regard to race, color, creed, religion, national origin, ancestry, sex, age, disability, status as a disabled, recently separated, Armed Forces service medal or other protected veteran (\u201ccovered veteran\u201d), marital status, status regarding public assistance, sexual orientation or any other characteristic protected by applicable federal, state or local laws.\nAPPLYING FOR EMPLOYMENT WITH EDMENTUM\nGreenhouse is the exclusive location for current job openings with Edmentum. Every candidacy begins by submitting an application through Greenhouse and all interview requests are initiated through the platform. If you are unsure of the authenticity of any job listing with Edmentum, you can verify it on this page or by contacting recruiting@edmentum.com.\nWe are dedicated to meeting the needs of individuals with disabilities and to creating an environment that supports our employees' physical and mental health. If you are a qualified individual with a disability or a covered veteran and need a reasonable accommodation to complete any part of the application process, please contact\u00a0recruiting@edmentum.com.",
+        "At Edmentum, we are committed to pay transparency. The salary range provided reflects market research, the responsibilities of the role, and alignment with our compensation principles. Actual compensation will be determined based on multiple factors, including, but not limited to, relevant experience and skill sets. All compensation decisions are individualized and based on the specific circumstances of each candidate."
+      ],
+      "formId": "FORM-SJNG-AD40CA61BB54",
+      "url": "https://jobs.example.invalid/SJNG-AD40CA61BB54"
+    },
+    {
+      "id": "SJNG-E003C7E3749A",
+      "company": "Akamai Technologies (simulation)",
+      "title": "Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "United States",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: United States.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-E003C7E3749A",
+      "url": "https://jobs.example.invalid/SJNG-E003C7E3749A"
+    },
+    {
+      "id": "SJNG-1D735734A456",
+      "company": "Handshake (simulation)",
+      "title": "Machine Learning Engineer 1",
+      "employmentType": "full-time",
+      "city": "SF",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: SF.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You'll Do\nInnovator: Develop and iterate on machine learning models and features that directly influence user experience across lifecycle, notifications, and monetization \u2014 with guidance from senior engineers.\nCollaborator: Partner with senior engineers, data scientists, and product managers to develop and iterate on machine learning models that improve product features and user experience.\nLearner: Grow your technical depth by working alongside experienced ML practitioners, picking up best practices in model development, experimentation, and production deployment.\nDesired Capabilities\nBachelor\u2019s degree in Computer Science, Data Science, or a related field\nExperience in machine learning, data science, or a related area\nProficient in Python, with hands-on experience in frameworks such as scikit-learn, PyTorch, or TensorFlow\nExperience with deploying and evaluating agentic workflows\nStrong foundation in core ML concepts, including classification, regression, ranking, and model evaluation"
+      ],
+      "formId": "FORM-SJNG-1D735734A456",
+      "url": "https://jobs.example.invalid/SJNG-1D735734A456"
+    },
+    {
+      "id": "SJNG-65FC10DE3DBD",
+      "company": "NVIDIA (simulation)",
+      "title": "Research Scientist PhD New Grad - Autonomous Systems and Physical AI Research",
+      "employmentType": "full-time",
+      "city": "Santa Clara, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Santa Clara, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "MS or PhD in a relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 125000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-65FC10DE3DBD",
+      "url": "https://jobs.example.invalid/SJNG-65FC10DE3DBD"
+    },
+    {
+      "id": "SJNG-EA68CDB2C3A4",
+      "company": "Astera Labs (simulation)",
+      "title": "Data Analyst New Grad",
+      "employmentType": "full-time",
+      "city": "San Jose, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: San Jose, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s degree in Data Analytics, Computer Science, Information Systems, Business Analytics, Engineering, or a related field",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Key Responsibilities\nAssist in the development and maintenance of Power BI dashboards and reports to support business and operational insights\nSupport data preparation activities, including data cleaning, transformation, and validation using Power Query and SQL\nHelp connect and integrate data from multiple sources, such as databases, spreadsheets, and business systems, into Power BI\nCreate and maintain basic DAX measures and calculations under guidance from senior analysts\nAssist with data modeling tasks, including building and validating relationships and tables used for reporting\nWrite SQL queries in Azure SQL Database to support reporting, data validation, and business analysis\nHelp create and maintain automated workflows in Power Automate for notifications, approvals, and recurring business processes\nSupport lightweight integrations and automation using Azure Functions where applicable\nPerform data quality checks and help identify data inconsistencies or anomalies"
+      ],
+      "formId": "FORM-SJNG-EA68CDB2C3A4",
+      "url": "https://jobs.example.invalid/SJNG-EA68CDB2C3A4"
+    },
+    {
+      "id": "SJNG-2C42114E2F98",
+      "company": "Atlassian (simulation)",
+      "title": "Data Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Seattle, WA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-2C42114E2F98",
+      "url": "https://jobs.example.invalid/SJNG-2C42114E2F98"
+    },
+    {
+      "id": "SJNG-324123BC3D0E",
+      "company": "Systems Planning and Analysis (simulation)",
+      "title": "Junior Targeting Analyst",
+      "employmentType": "full-time",
+      "city": "Sterling, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Sterling, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s degree",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities\nConduct research and analysis of intelligence data to identify and assess potential targets. Assist with the development of targeting packages, reports, and briefings based on multi-source intelligence. Utilize advanced analytical tools, databases, and methodologies to track and assess adversarial activities. Support intelligence collection management and prioritize collection requirements. Collaborate with intelligence community (IC) partners and law enforcement agencies to develop actionable intelligence. Provide analytical support to operational planning and execution. Help assess the credibility and reliability of intelligence sources. Assist with the identification of patterns, trends, and emerging threats that impact national security or mission objectives. Help prepare and deliver briefings, reports, and presentations to senior leadership and operational personnel. Maintain detailed documentation of analytical findings and assessments. Ensure intelligence products align with mission priorities and policy guidelines.\nQualifications\nRequired:\nBachelor\u2019s degree\nActive TS/SCI clearance and ability to obtain and retain a CBP Background Investigation\nProficiency in intelligence tools, databases, and methodologies (e.g., Palantir, Analyst Notebook, TAC, SIGINT tools)\nAble to work fully onsite with potential for shift work (nights) based on client needs\nDesired:\nActive DHS Suitability or CBP Background Investigation"
+      ],
+      "formId": "FORM-SJNG-324123BC3D0E",
+      "url": "https://jobs.example.invalid/SJNG-324123BC3D0E"
+    },
+    {
+      "id": "SJNG-CE87DB570491",
+      "company": "Relling (simulation)",
+      "title": "Robotics Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "SF",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Location Type\n\nOn-site",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 140000,
+        "maximum": 155000
+      },
+      "responsibilities": [
+        "What you'll do\nBuild software that connects perception, planning and control on real robot hardware.\nWrite tests, diagnostic tools and logs that make intermittent failures easier to reproduce.\nWork through sensor and runtime issues with the engineers bringing up each cell.\nWhat we're looking for\nStrong programming fundamentals in Python or C++, with a project you can explain end to end.\nComfort debugging across software and hardware interfaces.\nROS/ROS 2, computer vision or robot motion projects are useful; a specific middleware background is not required.\nHow to apply\nApply with your resume and a short description of something you built. Project links are optional. Tell us what you owned, what failed and how you tested the fix. Coursework, student teams and personal projects count."
+      ],
+      "formId": "FORM-SJNG-CE87DB570491",
+      "url": "https://jobs.example.invalid/SJNG-CE87DB570491"
+    },
+    {
+      "id": "SJNG-D76A700F5485",
+      "company": "Pinterest (simulation)",
+      "title": "Master's University Graduate Data Scientist",
+      "employmentType": "full-time",
+      "city": "Palo Alto, CA; Seattle, WA; SF; NYC",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Palo Alto, CA; Seattle, WA; SF; NYC.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "MS or PhD in a relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 110000,
+        "maximum": 125000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-D76A700F5485",
+      "url": "https://jobs.example.invalid/SJNG-D76A700F5485"
+    },
+    {
+      "id": "SJNG-DB8E286C95FE",
+      "company": "Frontier Technology (simulation)",
+      "title": "Early Career Associate Data Scientist",
+      "employmentType": "full-time",
+      "city": "Norfolk, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "hybrid",
+      "workLocationTerms": "This is a hybrid position with onsite work at the Naval Safety Command Center in Norfolk, VA. An Active DoD Secret clearance or above is required.\u00a0 You must be in in the Norfolk, VA commutable area.\u00a0 All final interviews are in person. \u00a0",
+      "startDate": "2027-09-01",
+      "requiredEducation": "FTI is seeking an early career Data Scientist to support the Naval Safety Command in Norfolk, VA. This is an excellent opportunity for a recent Master\u2019s graduate or current PhD student who wants to apply their academic experience to real world AI, machine learning, and predictive analytics challenges supporting the U.S. Navy.\u00a0 This is an on-site position.",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 140000,
+        "maximum": 155000
+      },
+      "responsibilities": [
+        "Responsibilities\nWhat You Will Work On\nSupport the design, calibration, and testing of predictive risk models used to evaluate mishap risk across Navy communities.\nAnalyze complex data to identify relationships, patterns, anomalies, and potential predictors using techniques such as time series analysis, forecasting, statistical modeling, causal inference, and anomaly detection.\nPerform feature engineering, cross validation, and model performance evaluation using measures such as precision and recall.\nApply Python, R, or similar programming languages to real world data science challenges.\nWork with tools and libraries such as Pandas, NumPy, Scikit learn, SciPy, or comparable technologies.\nPartner with experienced Data Scientists and Software Engineers to transition analytical models from development into operational environments.\nParticipate in technical exchange meetings and gain exposure to the deployment, maintenance, and interpretation of operational AI and predictive analytics solutions.\nEducation/Qualifications"
+      ],
+      "formId": "FORM-SJNG-DB8E286C95FE",
+      "url": "https://jobs.example.invalid/SJNG-DB8E286C95FE"
+    },
+    {
+      "id": "SJNG-356258CF8174",
+      "company": "Goldbelt (simulation)",
+      "title": "Junior Data Analyst",
+      "employmentType": "full-time",
+      "city": "Falls Church, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Falls Church, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s degree in data analytics, statistics, mathematics, information systems, business, computer science, or a related field preferred.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities\nEssential Job Functions:\nCollect, compile, organize, and prepare data from multiple program sources for analysis and reporting.\nPerform routine data cleanup and quality checks to identify missing, inconsistent, duplicate, or inaccurate information.\nEnter, update, and maintain program data in spreadsheets, databases, and other approved data systems.\nAssist with maintaining the SCAADL Microsoft Access database and historical enrollment and participation information.\nPrepare recurring weekly, monthly, quarterly, and annual reports using established procedures and reporting formats.\nAssist with preparing ad hoc reports and data requests, including raw data, charts, graphs, and tables.\nDevelop basic charts, graphs, tables, and other data visualizations to support program reporting and presentations.\nAssist with analyzing DES and SCAADL program data, including population changes, participation, timeliness, and other established performance measures."
+      ],
+      "formId": "FORM-SJNG-356258CF8174",
+      "url": "https://jobs.example.invalid/SJNG-356258CF8174"
+    },
+    {
+      "id": "SJNG-2B793CC6453D",
+      "company": "Peraton (simulation)",
+      "title": "Artificial Intelligence/Machine Learning Engineer 1",
+      "employmentType": "full-time",
+      "city": "Laurel, MD",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Laurel, MD.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor of Science degree in Advanced mathematics (e.g., calculus, linear algebra, Bayesian statistics), Computer Science or related STEM discipline from an accredited college or university. (In lieu of a bachelor\u2019s degree, 4 (6 years total) additional years of machine learning experience on similar projects may be substituted).",
+      "requiredExperienceYears": 6,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities\nPeraton is seeking a Artificial Intelligence/Machine Learning (AI/ML) Engineer. The engineer will design, develop, test, and deploy AI/ML algorithms to address complex business challenges and mission requirements. Develops models capable of learning from data, generating accurate predictions, and aligning with customer-defined business logic and operational objectives.\nDemonstrates expertise in model architecture, data pipeline integration, and the application, interpretation, and presentation of performance metrics. Maintains a strong understanding of application development, infrastructure management, data engineering, and data governance principles to support scalable and efficient AI/ML solutions.\nMay lead geographically distributed teams and frequently serve as a primary point of contact for AI-related initiatives. Requires strong analytical thinking, problem-solving abilities, and exceptional written and verbal communication skills.\n#MDFSP\n#peratonroyalmove\nM #PeratonRoyalMove\nQualifications\nThe Level 1 Artificial Intelligence/Machine Learning (AI/MI) Engineer shall possess the following capabilities:\nSelect appropriate data sets.",
+        "$80,000 - $128,000. This represents the typical salary range for this position. Salary is determined by various factors, including but not limited to, the scope and responsibilities of the position, the individual\u2019s experience, education, knowledge, skills, and competencies, as well as geographic location and business and contract considerations. Depending on the position, employees may be eligible for overtime, shift differential, and a discretionary bonus in addition to base pay."
+      ],
+      "formId": "FORM-SJNG-2B793CC6453D",
+      "url": "https://jobs.example.invalid/SJNG-2B793CC6453D"
+    },
+    {
+      "id": "SJNG-C1C73113FB7B",
+      "company": "WTW (simulation)",
+      "title": "Data Scientist New Grad - Insurance Consulting",
+      "employmentType": "full-time",
+      "city": "London, UK; Reigate, UK",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: London, UK; Reigate, UK.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "At least a 2:1 degree in a numerate discipline, A-level Mathematics at grade A or above, and at least 136 UCAS points across three A levels, or equivalent qualifications. For example, AAB or A*AC would meet the overall points requirement.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 115000,
+        "maximum": 130000
+      },
+      "responsibilities": [
+        "Responsibilities:\nWorking with and learning from some of the market\u2019s top thought leaders, you\u2019ll become part of multiple, varied client projects from day one. These will focus on data-hungry areas such as pricing, claims and operational processes.\nIn this role, you will:\nUse data science techniques to analyse data and produce insightful results\nPresent your analysis both internally and to clients\nCollaborate with colleagues in the UK and globally\nBuild your core technical skills through hands-on experience and team support\nDeliver\u00a0data science projects that involve the development, assessment and deployment of machine learning models and writing of high-quality code\nLearn and apply open-source tools and technology, alongside WTW\u2019s own proprietary insurance technology solutions, used widely by the insurance market.\nGrow through structured early-career training and ongoing learning from subject matter experts in the team"
+      ],
+      "formId": "FORM-SJNG-C1C73113FB7B",
+      "url": "https://jobs.example.invalid/SJNG-C1C73113FB7B"
+    },
+    {
+      "id": "SJNG-99F71DBDF8E1",
+      "company": "Blenheim Chalcot (simulation)",
+      "title": "Junior Software Engineer",
+      "employmentType": "full-time",
+      "city": "London, UK",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: London, UK.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "A relevant degree (Computer Science, Data Engineering, Mathematics, or similar), or equivalent experience through internships/placements/personal projects",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What you'll do\nWrite and maintain dbt models and SQL as part of our production data engineering pipelines, learning the transformation patterns we build on\nHelp build and maintain Python-based data ingestion services, with guidance from senior engineers\nContribute to pipelines that move data from ingestion through transformation to the APIs that serve it\nWrite clean, tested code and get comfortable with code review from both sides \u2014 giving and receiving feedback\nDebug data quality issues systematically, learning to trace problems back through the pipeline\nGet exposure to our cloud infrastructure and understand how it supports the pipelines you work on\nWork with AI agents as part of our AI-first operating model, learning to write clear specifications that shape high-quality, AI-assisted engineering work\nCollaborate with data engineers, analysts, and product stakeholders to understand what the data needs to support\nThe Centre of Excellence",
+        "Individual Responsibility from the Get-go: You will quickly be responsible for the success of your work, able to make an individual impact early in your career",
+        "Work Hard, Work Well, Work Together: We take responsibility for making things happen, independently and together; we help colleagues in need and close loops, making sure our work is complete and has lasting impact"
+      ],
+      "formId": "FORM-SJNG-99F71DBDF8E1",
+      "url": "https://jobs.example.invalid/SJNG-99F71DBDF8E1"
+    }
+  ]
+}

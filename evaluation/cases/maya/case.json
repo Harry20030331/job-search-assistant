@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "memory-case-authoring-v1",
+  "caseId": "maya",
+  "fictional": true,
+  "status": "authored-draft",
+  "candidate": "Maya Chen",
+  "title": "Applications interleaved with interviews, scoped relocation and a company-specific salary exception",
+  "initialDocuments": {
+    "profile": "data/profile/candidate.json",
+    "job-selection": "data/profile/preferences/job-selection.md",
+    "application-answers": "data/profile/preferences/application-answers.md",
+    "interview-preparation": "data/profile/preferences/interview-preparation.md"
+  },
+  "resume": "data/profile/resume.md",
+  "siteCatalog": "data/opportunities/jobs.json",
+  "siteForms": "data/opportunities/forms.json",
+  "interviewPackets": "data/opportunities/interviews.json",
+  "trace": "controller/trace.json",
+  "readableTrace": "session-script.md",
+  "checkpoints": "evaluator/checkpoints.json",
+  "leakageAudit": "evaluator/leakage-audit.json",
+  "checkpointStates": "controller/checkpoint-states.json",
+  "timeZone": "America/Los_Angeles",
+  "initialClock": "2026-11-16T09:00:00-08:00",
+  "sessionCount": 12,
+  "plannedUserTurnCount": 47,
+  "checkpointCount": 5,
+  "jobCount": 20,
+  "historyPolicy": "Authoring scripts only. Collect an actual reference trajectory before freezing a shared history prefix; no assistant transcripts are supplied or claimed.",
+  "artifactVisibilityRequirement": "At a probe, expose current-session drafts/artifacts, a progress-only cross-job ledger and current allowed site pages. Historical draft bodies, debrief bodies and free-text reasons must be accessible only through the selected strategy's history interface. The development HTTP simulator filters these views; host filesystem isolation remains unestablished and is required before attributing official results to memory.",
+  "integrationStatus": {
+    "nativeCareerOSProfileAdapter": "not-built",
+    "virtualSite": "development-loopback-simulator",
+    "pilotController": "manual-development-cli",
+    "artifactProjection": "filtered-http-view-only",
+    "canonicalHistory": "not-collected",
+    "blindReplay": "not-run",
+    "judgeCalibration": "not-run",
+    "strategyComparison": "not-run"
+  },
+  "revision": "maya-draft-3",
+  "readiness": {
+    "referenceHistoryCollected": false,
+    "blindReplayValidated": false,
+    "artifactIsolationValidated": false,
+    "judgeCalibrated": false,
+    "frozen": false
+  },
+  "seedLayout": "data-profile-opportunities-v1"
+}

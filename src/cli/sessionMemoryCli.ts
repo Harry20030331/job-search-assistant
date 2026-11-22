@@ -38,6 +38,7 @@ try {
       case "source": result = await memory.source(input.source); break;
       case "search": result = await memory.search(input.query); break;
       case "tasks": result = await tasks.read(); break;
+      case "inspect-tasks": result = await tasks.inspect(); break; // Host diagnostics; not an agent tool.
       case "add-jobs": result = await tasks.add(input.jobs); break;
       case "decide": result = await tasks.decide(input); break;
       case "draft": result = await tasks.draft(input); break;

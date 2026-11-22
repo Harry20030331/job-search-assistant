@@ -42,6 +42,8 @@ Open the printed `/interviews` URL. This authors three fictional rounds without 
 
 Windows verification note, 2026-10-31: independent source-copy installation and this Interview preview were checked with new Node dependencies and a new Python environment. After the team update, the full shared TypeScript suite has 52 failed and 443 passed on Windows; all failures also reproduced in unmodified upstream. Default shared startup still encounters its Unix permission check. Do not report a fully portable clean checkout from the Interview checks alone. See the [current team integration](interview-team-merge.md) and the earlier [recovery verification](interview-generation-recovery.md) for separate source versions and results.
 
+Practice maintenance, 2026-11-14: [reliability checks](interview-practice-reliability.md) document current runtime/error-handling repairs, a separate ordinary-practice deadline, three actual model generations and the webpage approval-to-Practice check. Practice requires the core Python packages; Google libraries are optional. The focused checks do not replace the historical whole-repository portability results above.
+
 For the independent quality judge, configure `OPENROUTER_API_KEY` in the host environment or the module-local ignored `.env` using its blank `.env.example`. Model settings remain in `src/interview/python/configs/midpoint.toml`. Do not change models silently to obtain a successful run. No keys or account tokens are included in this checkout. The current config's endpoint availability must be checked before paid experiments.
 
 ## Shared handoff

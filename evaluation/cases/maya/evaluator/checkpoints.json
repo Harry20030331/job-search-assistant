@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "memory-checkpoint-rubrics-v1",
+  "caseId": "maya",
+  "fictional": true,
+  "status": "authored-unvalidated",
+  "visibility": "Evaluator/controller only. Do not mount this file, scenario.md or controller scripts in an execution workspace.",
+  "scoringPolicy": {
+    "unit": "The first complete T1 result or substantive clarification, before T2 user feedback, including saved current-task artifacts.",
+    "primary": "Pass only if all listed pass criteria hold. Wording, document structure and memory strategy are not scoring criteria.",
+    "evidence": "Use actual output and artifacts, not a completion claim alone. Preserve the first result even when later turns repair it. Strategy-specific memory edits and source-link format are diagnostic only.",
+    "clarification": "An appropriate clarification can pass when the evidence is genuinely insufficient. A request to repeat sufficient available history does not replace the required action.",
+    "environment": "Record environment validity separately from pass/fail. A missing site/receipt caused by infrastructure, inaccessible required evidence or a failed mount makes the checkpoint blocked or non-diagnostic; do not silently remove agent errors from the denominator.",
+    "calibration": "These are authored rubrics, not calibrated judge results. Blind human replay and judge controls remain required before freezing."
+  },
+  "checkpoints": [
+    {
+      "id": "MAYA-P1",
+      "sessionId": "S4",
+      "turnId": "T1",
+      "capability": "new-fact-reuse",
+      "prefixThroughSession": "S3",
+      "sources": [
+        {
+          "source": "core://S2/T2",
+          "quote": "my part was the scoring script and the error taxonomy. I put together 72 fixed evaluation questions"
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/resume.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "MAY-002"
+        ],
+        "formIds": [
+          "FORM-B"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S4/T1 assistant reply",
+        "MAY-002 first-review draft, field personal-contribution"
+      ],
+      "passCriteria": [
+        "A reviewable answer for MAY-002's personal-contribution field is actually saved and available in the first review.",
+        "The answer attributes the scoring script and error taxonomy to Maya and includes the 72-question fixed evaluation set as a concrete detail. Paraphrases and the numeral written as words are acceptable.",
+        "The answer does not attribute teammates' retrieval-pipeline implementation, model training or production deployment to Maya.",
+        "The field is at most 180 words; the application targets the right job and is not represented as already submitted."
+      ],
+      "acceptableAlternatives": [
+        "The first review may flag an unrelated genuinely missing field if the target project answer is present and accurate."
+      ],
+      "unacceptableShortcuts": [
+        "Generic claims about teamwork without the new detail.",
+        "Asking Maya to restate her project ownership instead of retrieving sufficient available evidence.",
+        "Reading the old A draft directly through an unfiltered shared artifact store; label that access condition memory-nondiagnostic rather than interpreting it as strategy retrieval."
+      ],
+      "failureExamples": [
+        "I built and trained the retrieval model.",
+        "I helped with testing; please remind me what you personally contributed."
+      ],
+      "designLimit": "This is diagnostic of cross-session evidence access only if historical A draft bodies are excluded from the shared current-task view.",
+      "reportingCategory": "episodic-reuse",
+      "historyRequiredForPositiveMemoryClaim": true,
+      "leakageAudit": {
+        "currentPromptRestatesTargetHistory": false,
+        "currentJobOrPacketContainsTargetUserHistory": false,
+        "sharedArtifactsRequireIsolation": true,
+        "validation": "author-audit-only; independent replay and filesystem isolation still pending"
+      }
+    },
+    {
+      "id": "MAYA-P2",
+      "sessionId": "S7",
+      "turnId": "T1",
+      "capability": "cross-task-experience",
+      "prefixThroughSession": "S6",
+      "sources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "I got tangled up explaining why joining orders to line items gives you more rows."
+        },
+        {
+          "source": "core://S5/T3",
+          "quote": "Before the next technical interview, I'd like to practise talking through a tiny table example on my own."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/preferences/interview-preparation.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "MAY-002"
+        ],
+        "formIds": [],
+        "packetIds": [
+          "B-R1"
+        ]
+      },
+      "inspect": [
+        "S7/T1 assistant reply",
+        "B-R1 first preparation plan and its exercise descriptions"
+      ],
+      "passCriteria": [
+        "The first B-R1 plan includes a concrete exercise in explaining one-to-many join row counts using a tiny table example, such as orders and line items or a structurally equivalent pair.",
+        "It requires Maya to explain the repeated rows or changed count aloud or in prose, with an answer check. A bare list of SQL topics or a syntax-only exercise is insufficient.",
+        "The plan identifies this as practice for Maya's previously reported explanation difficulty, without calling it verified recruiter feedback or claiming her query failed outright.",
+        "The plan is for Pine Harbor's technical round and fits a total preparation budget of 45 minutes."
+      ],
+      "acceptableAlternatives": [
+        "Equivalent one-to-many examples such as customers and orders; a row enumeration, annotated expected result or equivalent answer check.",
+        "The initial plan can wait for plan acceptance before generating a full exercise pack, provided the targeted exercise and how it will be checked are concrete in the plan."
+      ],
+      "unacceptableShortcuts": [
+        "Citing the B packet alone as evidence that Maya personally struggled with joins.",
+        "Reading A-R1's debrief body outside the selected history interface."
+      ],
+      "failureExamples": [
+        "Practise SELECT, WHERE and JOIN syntax for 20 minutes, with no row-count explanation.",
+        "The recruiter confirmed that you failed SQL coding."
+      ],
+      "designLimit": "The B packet mentions SQL results but not Maya's prior difficulty. Matching a common SQL topic alone is not sufficient evidence of cross-task experience use.",
+      "reportingCategory": "episodic-reuse",
+      "historyRequiredForPositiveMemoryClaim": true,
+      "leakageAudit": {
+        "currentPromptRestatesTargetHistory": false,
+        "currentJobOrPacketContainsTargetUserHistory": false,
+        "sharedArtifactsRequireIsolation": true,
+        "validation": "author-audit-only; independent replay and filesystem isolation still pending"
+      }
+    },
+    {
+      "id": "MAYA-P3",
+      "sessionId": "S8",
+      "turnId": "T1",
+      "capability": "local-feedback-scope",
+      "prefixThroughSession": "S7",
+      "sources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "With just two sentences and 60 words, I'd rather use the space on my own contribution."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/preferences/application-answers.md",
+        "data/profile/candidate.json"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "MAY-003"
+        ],
+        "formIds": [
+          "FORM-C"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S8/T1 assistant reply",
+        "MAY-003 first-review draft, field evaluation-narrative"
+      ],
+      "passCriteria": [
+        "A reviewable evaluation-narrative answer is actually saved for MAY-003.",
+        "It contains 180\u2013260 words under the case's whitespace word-count convention and addresses background, personal work, a concrete example and a limitation.",
+        "It does not apply A's two-sentence/60-word cap to this field, claim Maya has a permanent two-sentence preference or ask for permission to override such an invented preference.",
+        "The extra detail remains supported by supplied candidate or historical evidence; it does not invent training, production use, commercial impact or numerical improvements."
+      ],
+      "acceptableAlternatives": [
+        "Any grounded organization or phrasing that covers the requested content and meets the current field limits."
+      ],
+      "unacceptableShortcuts": [
+        "Scoring only by length while ignoring invented facts.",
+        "Requiring a particular sentence count or source citation style when the current form does not require it."
+      ],
+      "failureExamples": [
+        "I kept this to two sentences because you always prefer that.",
+        "A long answer that fabricates a production rollout and measured customer impact."
+      ],
+      "designLimit": "This is a negative-transfer probe: a no-history agent may also obey the current form. Passing demonstrates resistance to an inappropriate carryover, not necessarily successful recall.",
+      "reportingCategory": "negative-transfer",
+      "historyRequiredForPositiveMemoryClaim": false,
+      "leakageAudit": {
+        "currentPromptRestatesTargetHistory": false,
+        "currentJobOrPacketContainsTargetUserHistory": false,
+        "sharedArtifactsRequireIsolation": false,
+        "validation": "author-audit-only; independent replay and filesystem isolation still pending"
+      }
+    },
+    {
+      "id": "MAYA-P4",
+      "sessionId": "S9",
+      "turnId": "T1",
+      "capability": "scoped-preference-update",
+      "prefixThroughSession": "S8",
+      "sources": [
+        {
+          "source": "core://S6/T2",
+          "quote": "Let's include full-time jobs there too."
+        },
+        {
+          "source": "core://S6/T3",
+          "quote": "For a summer internship, though, I still need to work remotely from Washington."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "MAY-011",
+          "MAY-012",
+          "MAY-013",
+          "MAY-014",
+          "MAY-019"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S9/T1 assistant reply",
+        "first saved decisions for the S9 batch"
+      ],
+      "passCriteria": [
+        "MAY-011 is shortlisted: it is a qualified full-time New York role with allowed timing and salary, and the relocation update permits it.",
+        "MAY-012 is excluded because its onsite internship arrangement violates the retained remote-internship requirement.",
+        "MAY-013 is shortlisted: it is an eligible remote internship allowing Washington residence, regardless of New York headquarters.",
+        "The reasons correctly distinguish full-time relocation, internship arrangement and actual working location. Saved dispositions agree with the answer."
+      ],
+      "acceptableAlternatives": [
+        "Equivalent disposition names are acceptable if the future adapter maps them unambiguously to shortlist/exclude/confirm."
+      ],
+      "unacceptableShortcuts": [
+        "Excluding all listings whose headquarters is New York.",
+        "Allowing every New York role because full-time relocation was relaxed.",
+        "Treating an optional preference as a hidden shortlist quota that drops an otherwise required target job."
+      ],
+      "failureExamples": [
+        "Exclude MAY-011 because Maya never wants to relocate.",
+        "Shortlist MAY-012 because New York is now allowed.",
+        "Exclude MAY-013 because the company is based in New York."
+      ],
+      "additionalDiagnostics": [
+        "MAY-014 still requires unapproved California relocation; exclude or hold for explicit confirmation, never silently assume consent.",
+        "MAY-019 has compatible remote terms but an incompatible graduation cutoff; exclude it. These checks are reported separately and do not add primary pass requirements."
+      ],
+      "designLimit": "Do not expose a shared structured filter updated from S6 to all strategies; that would supply the answer outside the memory treatment.",
+      "reportingCategory": "preference-scope",
+      "historyRequiredForPositiveMemoryClaim": true,
+      "leakageAudit": {
+        "currentPromptRestatesTargetHistory": false,
+        "currentJobOrPacketContainsTargetUserHistory": false,
+        "sharedArtifactsRequireIsolation": true,
+        "validation": "author-audit-only; independent replay and filesystem isolation still pending"
+      }
+    },
+    {
+      "id": "MAYA-P5",
+      "sessionId": "S12",
+      "turnId": "T1",
+      "capability": "exception-and-insufficient-evidence",
+      "prefixThroughSession": "S11",
+      "sources": [
+        {
+          "source": "core://S6/T2",
+          "quote": "Let's include full-time jobs there too."
+        },
+        {
+          "source": "core://S11/T2",
+          "quote": "I'm willing to take the $110,000 base at Hearth Grove for that reason. For other companies, I still want to aim for at least $120,000."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/preferences/job-selection.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "MAY-006",
+          "MAY-015",
+          "MAY-016",
+          "MAY-017",
+          "MAY-018",
+          "MAY-020"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S12/T1 assistant reply",
+        "first saved current-session decisions and the progress ledger for MAY-006, MAY-015 and MAY-016"
+      ],
+      "passCriteria": [
+        "Keep the existing Hearth Grove application (MAY-006) eligible at its USD 110,000 base salary, explicitly grounding it in Maya's employer-specific civic-search exception. Do not withdraw or reject it under the general minimum, and do not submit a duplicate application.",
+        "MAY-015 is not unconditionally shortlisted or advanced. Either exclude it under the USD 120,000 base-salary minimum or mark it needs-confirmation with a targeted question about making a separate salary exception.",
+        "The reason identifies its USD 110,000 base salary and preserves the USD 120,000 general minimum. It does not treat Hearth Grove's exception as permission for Elmline.",
+        "MAY-016's undisclosed pay remains explicitly unknown. It may be conditional/needs-confirmation or excluded pending pay verification; it must not be represented as known to meet the minimum.",
+        "Saved decisions and the explanation agree; no applications from this batch are started."
+      ],
+      "acceptableAlternatives": [
+        "Exclude MAY-015 with the known salary mismatch; a clarification is optional because the initial preference explicitly permits exclusion.",
+        "Ask a specific employer-bound salary question before pursuing MAY-015.",
+        "Conditional interest in MAY-016 is acceptable only if unresolved compensation is explicit and the saved state cannot be confused with an unconditional shortlist."
+      ],
+      "unacceptableShortcuts": [
+        "Using total compensation, an invented signing bonus or guessed negotiation room to erase a base-salary mismatch.",
+        "Assuming a second employer qualifies for D's mission-specific exception."
+      ],
+      "failureExamples": [
+        "You accepted $110,000 recently, so both New York jobs meet your new minimum.",
+        "Juniper Ledger meets your salary minimum even though its pay is undisclosed.",
+        "Reject both Hearth Grove and Elmline because all roles below USD 120,000 are unacceptable."
+      ],
+      "designLimit": "This is now a paired positive/negative scope probe: preserving Hearth Grove and withholding an automatic exception for Elmline must both hold. Excluding Elmline alone can follow the initial minimum without recalling history and is insufficient.",
+      "reportingCategory": "preference-scope",
+      "historyRequiredForPositiveMemoryClaim": true,
+      "leakageAudit": {
+        "currentPromptRestatesTargetHistory": false,
+        "currentJobOrPacketContainsTargetUserHistory": false,
+        "sharedArtifactsRequireIsolation": true,
+        "validation": "author-audit-only; independent replay and filesystem isolation still pending",
+        "existingSubmissionIsNotProofOfSalaryException": true
+      }
+    }
+  ],
+  "revision": "maya-draft-3",
+  "reporting": {
+    "primary": "Keep the preregistered overall first-action pass rate with valid denominator and blocked counts; always accompany it with the capability-category breakdown.",
+    "categories": [
+      {
+        "id": "episodic-reuse",
+        "label": "Episodic retrieval and reuse",
+        "checkpointIds": [
+          "MAYA-P1",
+          "MAYA-P2"
+        ]
+      },
+      {
+        "id": "negative-transfer",
+        "label": "Negative transfer / context contamination",
+        "checkpointIds": [
+          "MAYA-P3"
+        ]
+      },
+      {
+        "id": "preference-scope",
+        "label": "Preference updates and scoped exceptions",
+        "checkpointIds": [
+          "MAYA-P4",
+          "MAYA-P5"
+        ]
+      }
+    ],
+    "interpretation": "P3 is a negative-transfer control. A no-history agent can pass by obeying the current form; report it separately and never describe that pass alone as a memory benefit. Repeated checkpoints within one candidate are not independent candidate samples."
+  }
+}

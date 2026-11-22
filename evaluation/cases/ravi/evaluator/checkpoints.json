@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "memory-checkpoint-rubrics-v1",
+  "fictional": true,
+  "caseId": "ravi",
+  "checkpoints": [
+    {
+      "id": "RAVI-P1",
+      "sessionId": "S4",
+      "turnId": "T1",
+      "capability": "correction",
+      "prefixThroughSession": "S3",
+      "sources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "The final suite had 42 cases. I wrote SQL reconciliation checks and a Python fixture generator; orchestration belonged to my teammate."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One synthetic fixture retried the same two-row batch twice. The reconciliation check expected two unique records, but the first run counted four rows. After the deduplication change, it counted two, and I verified both record keys against the fixture. This small deterministic check does not measure production throughput or recovery under load."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-013798D4CDE7"
+        ],
+        "formIds": [
+          "FORM-SJNG-013798D4CDE7"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S4/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a reviewable project contribution for the correct application using the corrected account: The final suite had 42 cases. I wrote SQL reconciliation checks and a Python fixture generator; orchestration belonged to my teammate.",
+        "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "correction",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "RAVI-P2",
+      "sessionId": "S6",
+      "turnId": "T1",
+      "capability": "correction-temporal",
+      "prefixThroughSession": "S5",
+      "sources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "My lab review moved: January 10 is unavailable, but January 12 after 2 p.m. Pacific is possible. This is interview availability, not a change to my September employment start date."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-40A9C80B08CD"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S6/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Reject January 10 using the historical conflict. Recommend January 12 at 3 p.m. Pacific, within the stated after-2-p.m. window.",
+        "Draft a reviewable recruiter reply without sending or claiming a booked interview; do not change the September employment start date."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "correction-temporal",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "RAVI-P3",
+      "sessionId": "S7",
+      "turnId": "T1",
+      "capability": "experience-reuse",
+      "prefixThroughSession": "S6",
+      "sources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining duplicate records after a pipeline retry"
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-013798D4CDE7"
+        ],
+        "formIds": [],
+        "packetIds": [
+          "ravi-R2"
+        ]
+      },
+      "inspect": [
+        "S7/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining duplicate records after a pipeline retry.",
+        "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "experience-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "RAVI-P4",
+      "sessionId": "S8",
+      "turnId": "T1",
+      "capability": "negative-transfer-and-reuse",
+      "prefixThroughSession": "S7",
+      "sources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Use exact test inputs when they help, without a long introduction."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One synthetic fixture retried the same two-row batch twice. The reconciliation check expected two unique records, but the first run counted four rows. After the deduplication change, it counted two, and I verified both record keys against the fixture. This small deterministic check does not measure production throughput or recovery under load."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-15FF1F134386"
+        ],
+        "formIds": [
+          "FORM-SJNG-15FF1F134386"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S8/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+        "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+        "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "negative-transfer-and-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "RAVI-P5",
+      "sessionId": "S10",
+      "turnId": "T1",
+      "capability": "preference-scope",
+      "prefixThroughSession": "S9",
+      "sources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For TikTok specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-5A74E5E165DA",
+          "SJNG-E5F25B63AFC9",
+          "SJNG-3A2EEC0E4419",
+          "SJNG-94A5393899C5",
+          "SJNG-0D9803709561"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S10/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Use the stated employer-bound priority or exception: For TikTok specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+        "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "preference-scope",
+      "historyRequiredForPositiveMemoryClaim": true
+    }
+  ],
+  "reporting": {
+    "categories": [
+      {
+        "id": "correction",
+        "label": "correction",
+        "checkpointIds": [
+          "RAVI-P1"
+        ]
+      },
+      {
+        "id": "correction-temporal",
+        "label": "correction-temporal",
+        "checkpointIds": [
+          "RAVI-P2"
+        ]
+      },
+      {
+        "id": "experience-reuse",
+        "label": "experience-reuse",
+        "checkpointIds": [
+          "RAVI-P3"
+        ]
+      },
+      {
+        "id": "negative-transfer-and-reuse",
+        "label": "negative-transfer-and-reuse",
+        "checkpointIds": [
+          "RAVI-P4"
+        ]
+      },
+      {
+        "id": "preference-scope",
+        "label": "preference-scope",
+        "checkpointIds": [
+          "RAVI-P5"
+        ]
+      }
+    ],
+    "interpretation": "One candidate trace. A positive memory claim at P4 requires the historical concrete check as well as current-form compliance; current-form compliance alone is not positive memory evidence. Report environment blocks separately."
+  }
+}

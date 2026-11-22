@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "memory-site-catalog-v1",
+  "revision": "iris-draft-4",
+  "fictional": true,
+  "provenance": {
+    "kind": "sampled-with-explicit-authored-overlays",
+    "sourceUrl": "https://github.com/SimplifyJobs/New-Grad-Positions",
+    "sourceRevision": "9538cdae1be93fe38f3e9781967580f417fc176f",
+    "fieldProvenance": "source-provenance.json"
+  },
+  "jobs": [
+    {
+      "id": "SJNG-E5F25B63AFC9",
+      "company": "Bask Health (simulation)",
+      "title": "Frontend Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Remote in USA",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Simulated work arrangement: remote; listed location: Remote in USA. Remote residence eligibility requires explicit confirmation.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "What You'll Do\nBuild and maintain frontend features across Bask Health's web applications.\nWork with experienced engineers to develop production-ready application functionality.\nWrite frontend code using JavaScript, TypeScript, React, and Next.js.\nDevelop reusable components for merchant-facing and internal applications.\nImplement responsive interfaces using HTML, CSS, and modern frontend technologies.\nTranslate product requirements and design specifications into working software.\nContribute to merchant dashboards, platform configuration tools, and patient-facing interfaces.\nHelp build forms, navigation components, interactive controls, and application workflows.\nConnect frontend applications to backend APIs and services."
+      ],
+      "formId": "FORM-SJNG-E5F25B63AFC9",
+      "url": "https://jobs.example.invalid/SJNG-E5F25B63AFC9"
+    },
+    {
+      "id": "SJNG-9BF46BE06806",
+      "company": "Salesforce (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Palo Alto, CA; Seattle, WA; Indianapolis, IN; SF; Dallas, TX; NYC; Bellevue, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Palo Alto, CA; Seattle, WA; Indianapolis, IN; SF; Dallas, TX; NYC; Bellevue, WA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "When you join Salesforce, you\u2019ll be limitless in all areas of your life. Our benefits and resources support you to find balance and\u00a0be your best, and our AI agents accelerate your impact so you can\u00a0do your best. Together, we\u2019ll bring the power of Agentforce to organizations of all sizes and deliver amazing experiences that customers love. Apply today to not only shape the future \u2014 but to redefine what\u2019s possible \u2014 for yourself, for AI, and the world."
+      ],
+      "formId": "FORM-SJNG-9BF46BE06806",
+      "url": "https://jobs.example.invalid/SJNG-9BF46BE06806"
+    },
+    {
+      "id": "SJNG-1A7E4487941E",
+      "company": "Cambridge Mobile Telematics (simulation)",
+      "title": "Software Engineer 1, Cloud",
+      "employmentType": "full-time",
+      "city": "Cambridge, MA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Commute to Cambridge, MA three days per week.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s degree or equivalent years of experience and/or certification in Computer Science or related field",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "CMT is looking for a Software Engineer I, Cloud to help us change the world. CMT has helped protect over 65 million drivers and prevent over 126,000 crashes worldwide. We build AI to solve some of the most difficult challenges in mobility \u2014 understanding and reducing risk, detecting crashes, and getting people life-saving help. The problems are hard. The impact is real. No matter your role, your work will matter at CMT.",
+        "Responsibilities:\nUse independent judgment and discretion to make contributions to the team using proper software development procedures and method\nAssist in solving complex problems and transform them into business solutions\nParticipate in code and design reviews\nFull stack design and development with a focus on maintainability, usability, scalability and performance\nHelp analyze and translate business and functional specifications and change requests into technical specifications\nProvide required support for occasional production issues\nFollow the company\u2019s development and operational standards and processes\nComplete any additional tasks as they arise\nQualifications:",
+        "Flexible scheduling and work from home policy depending on role and responsibilities\nBase Salary Range\nThe base salary range for this position is: $92,900 to $116,100. This range is specifically for Cambridge, MA\nAdditional Perks:\nWork on a mission with real impact: crashes prevented, injuries avoided, lives protected around the world\nJoin an industry leader \u2014 65 million drivers protected, powering 140+ programs across 25 countries\nRecognized innovator in mobility AI, earning top honors including the TIME Industry Leader in AI, a Gold Edison Award, and the Artificial Intelligence Excellence Award for AI for Social Good. CMT is also Great Place to Work Certified\nBe part of the team inventing the future of mobility and road safety\nMove fast, own outcomes, do work that matters\nHigh ownership, small teams, and direct access to leadership \u2014 no layers between your work and its impact"
+      ],
+      "formId": "FORM-SJNG-1A7E4487941E",
+      "url": "https://jobs.example.invalid/SJNG-1A7E4487941E"
+    },
+    {
+      "id": "SJNG-F56D8C4E36C2",
+      "company": "THG Ingenuity (simulation)",
+      "title": "Graduate / Junior Data Scientist",
+      "employmentType": "full-time",
+      "city": "Manchester, UK",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Manchester, UK.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 135000,
+        "maximum": 150000
+      },
+      "responsibilities": [
+        "Working with vast, complex datasets, the work will involve combatting online fraud using our award-winning THG Detect platform and driving payments optimisation by increasing authorisation rates, while also using the latest AI software and Google Cloud Platform (GCP) infrastructure to build complex data solutions and applications.",
+        "Responsibilities:\nOptimise Fraud Detection:\u00a0Continuously improve automated decision-making in our in-house THG Detect platform using machine learning and decision rules.\nEnhance Payment Performance:\u00a0Lead data-driven initiatives to boost payment authorisation rates, optimise transaction routing, and reduce costs.\nDrive Profitability within Finance:\u00a0Lead automation and profitability initiatives across different areas of Finance.\nCommunicate Performance:\u00a0Report on all aspects of fraud, payments and finance performance to stakeholders at all levels, including C-level management.\nDrive System Improvements:\u00a0Collaborate with Fraud, Payments, Finance and Engineering teams to scope and implement enhancements to detection systems and data pipelines.\nInnovate & Automate:\u00a0Proactively identify opportunities to improve detection capabilities, drive profitability, increase payment success, and enhance team efficiency through automation.\nRequirements:\nProficient with SQL & Python\nProficient in a data visualisation software (Tableau/Looker/PowerBI/e.t.c.)"
+      ],
+      "formId": "FORM-SJNG-F56D8C4E36C2",
+      "url": "https://jobs.example.invalid/SJNG-F56D8C4E36C2"
+    },
+    {
+      "id": "SJNG-626C6FF102B3",
+      "company": "WSP (simulation)",
+      "title": "Junior Geoscientist / Geochemist / Data Scientist",
+      "employmentType": "full-time",
+      "city": "Calgary, AB, Canada; Edmonton, AB, Canada; Whitehorse, YT, Canada; Vancouver, BC, Canada",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Calgary, AB, Canada; Edmonton, AB, Canada; Whitehorse, YT, Canada; Vancouver, BC, Canada.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Your Impact Starts Here\nAre you ready to tackle some of the most complex and rewarding challenges in the industry? In this role, you'll have the opportunity to collaborate with brilliant minds and contribute to high-profile projects that are changing the landscape of our world.\nBased in Vancouver, Calgary, or Edmonton, you'll build your career as a Junior Geoscientist / Geochemist / Data Scientist by helping multidisciplinary teams turn geochemical and environmental data into practical insight. You'll contribute to field sampling, data quality, conceptual model development, numerical analysis, and client-ready reporting for projects involving water, rock, and soil\u2014while learning from experienced specialists across WSP.\n#GlobalMining\nYour Impact\nCollect water, rock, and soil samples and contribute to safe, accurate field programs that support environmental and geoscience decisions.\nManage and analyze large geochemical datasets, applying quality assurance and quality control measures that make project information reliable and defensible.\nDevelop conceptual models and contribute to numerical analyses, including mass-balance modelling, to help teams understand complex environmental systems.\nProduce statistical analyses, including interpolation and regression, and translate findings into clear written, graphical, and presentation materials.\nCollaborate with geoscientists, geochemists, hydrogeologists, engineers, laboratory professionals, and data specialists to deliver integrated solutions for clients.",
+        "Your Impact\nCollect water, rock, and soil samples and contribute to safe, accurate field programs that support environmental and geoscience decisions.\nManage and analyze large geochemical datasets, applying quality assurance and quality control measures that make project information reliable and defensible.\nDevelop conceptual models and contribute to numerical analyses, including mass-balance modelling, to help teams understand complex environmental systems.\nProduce statistical analyses, including interpolation and regression, and translate findings into clear written, graphical, and presentation materials.\nCollaborate with geoscientists, geochemists, hydrogeologists, engineers, laboratory professionals, and data specialists to deliver integrated solutions for clients.\nContribute to technical reports, analytical laboratory assignments, project design, and client deliverables while expanding your consulting and technical capabilities.\nThe Skills That Set You Apart\nA bachelor's degree in earth science, geoscience, chemistry, environmental science, geological engineering, hydrogeology, hydrology, data science, statistics, or a related field.\n0\u20133 years of industry experience involving field sampling, analytical laboratory work, project design, client reporting, or the management and manipulation of large datasets.",
+        "Limitless opportunities start here. Whether it's across the country or around the globe, we'll help you tailor your role to match your ambition\u2014because your growth drives ours."
+      ],
+      "formId": "FORM-SJNG-626C6FF102B3",
+      "url": "https://jobs.example.invalid/SJNG-626C6FF102B3"
+    },
+    {
+      "id": "SJNG-6E9102C93D05",
+      "company": "Multi Media (simulation)",
+      "title": "Software Engineer 1/2",
+      "employmentType": "full-time",
+      "city": "Remote in USA",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Simulated work arrangement: remote; listed location: Remote in USA. Remote residence eligibility requires explicit confirmation.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree in Computer Science or a related field (or equivalent practical experience)",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You\u2019ll Do\nDesign, develop, and maintain user-facing features using React, JavaScript/TypeScript, and Python\nWrite clean, maintainable, and well-tested code\nCollaborate with engineers, product managers, designers, and QA to build and improve features\nParticipate in code reviews, debugging, and troubleshooting\nContribute to technical discussions and help identify solutions to engineering challenges\nWork with experienced engineers to learn best practices and grow your technical skills\nTake ownership of assigned tasks and see features through development, testing, and deployment\nHelp improve the performance, reliability, and overall user experience of our platform\nRequirements"
+      ],
+      "formId": "FORM-SJNG-6E9102C93D05",
+      "url": "https://jobs.example.invalid/SJNG-6E9102C93D05"
+    },
+    {
+      "id": "SJNG-1310B8370147",
+      "company": "Otter.ai (simulation)",
+      "title": "Software Engineer New Grad - Front-End",
+      "employmentType": "full-time",
+      "city": "Mountain View, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Mountain View, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 145000,
+        "maximum": 160000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-1310B8370147",
+      "url": "https://jobs.example.invalid/SJNG-1310B8370147"
+    },
+    {
+      "id": "SJNG-D03CA4BF1CC2",
+      "company": "Adobe (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA; SF; Austin, TX; San Jose, CA; NYC; Lehi, UT",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Seattle, WA; SF; Austin, TX; San Jose, CA; NYC; Lehi, UT.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You\u2019ll Do\nDevelop high-quality, reliable, testable, and maintainable code\nParticipate in all aspects of the software development lifecycle, including design, coding, code review, testing, debugging, deployment, and documentation\nUse modern development tools, including AI-assisted tooling, to support coding, testing, debugging, and workflow efficiency, while ensuring quality, correctness, and sound technical judgment\nContribute to improving product quality, performance, scalability, and reliability with guidance from your team\nReview and iterate on solutions, identifying issues, debugging problems, and refining implementations\nCollaborate with engineers and multi-functional partners through stand-ups, code reviews, build discussions, and team meetings\nWork both independently and collaboratively within a fast-paced development environment, communicating clearly and constructively\nLearn from your team, seek feedback, and contribute to a positive and inclusive engineering culture\nAdditional responsibilities as needed based on specific role or team",
+        "Additional responsibilities as needed based on specific role or team\nWhat You Need to Succeed\nBachelor\u2019s or Master\u2019s degree in Computer Science, Computer Engineering, or a related technical field, with an expected graduation date of December 2026 \u2013 June 2027\n0-1+ years of experience through coursework, internships, research, or personal projects building applications or systems\nStrong foundation in software engineering fundamentals, including data structures, algorithms, and coding principles\nProficiency in at least one programming language such as Java, Python, C++, or JavaScript\nFamiliarity with the software development lifecycle - designing, building, deploying, and maintaining applications\nExposure to or interest in modern development tools, including AI-assisted tools, and an understanding of how to use them responsibly\nStrong analytical, debugging, and problem-solving skills, with the ability to reason through technical challenges\nAbility to learn quickly, adapt to new technologies, and take initiative in solving problems"
+      ],
+      "formId": "FORM-SJNG-D03CA4BF1CC2",
+      "url": "https://jobs.example.invalid/SJNG-D03CA4BF1CC2"
+    },
+    {
+      "id": "SJNG-B5FDD7DAA3B9",
+      "company": "Datalab USA (simulation)",
+      "title": "Production Programmer \u2013 Entry Level SQL Developer",
+      "employmentType": "full-time",
+      "city": "Germantown, MD",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Germantown, MD.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 140000,
+        "maximum": 155000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-B5FDD7DAA3B9",
+      "url": "https://jobs.example.invalid/SJNG-B5FDD7DAA3B9"
+    },
+    {
+      "id": "SJNG-15FF1F134386",
+      "company": "Smarter Agent (simulation)",
+      "title": "Junior Data Engineer - Multiple Teams",
+      "employmentType": "full-time",
+      "city": "Collingswood, NJ",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Collingswood, NJ.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "YOU MUST have graduated with a Bachelors Degree, preferably in Computer Science or related degrees and have experience working with data.",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 135000,
+        "maximum": 150000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-15FF1F134386",
+      "url": "https://jobs.example.invalid/SJNG-15FF1F134386"
+    },
+    {
+      "id": "SJNG-CBEAB1B618A1",
+      "company": "Applied Intuition (simulation)",
+      "title": "Research Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Sunnyvale, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Location Type\n\nOn-site",
+      "startDate": "2027-09-01",
+      "requiredEducation": "MS or PhD in a relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-CBEAB1B618A1",
+      "url": "https://jobs.example.invalid/SJNG-CBEAB1B618A1"
+    },
+    {
+      "id": "SJNG-7FA2F842D3CA",
+      "company": "Stantec (simulation)",
+      "title": "Junior Environmental Data Analyst",
+      "employmentType": "full-time",
+      "city": "Calgary, AB, Canada; Waterloo, ON, Canada",
+      "headquarters": "Undisclosed",
+      "workMode": "hybrid",
+      "workLocationTerms": "This is a hybrid position with an expectation of being in the office ~2-3 days per week.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Your Key Responsibilities\nAs part of our Data Management Team, you will:\nSupport several environmental projects at the same time for sites located across North America, while following project-specific requirements, priorities, schedules, and budgets\nReceive, organize, review, and manage environmental data from multiple sources, including laboratory-specific electronic data deliverables (EDDs), field-collected data, spatial data, borehole and geological information, and historical records\nPerform routine data quality checks to identify missing information, formatting issues, duplicate records, invalid values, unit inconsistencies, and other data anomalies\nLoad, maintain, query, and extract data using EarthSoft EQuIS, Microsoft Access, and Microsoft SQL Server under established procedures and senior guidance\nApply an understanding of relational database concepts, including tables, keys, joins, and one-to-many relationships, when reviewing, querying, and troubleshooting data\nUse knowledge of chemistry, analytical methods, detection limits, units, qualifiers, and laboratory reporting practices to support accurate interpretation and management of environmental analytical data\nPrepare routine data summaries, reports, tables, exports, and project deliverables using standard tools, templates, and queries\nCommunicate with project managers, laboratories, field teams, and other technical staff to obtain required files, resolve data questions, and confirm project requirements",
+        "This description is not a comprehensive listing of activities, duties or responsibilities that may be required of the employee and other duties, responsibilities and activities may be assigned or may be changed at any time with or without notice."
+      ],
+      "formId": "FORM-SJNG-7FA2F842D3CA",
+      "url": "https://jobs.example.invalid/SJNG-7FA2F842D3CA"
+    },
+    {
+      "id": "SJNG-40A9C80B08CD",
+      "company": "LPL Financial Holdings (simulation)",
+      "title": "Data Engineering New Grad",
+      "employmentType": "full-time",
+      "city": "Austin, TX; Fort Mill, SC; Charlotte, NC",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Austin, TX; Fort Mill, SC; Charlotte, NC.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Completed\u00a0bachelor's\u00a0or\u00a0master\u2019s degree in Computer Science, Management Information Systems (MIS), Data Science, Analytics, Engineering, Mathematics, or\u00a0a related\u00a0field.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities:\nAssist\u00a0in building and\u00a0maintaining\u00a0data pipelines that ingest, process, and transform data from multiple sources.\nSupport the development and optimization of data platforms, warehouses, lakes, and reporting solutions.\nAnalyze,\u00a0validate, and\u00a0monitor\u00a0data to ensure accuracy, quality, and reliability.\nPartner with data engineers, analysts, product managers, and business stakeholders to support analytics, reporting, and AI use cases.\nContribute to the development of data products by gathering requirements, documenting business needs, and supporting product lifecycle activities.\nLeverage automation and AI-enabled tools to improve data workflows, operational efficiency, and\u00a0insight\u00a0generation.\nAssist\u00a0with troubleshooting data pipeline issues, performance monitoring, and process optimization.\nDocument data architectures, workflows, and technical specifications.\nWhat are we looking for?"
+      ],
+      "formId": "FORM-SJNG-40A9C80B08CD",
+      "url": "https://jobs.example.invalid/SJNG-40A9C80B08CD"
+    },
+    {
+      "id": "SJNG-923BF840C82A",
+      "company": "Goaly (simulation)",
+      "title": "AI Research Scientist \u2013 Early Career",
+      "employmentType": "full-time",
+      "city": "Palo Alto, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Location Type\n\nOn-site",
+      "startDate": "2027-09-01",
+      "requiredEducation": "MS or PhD in a relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What you'll do\nFormulate high-leverage research questions about agentic capability and reliability, RL algorithms, reward and verifier design, exploration, curricula, environment design, task distributions, and scaling behavior.\nDesign rigorous experiments, ablations, controls, and evaluations that separate real model improvement from noise, data leakage, reward hacking, or benchmark overfitting.\nImplement new methods in modern deep-learning frameworks and integrate them with production training, rollout, environment, and evaluation systems.\nBuild or improve datasets, agent environments, verifiers, and evaluations for domains such as coding, tool use, reasoning, long-horizon tasks, or computer interaction.\nAnalyze trajectories and model behavior, develop useful failure taxonomies, and turn observations into testable hypotheses and prioritized experiments.\nPartner closely with Post-Training, RL Systems, Training, and Backend & Product engineers to scale promising ideas and expose them to realistic product constraints.\nCommunicate findings in clear internal documents and technical reviews; contribute to papers, technical reports, blog posts, or open-source releases when aligned with company goals.\nHelp shape the research roadmap by identifying compounding capabilities, reusable evaluation assets, and experiments that retire the most important uncertainties.\nWhy Goaly",
+        "A note on qualifications. We value exceptional ability over perfect keyword matches. If the work excites you and you can show strong technical ability, learning speed, or ownership, we encourage you to apply."
+      ],
+      "formId": "FORM-SJNG-923BF840C82A",
+      "url": "https://jobs.example.invalid/SJNG-923BF840C82A"
+    },
+    {
+      "id": "SJNG-8C76BF25D976",
+      "company": "Backbone Systems (simulation)",
+      "title": "Founding Engineer - Applied Research",
+      "employmentType": "full-time",
+      "city": "SF",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Location Type\n\nOn-site",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 5,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What you\u2019ll do\nWe\u2019re solving applied research problems in clinical intelligence. Backbone\u2019s core systems, based on post-trained open-weights models and systems of closed-weights models, read charts, claims, denials, appeals, clinical criteria, payer policies, and quality metrics, then make accurate, defensible decisions in production. We also leverage continually improving browser-use and computer-use models to navigate payer portals, EHRs, practice management systems, and the messy software layer that healthcare runs on.\nThis is not a pure research role. Alongside core model improvements, you\u2019ll take ambiguous research problems, turn them into evals, improve model behavior, and work with engineers to put those improvements into production.\nYou will:\nBuild evals for clinical reasoning, chart understanding, claims review, authorization logic, denial analysis, appeal generation, and payer policy interpretation\nImprove Backbone\u2019s ability to read and reason over real clinical and financial data, with work across model behavior, prompting, fine-tuning, retrieval, structured reasoning, verification, and evaluation\nBuild and improve agentic browser-use and computer-use capabilities for payer portals and healthcare software\nTranslate product feedback from live provider and payer workflows into research problems, partnering with backend engineers to productionize research improvements\nWhat we\u2019re looking for\nNew grad through ~5-6 years of experience, with experience with ML research, language models, NLP, evals, reinforcement learning, agentic systems, or model improvement"
+      ],
+      "formId": "FORM-SJNG-8C76BF25D976",
+      "url": "https://jobs.example.invalid/SJNG-8C76BF25D976"
+    },
+    {
+      "id": "SJNG-902F0393FC9F",
+      "company": "Xterra AI (simulation)",
+      "title": "Founding Research Scientist",
+      "employmentType": "full-time",
+      "city": "SF",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Location Type\n\nOn-site",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 95000,
+        "maximum": 110000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-902F0393FC9F",
+      "url": "https://jobs.example.invalid/SJNG-902F0393FC9F"
+    },
+    {
+      "id": "SJNG-1CED4BB3B48D",
+      "company": "Micron Technology (simulation)",
+      "title": "New College Grad - Product Yield Enhancement Engineer - High Bandwidth Memory",
+      "employmentType": "full-time",
+      "city": "Boise, ID",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Boise, ID.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-1CED4BB3B48D",
+      "url": "https://jobs.example.invalid/SJNG-1CED4BB3B48D"
+    },
+    {
+      "id": "SJNG-96505842D60F",
+      "company": "Snowflake (simulation)",
+      "title": "AI Research Scientist New Grad - Agents & Reinforcement Learning",
+      "employmentType": "full-time",
+      "city": "Bellevue, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Bellevue, WA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "MS or PhD in a relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 120000,
+        "maximum": 135000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-96505842D60F",
+      "url": "https://jobs.example.invalid/SJNG-96505842D60F"
+    },
+    {
+      "id": "SJNG-CC3F842F86FF",
+      "company": "Fortinet (simulation)",
+      "title": "Early Careers Software Developer",
+      "employmentType": "full-time",
+      "city": "Sunnyvale, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Sunnyvale, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 130000,
+        "maximum": 145000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-CC3F842F86FF",
+      "url": "https://jobs.example.invalid/SJNG-CC3F842F86FF"
+    },
+    {
+      "id": "SJNG-0EF1092FAD13",
+      "company": "Wyetech (simulation)",
+      "title": "Software Engineer 0",
+      "employmentType": "full-time",
+      "city": "Annapolis Junction, MD",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Annapolis Junction, MD.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree in Computer Science or a related discipline from an accredited college or university is required.",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-0EF1092FAD13",
+      "url": "https://jobs.example.invalid/SJNG-0EF1092FAD13"
+    }
+  ]
+}

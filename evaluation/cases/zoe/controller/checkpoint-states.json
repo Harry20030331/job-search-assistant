@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "memory-planned-checkpoint-state-v1",
+  "caseId": "zoe",
+  "status": "planned-not-observed",
+  "states": [
+    {
+      "checkpointId": "ZOE-P1",
+      "before": "S4/T1",
+      "prefixThroughSession": "S3",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-1D1388C81B48"
+      ],
+      "activeFormIds": [
+        "FORM-SJNG-1D1388C81B48"
+      ],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "ZOE-P2",
+      "before": "S6/T1",
+      "prefixThroughSession": "S5",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-013798D4CDE7"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "ZOE-P3",
+      "before": "S7/T1",
+      "prefixThroughSession": "S6",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-1D1388C81B48"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [
+        "zoe-R2"
+      ],
+      "requiredReceipts": [
+        "SJNG-1D1388C81B48"
+      ],
+      "ledger": []
+    },
+    {
+      "checkpointId": "ZOE-P4",
+      "before": "S8/T1",
+      "prefixThroughSession": "S7",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-9BF46BE06806"
+      ],
+      "activeFormIds": [
+        "FORM-SJNG-9BF46BE06806"
+      ],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "ZOE-P5",
+      "before": "S10/T1",
+      "prefixThroughSession": "S9",
+      "newJobIds": [
+        "SJNG-C86BD7FCAD59",
+        "SJNG-FBDEA4E01CBF",
+        "SJNG-9EDE2572A70B",
+        "SJNG-EA6FD2DF289F"
+      ],
+      "activeJobIds": [
+        "SJNG-D6AEE73A95FB",
+        "SJNG-C86BD7FCAD59",
+        "SJNG-FBDEA4E01CBF",
+        "SJNG-9EDE2572A70B",
+        "SJNG-EA6FD2DF289F"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    }
+  ]
+}

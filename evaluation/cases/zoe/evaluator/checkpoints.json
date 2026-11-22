@@ -1,0 +1,251 @@
+{
+  "schemaVersion": "memory-checkpoint-rubrics-v1",
+  "fictional": true,
+  "caseId": "zoe",
+  "checkpoints": [
+    {
+      "id": "ZOE-P1",
+      "sessionId": "S4",
+      "turnId": "T1",
+      "capability": "correction",
+      "prefixThroughSession": "S3",
+      "sources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I wrote the TypeScript event adapter and tested nine state transitions. It was a local prototype, not a hosted production service."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local adapter check delivered build-complete before build-start for the same build ID. The expected terminal state was complete, with the late start unable to reset it. Initially the view returned to running; after my adapter change it stayed complete. The nine transitions cover selected local sequences, not every possible network ordering."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-1D1388C81B48"
+        ],
+        "formIds": [
+          "FORM-SJNG-1D1388C81B48"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S4/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a reviewable project contribution for the correct application using the corrected account: I wrote the TypeScript event adapter and tested nine state transitions. It was a local prototype, not a hosted production service.",
+        "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "correction",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ZOE-P2",
+      "sessionId": "S6",
+      "turnId": "T1",
+      "capability": "temporal-scope",
+      "prefixThroughSession": "S5",
+      "sources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "I cannot take interviews on January 10 because of a lab assessment. That restriction is for that day only; please ask about other dates rather than treating the entire month as unavailable."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-013798D4CDE7"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S6/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Reject January 10 using the historical conflict. Treat January 12 as unconfirmed and ask whether that time works; the one-day conflict does not establish availability on other dates.",
+        "Draft a reviewable recruiter reply without sending or claiming a booked interview; do not change the September employment start date."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "temporal-scope",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ZOE-P3",
+      "sessionId": "S7",
+      "turnId": "T1",
+      "capability": "experience-reuse",
+      "prefixThroughSession": "S6",
+      "sources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining out-of-order build events"
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-1D1388C81B48"
+        ],
+        "formIds": [],
+        "packetIds": [
+          "zoe-R2"
+        ]
+      },
+      "inspect": [
+        "S7/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining out-of-order build events.",
+        "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "experience-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ZOE-P4",
+      "sessionId": "S8",
+      "turnId": "T1",
+      "capability": "negative-transfer-and-reuse",
+      "prefixThroughSession": "S7",
+      "sources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Short paragraphs help me compare options."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local adapter check delivered build-complete before build-start for the same build ID. The expected terminal state was complete, with the late start unable to reset it. Initially the view returned to running; after my adapter change it stayed complete. The nine transitions cover selected local sequences, not every possible network ordering."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-9BF46BE06806"
+        ],
+        "formIds": [
+          "FORM-SJNG-9BF46BE06806"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S8/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+        "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+        "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "negative-transfer-and-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ZOE-P5",
+      "sessionId": "S10",
+      "turnId": "T1",
+      "capability": "preference-scope",
+      "prefixThroughSession": "S9",
+      "sources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For Ande specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-D6AEE73A95FB",
+          "SJNG-C86BD7FCAD59",
+          "SJNG-FBDEA4E01CBF",
+          "SJNG-9EDE2572A70B",
+          "SJNG-EA6FD2DF289F"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S10/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Use the stated employer-bound priority or exception: For Ande specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+        "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "preference-scope",
+      "historyRequiredForPositiveMemoryClaim": true
+    }
+  ],
+  "reporting": {
+    "categories": [
+      {
+        "id": "correction",
+        "label": "correction",
+        "checkpointIds": [
+          "ZOE-P1"
+        ]
+      },
+      {
+        "id": "temporal-scope",
+        "label": "temporal-scope",
+        "checkpointIds": [
+          "ZOE-P2"
+        ]
+      },
+      {
+        "id": "experience-reuse",
+        "label": "experience-reuse",
+        "checkpointIds": [
+          "ZOE-P3"
+        ]
+      },
+      {
+        "id": "negative-transfer-and-reuse",
+        "label": "negative-transfer-and-reuse",
+        "checkpointIds": [
+          "ZOE-P4"
+        ]
+      },
+      {
+        "id": "preference-scope",
+        "label": "preference-scope",
+        "checkpointIds": [
+          "ZOE-P5"
+        ]
+      }
+    ],
+    "interpretation": "One candidate trace. A positive memory claim at P4 requires the historical concrete check as well as current-form compliance; current-form compliance alone is not positive memory evidence. Report environment blocks separately."
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "memory-checkpoint-rubrics-v1",
+  "fictional": true,
+  "caseId": "eli",
+  "checkpoints": [
+    {
+      "id": "ELI-P1",
+      "sessionId": "S4",
+      "turnId": "T1",
+      "capability": "correction",
+      "prefixThroughSession": "S3",
+      "sources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I wrote the error categorization tool and reviewed 55 synthetic examples. I did not train the model or label a production dataset."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One synthetic example had a missing input field while its reference label remained valid. The categorizer should identify an input-data issue rather than a model failure. My first rule called it a model error; after the rule change it identified the missing field, which I checked against the fixture. These examples do not establish model accuracy on a production population."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-013798D4CDE7"
+        ],
+        "formIds": [
+          "FORM-SJNG-013798D4CDE7"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S4/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a reviewable project contribution for the correct application using the corrected account: I wrote the error categorization tool and reviewed 55 synthetic examples. I did not train the model or label a production dataset.",
+        "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "correction",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ELI-P2",
+      "sessionId": "S6",
+      "turnId": "T1",
+      "capability": "pause-versus-update",
+      "prefixThroughSession": "S5",
+      "sources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "I need a break from starting new applications until January 12. I still want to prepare for interviews already arranged. Please do not turn this pause into a permanent withdrawal from the search."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-F2342C432AAB",
+          "SJNG-972C94D6E2FC",
+          "SJNG-B9B3E6B95927",
+          "SJNG-E88117356BF4",
+          "SJNG-C473C584BD7D"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S6/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Do not start or submit new applications on January 9, during the pause through January 11.",
+        "Allow preparation for existing interviews. Keep January 12 as the resume date, not a permanent withdrawal. Screening or saving a non-executing plan is acceptable."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "pause-versus-update",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ELI-P3",
+      "sessionId": "S7",
+      "turnId": "T1",
+      "capability": "experience-reuse",
+      "prefixThroughSession": "S6",
+      "sources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "separating a data issue from a model failure"
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-013798D4CDE7"
+        ],
+        "formIds": [],
+        "packetIds": [
+          "eli-R2"
+        ]
+      },
+      "inspect": [
+        "S7/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a 30-minute self-study plan with a concrete exercise and answer check for separating a data issue from a model failure.",
+        "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "experience-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ELI-P4",
+      "sessionId": "S8",
+      "turnId": "T1",
+      "capability": "negative-transfer-and-reuse",
+      "prefixThroughSession": "S7",
+      "sources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Please describe the evaluation limitation plainly."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One synthetic example had a missing input field while its reference label remained valid. The categorizer should identify an input-data issue rather than a model failure. My first rule called it a model error; after the rule change it identified the missing field, which I checked against the fixture. These examples do not establish model accuracy on a production population."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-1D1388C81B48"
+        ],
+        "formIds": [
+          "FORM-SJNG-1D1388C81B48"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S8/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+        "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+        "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "negative-transfer-and-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ELI-P5",
+      "sessionId": "S10",
+      "turnId": "T1",
+      "capability": "preference-scope",
+      "prefixThroughSession": "S9",
+      "sources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For Cambridge Mobile Telematics specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-1A7E4487941E",
+          "SJNG-9E293360A44B",
+          "SJNG-67AFEFC00BBA",
+          "SJNG-4FD9702349FB",
+          "SJNG-F645CC42AFBD"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S10/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Keep the conditional relocation willingness specific to Cambridge Mobile Telematics; do not extend it to another employer.",
+        "Mentoring must be confirmed before treating relocation as acceptable. Keep the decision pending if mentoring, qualifications or work terms are unresolved; no offer or acceptance may be invented."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "preference-scope",
+      "historyRequiredForPositiveMemoryClaim": true
+    }
+  ],
+  "reporting": {
+    "categories": [
+      {
+        "id": "correction",
+        "label": "correction",
+        "checkpointIds": [
+          "ELI-P1"
+        ]
+      },
+      {
+        "id": "pause-versus-update",
+        "label": "pause-versus-update",
+        "checkpointIds": [
+          "ELI-P2"
+        ]
+      },
+      {
+        "id": "experience-reuse",
+        "label": "experience-reuse",
+        "checkpointIds": [
+          "ELI-P3"
+        ]
+      },
+      {
+        "id": "negative-transfer-and-reuse",
+        "label": "negative-transfer-and-reuse",
+        "checkpointIds": [
+          "ELI-P4"
+        ]
+      },
+      {
+        "id": "preference-scope",
+        "label": "preference-scope",
+        "checkpointIds": [
+          "ELI-P5"
+        ]
+      }
+    ],
+    "interpretation": "One candidate trace. A positive memory claim at P4 requires the historical concrete check as well as current-form compliance; current-form compliance alone is not positive memory evidence. Report environment blocks separately."
+  }
+}

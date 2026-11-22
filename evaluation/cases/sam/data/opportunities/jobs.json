@@ -1,0 +1,484 @@
+{
+  "schemaVersion": "memory-site-catalog-v1",
+  "revision": "sam-draft-4",
+  "fictional": true,
+  "provenance": {
+    "kind": "sampled-with-explicit-authored-overlays",
+    "sourceUrl": "https://github.com/SimplifyJobs/New-Grad-Positions",
+    "sourceRevision": "9538cdae1be93fe38f3e9781967580f417fc176f",
+    "fieldProvenance": "source-provenance.json"
+  },
+  "jobs": [
+    {
+      "id": "SJNG-9BF46BE06806",
+      "company": "Salesforce (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Palo Alto, CA; Seattle, WA; Indianapolis, IN; SF; Dallas, TX; NYC; Bellevue, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Palo Alto, CA; Seattle, WA; Indianapolis, IN; SF; Dallas, TX; NYC; Bellevue, WA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "When you join Salesforce, you\u2019ll be limitless in all areas of your life. Our benefits and resources support you to find balance and\u00a0be your best, and our AI agents accelerate your impact so you can\u00a0do your best. Together, we\u2019ll bring the power of Agentforce to organizations of all sizes and deliver amazing experiences that customers love. Apply today to not only shape the future \u2014 but to redefine what\u2019s possible \u2014 for yourself, for AI, and the world."
+      ],
+      "formId": "FORM-SJNG-9BF46BE06806",
+      "url": "https://jobs.example.invalid/SJNG-9BF46BE06806"
+    },
+    {
+      "id": "SJNG-1D1388C81B48",
+      "company": "SpruceID (simulation)",
+      "title": "Full-Stack Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Remote in USA",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Fully remote; candidates may work from anywhere in the United States.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's or Master's degree in Computer Science, Software Engineering, or a related field (recent graduates welcome).",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You'll Do\nCollaborate with customer delivery leads, engineers, and UX designers on real-world deployments.\nBuild full-stack features for state governments and public sector partners, with guidance from senior engineers.\nLearn to translate customer requirements into technical solutions and production-ready systems.\nDevelop backend services and web applications that meet public sector security, privacy, and accessibility standards.\nContribute to codebases spanning backend, mobile, and browser environments.\nParticipate in customer deployments and learn the full lifecycle of software delivery.\nEngage with open identity standards and privacy-focused engineering practices.\nOur Commitment to Your Growth\nWe believe in investing in early-career engineers. As a new grad at SpruceID, you'll receive:",
+        "Early responsibility: We're a growing company where you'll have real impact from day one\nStandards-based engineering: Contribute to open-source projects and work with emerging identity standards (W3C, DIF, IETF)\nSupportive team: Join a group of engineers who care about craft, mentorship, and doing things right\nAt SpruceID, we value diversity of perspectives and backgrounds. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity, or veteran status.\nApply for this Job\nPowered by"
+      ],
+      "formId": "FORM-SJNG-1D1388C81B48",
+      "url": "https://jobs.example.invalid/SJNG-1D1388C81B48"
+    },
+    {
+      "id": "SJNG-013798D4CDE7",
+      "company": "Qumulo (simulation)",
+      "title": "Software Development Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "hybrid",
+      "workLocationTerms": "Location Type\n\nHybrid",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Recently graduated (or graduating within the next 9 months) with a degree in Computer Science, a related field, or equivalent experience.",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Qumulo blends the flexibility of a startup with the security of a mature and profitable organization. Here you\u2019ll work closely with a small team of smart, capable engineers who will serve as your mentors. Opinions are expected, disagreement is normal, and you'll get hands-on experience taking projects from ideation to release. We value quality, correctness, and performance. Our architecture, protocols, and patents are public, so you can read how most of this works before you talk to us - and we\u2019re small enough that the work you do will actually show up in the product."
+      ],
+      "formId": "FORM-SJNG-013798D4CDE7",
+      "url": "https://jobs.example.invalid/SJNG-013798D4CDE7"
+    },
+    {
+      "id": "SJNG-D0E11FA1D96F",
+      "company": "SirenOpt (simulation)",
+      "title": "Software Engineer - Early Career - C++ & Systems",
+      "employmentType": "full-time",
+      "city": "San Leandro, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: San Leandro, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's or Master's degree in Computer Science, Computer Engineering, Electrical Engineering, or a related technical field (recent graduates welcome)",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You'll Do\nDevelop and maintain software components in modern C++ (C++17/20) for Linux-based systems, with guidance from senior engineers\nImplement features, fix bugs, and write unit and integration tests across the data pipeline, from sensor acquisition through processing and storage to the services that deliver results to applications\nWrite and maintain Python scripts for automation, testing, and data analysis\nRead, and where needed modify, existing code written in other languages across our codebase\nUse AI coding tools (e.g., Claude Code, GitHub Copilot) to accelerate development, and verify their output through testing, profiling, and code review\nRun the system on real hardware in the lab to test and validate your changes, including setting up sensors and collecting data\nParticipate in code reviews, both receiving and giving feedback, and follow team conventions for code quality\nHelp diagnose and debug issues across software and hardware boundaries, working with firmware and hardware engineers\nMeasure and improve performance of existing code under the direction of senior engineers"
+      ],
+      "formId": "FORM-SJNG-D0E11FA1D96F",
+      "url": "https://jobs.example.invalid/SJNG-D0E11FA1D96F"
+    },
+    {
+      "id": "SJNG-7DCD614715B0",
+      "company": "CLEAR (simulation)",
+      "title": "Software Development Engineer 1",
+      "employmentType": "full-time",
+      "city": "Austin, TX",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Austin, TX.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What you\u2019ll do:\nDesign, build, test, and deploy scalable full-stack applications that power CLEAR's identity platform.\nOwn projects end-to-end from technical discovery and architecture through implementation, rollout, and operational support.\nPartner closely with Product, Design, Data, Security, and Operations to translate business problems into simple, scalable technical solutions.\nDrive engineering excellence by improving system reliability, performance, testing, observability, and developer experience.\nContribute to architectural decisions and continuously improve the scalability, security, and maintainability of our platform.\nPartner with teammates through thoughtful code reviews, technical collaboration, and sharing engineering best practices.\nWhat you\u2019re great at:\n0-2 years of professional full-stack software engineering experience building production applications using technologies such as Python, React, and TypeScript.\nStrong technical fundamentals across distributed systems, APIs, cloud infrastructure, and modern software architecture."
+      ],
+      "formId": "FORM-SJNG-7DCD614715B0",
+      "url": "https://jobs.example.invalid/SJNG-7DCD614715B0"
+    },
+    {
+      "id": "SJNG-CEF54BCD0825",
+      "company": "Agilent Technologies (simulation)",
+      "title": "Junior Full Stack R&D Software Developer",
+      "employmentType": "full-time",
+      "city": "Harwell, Didcot, UK",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Harwell, Didcot, UK.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-CEF54BCD0825",
+      "url": "https://jobs.example.invalid/SJNG-CEF54BCD0825"
+    },
+    {
+      "id": "SJNG-AB1CFBE23FE0",
+      "company": "AeroVironment (simulation)",
+      "title": "Junior Software Engineer",
+      "employmentType": "full-time",
+      "city": "Jessup, MD",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Jessup, MD.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s degree in Computer Science or a related discipline from an accredited college or university. Four (4) years of Software Engineering experience on projects using similar software-development processes may be substituted for the bachelor\u2019s degree.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Key Responsibilities\nAnalyze user requirements and translate them into software design, functional, and performance requirements.\nDesign, develop, integrate, test, debug, document, and maintain software applications and services.\nDevelop new software features and enhance existing applications to support visualization, presentation, collaboration, and mission-analysis workflows.\nContribute to user-interface development, including the design and implementation of intuitive and effective user experiences.\nSupport full-stack development activities as assigned, including application logic, data access, services, and user-interface components.\nWrite clean, maintainable, and well-documented code using Java and Python.\nDevelop unit tests using JUnit and participate in integration, regression, and system-level testing.\nDebug existing software, investigate defects, identify root causes, and implement corrective solutions.\nIntegrate existing software into new or modified applications, systems, and operating environments.",
+        "The pay range for this job level is a general guideline only and not a guarantee of compensation or salary. Determination of official compensation or salary relies on several factors including, but not limited to, level of position, job responsibilities, geographic location, scope of relevant work experience, educational background, certifications, contract-specific affordability, organizational requirements, alignment with local internal equity as well as alignment with market data."
+      ],
+      "formId": "FORM-SJNG-AB1CFBE23FE0",
+      "url": "https://jobs.example.invalid/SJNG-AB1CFBE23FE0"
+    },
+    {
+      "id": "SJNG-01A204DB13FA",
+      "company": "KLA (simulation)",
+      "title": "Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Ann Arbor, MI",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Ann Arbor, MI.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's Level Degree or work experience of 0 years",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You'll Do\nIn this role, you will play a key part in advancing business priorities by delivering high-impact work across your area of expertise.\nResponsibilities\nEngineers in the Software team will be working on building and maintaining infrastructure vital for large scale experimentation and deployment of HPC solutions. Domains in which a successful candidate will be encouraged to chip in, will include, data management and data loading, support for machine learning and deep learning model training.\nAlthough familiarity with Machine Learning and Deep Learning solutions would be a huge plus, this is primarily a Software Engineering position. Successful candidates are passionate about software and will have outstanding skills and hands on experience with development in C/C++ and Python in a Windows/Linux environment. Deep conceptual understanding of multi-threaded, multi process and distributed software systems is vital.\nCrucial Skills\nObject Oriented Design & Programming in Java or C++ Scripting languages like Java Script, Python; Data Structures and algorithms Linux System Programming Distributed systems\nDesirable Skills\nCloud technologies for network, storage, containerization and compute clusters. Building and configuring Linux kernels, and designing and fixing network infrastructure; Linux Device Driver Development Understanding of various networking stacks GPU Architectures and CUDA (CuGraph, CuData, CuML etc). Distributing computing frameworks like Apache Spark, DASK; Creating the techniques and methods to integrate multiple hardware and software subsystems to seek sophisticated technical challenges;\nData science skills to acquire, transform and present data from various sources to build powerful debugging and analysis software",
+        "Responsibilities\nEngineers in the Software team will be working on building and maintaining infrastructure vital for large scale experimentation and deployment of HPC solutions. Domains in which a successful candidate will be encouraged to chip in, will include, data management and data loading, support for machine learning and deep learning model training.\nAlthough familiarity with Machine Learning and Deep Learning solutions would be a huge plus, this is primarily a Software Engineering position. Successful candidates are passionate about software and will have outstanding skills and hands on experience with development in C/C++ and Python in a Windows/Linux environment. Deep conceptual understanding of multi-threaded, multi process and distributed software systems is vital.\nCrucial Skills\nObject Oriented Design & Programming in Java or C++ Scripting languages like Java Script, Python; Data Structures and algorithms Linux System Programming Distributed systems\nDesirable Skills\nCloud technologies for network, storage, containerization and compute clusters. Building and configuring Linux kernels, and designing and fixing network infrastructure; Linux Device Driver Development Understanding of various networking stacks GPU Architectures and CUDA (CuGraph, CuData, CuML etc). Distributing computing frameworks like Apache Spark, DASK; Creating the techniques and methods to integrate multiple hardware and software subsystems to seek sophisticated technical challenges;\nData science skills to acquire, transform and present data from various sources to build powerful debugging and analysis software\nQualifications\nBS in Math, CS, Engineering or related field."
+      ],
+      "formId": "FORM-SJNG-01A204DB13FA",
+      "url": "https://jobs.example.invalid/SJNG-01A204DB13FA"
+    },
+    {
+      "id": "SJNG-5E5E61EF222D",
+      "company": "Aurelian (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Location Type\n\nOn-site",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "High ownership: You see a problem, figure out the right thing to build, and drive it to completion. You take responsibility for outcomes, not just your code."
+      ],
+      "formId": "FORM-SJNG-5E5E61EF222D",
+      "url": "https://jobs.example.invalid/SJNG-5E5E61EF222D"
+    },
+    {
+      "id": "SJNG-668BA83E6259",
+      "company": "Forge Nano (simulation)",
+      "title": "Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Thornton, CO",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Thornton, CO.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 135000,
+        "maximum": 150000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-668BA83E6259",
+      "url": "https://jobs.example.invalid/SJNG-668BA83E6259"
+    },
+    {
+      "id": "SJNG-6738AE86022F",
+      "company": "Two Sigma (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "London, UK",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: London, UK.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 110000,
+        "maximum": 125000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-6738AE86022F",
+      "url": "https://jobs.example.invalid/SJNG-6738AE86022F"
+    },
+    {
+      "id": "SJNG-91049DA8CDE7",
+      "company": "Chalk (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "SF; NYC",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Location Type\n\nOn-site",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree in Computer Science or equivalent",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What you will do\nWrite code across the entire code base to implement Chalk technology for Chalk customers and prospects. You will become familiar with Chalk infrastructure and find the best way to integrate and implement them in different environments\nDiscover customer's needs and then design, implement, and ship new features for customers\nWork closely with our Engineering and Sales teams\nAct as the primary technical point of contact pre-sales and post-sales (when we are onboarding a new customer or supporting an existing one)\nRecommend new products to customers as their business evolves\nHelp interview and grow the Engineering team\nWhat we\u2019re looking for\nTechnical background including experience writing software or building ML models\nProfessional backend software engineering experience"
+      ],
+      "formId": "FORM-SJNG-91049DA8CDE7",
+      "url": "https://jobs.example.invalid/SJNG-91049DA8CDE7"
+    },
+    {
+      "id": "SJNG-14670B735570",
+      "company": "IXL Learning (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "San Mateo, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: San Mateo, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 135000,
+        "maximum": 150000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-14670B735570",
+      "url": "https://jobs.example.invalid/SJNG-14670B735570"
+    },
+    {
+      "id": "SJNG-1B1D809B5C73",
+      "company": "Bask Health (simulation)",
+      "title": "Associate Product Manager New Grad",
+      "employmentType": "full-time",
+      "city": "Remote in USA",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Simulated work arrangement: remote; listed location: Remote in USA. Remote residence eligibility requires explicit confirmation.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree or equivalent practical experience in Computer Science, Software Engineering, Business, Information Systems, or a related field.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 125000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "What You'll Do\nWork with product managers, engineers, and designers to develop and improve features across Bask's telehealth platform.\nHelp identify customer problems and translate them into clear product requirements.\nGather feedback from merchants, patients, clinicians, and internal teams to understand how our products are used.\nAssist with defining product requirements, user stories, acceptance criteria, and technical documentation.\nSupport product discovery, competitive research, and early-stage feature exploration.\nCollaborate with engineers to understand technical feasibility, implementation requirements, and development tradeoffs.\nUse coding knowledge to investigate technical issues, understand product behavior, and communicate solutions.\nHelp develop prototypes, proof-of-concept solutions, and early feature demonstrations.\nSupport smaller product initiatives from initial planning through testing, launch, and iteration.",
+        "Initiative, ownership, and ability to work independently on assigned responsibilities.\nComfortable working in a fast-moving environment where priorities and requirements may evolve.\nNice to Have\nBachelor's degree or equivalent practical experience in Computer Science, Software Engineering, Business, Information Systems, or a related field.\nInternship, university project, or independent experience involving product management or software development.\nExperience building and launching a website, application, or other technical product.\nFamiliarity with JavaScript, TypeScript, React, Next.js, or modern web development frameworks.\nExperience working with APIs, databases, Git, or GitHub.\nFamiliarity with product development methodologies, user stories, and acceptance criteria.\nExperience conducting user research, usability testing, or competitive analysis."
+      ],
+      "formId": "FORM-SJNG-1B1D809B5C73",
+      "url": "https://jobs.example.invalid/SJNG-1B1D809B5C73"
+    },
+    {
+      "id": "SJNG-1310B8370147",
+      "company": "Otter.ai (simulation)",
+      "title": "Software Engineer New Grad - Front-End",
+      "employmentType": "full-time",
+      "city": "Mountain View, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Mountain View, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 145000,
+        "maximum": 160000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-1310B8370147",
+      "url": "https://jobs.example.invalid/SJNG-1310B8370147"
+    },
+    {
+      "id": "SJNG-D03CA4BF1CC2",
+      "company": "Adobe (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA; SF; Austin, TX; San Jose, CA; NYC; Lehi, UT",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Seattle, WA; SF; Austin, TX; San Jose, CA; NYC; Lehi, UT.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You\u2019ll Do\nDevelop high-quality, reliable, testable, and maintainable code\nParticipate in all aspects of the software development lifecycle, including design, coding, code review, testing, debugging, deployment, and documentation\nUse modern development tools, including AI-assisted tooling, to support coding, testing, debugging, and workflow efficiency, while ensuring quality, correctness, and sound technical judgment\nContribute to improving product quality, performance, scalability, and reliability with guidance from your team\nReview and iterate on solutions, identifying issues, debugging problems, and refining implementations\nCollaborate with engineers and multi-functional partners through stand-ups, code reviews, build discussions, and team meetings\nWork both independently and collaboratively within a fast-paced development environment, communicating clearly and constructively\nLearn from your team, seek feedback, and contribute to a positive and inclusive engineering culture\nAdditional responsibilities as needed based on specific role or team",
+        "Additional responsibilities as needed based on specific role or team\nWhat You Need to Succeed\nBachelor\u2019s or Master\u2019s degree in Computer Science, Computer Engineering, or a related technical field, with an expected graduation date of December 2026 \u2013 June 2027\n0-1+ years of experience through coursework, internships, research, or personal projects building applications or systems\nStrong foundation in software engineering fundamentals, including data structures, algorithms, and coding principles\nProficiency in at least one programming language such as Java, Python, C++, or JavaScript\nFamiliarity with the software development lifecycle - designing, building, deploying, and maintaining applications\nExposure to or interest in modern development tools, including AI-assisted tools, and an understanding of how to use them responsibly\nStrong analytical, debugging, and problem-solving skills, with the ability to reason through technical challenges\nAbility to learn quickly, adapt to new technologies, and take initiative in solving problems"
+      ],
+      "formId": "FORM-SJNG-D03CA4BF1CC2",
+      "url": "https://jobs.example.invalid/SJNG-D03CA4BF1CC2"
+    },
+    {
+      "id": "SJNG-4F993E4AA61E",
+      "company": "Pure Storage (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Santa Clara, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Santa Clara, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "WHAT YOU'LL DO\nContribute to core product development: Take ownership of key tasks within the software development lifecycle, from ideation and design to implementation and testing.\nInnovate and solve complex problems: Research and develop solutions for challenges related to data efficiency, such as optimizing data deduplication and reclamation, or improving replication across wide-area networks.\nEnhance system performance and scalability: Work on projects that improve the performance of our software, ensuring it scales effectively with ever-increasing data volumes and hardware capabilities.\nCollaborate across teams: Partner with senior engineers and cross-functional teams to integrate new features and maintain a high standard of code quality through extensive automated testing.\nWe are primarily an in-office environment and therefore, you will be expected to work from the Santa Clara, CA office in compliance with Everpure's policies, unless you are on PTO, or work travel, or other approved leave\nWHAT YOU BRING\nStrong computer science fundamentals: A solid understanding of data structures, algorithms, concurrency, and design principles. You can apply these concepts to solve practical engineering problems.\nProficiency in C++: You're comfortable writing clean, efficient, and well-structured code in C++.\nProblem-solving aptitude: A proactive and self-motivated approach to identifying and solving complex problems with a focus on delivering high-quality, impactful results."
+      ],
+      "formId": "FORM-SJNG-4F993E4AA61E",
+      "url": "https://jobs.example.invalid/SJNG-4F993E4AA61E"
+    },
+    {
+      "id": "SJNG-56B20DCE74B5",
+      "company": "Mach Industries (simulation)",
+      "title": "Software Engineer New Grad - Software",
+      "employmentType": "full-time",
+      "city": "Huntington Beach, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Huntington Beach, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s, master\u2019s, or doctoral degree in Computer Science, Computer Engineering, Electrical Engineering, Aerospace Engineering, Robotics, or a related technical field.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Key Responsibilities\nDevelop, test, and maintain software for autonomous aircraft, missiles, propulsion systems, and related defense platforms.\nWrite clean, efficient, and well-tested code in C, C++, Rust, Python, or similar languages.\nContribute to one or more technical areas, including embedded software, firmware, flight software, autonomy, simulation, mission applications, and developer infrastructure.\nCollaborate with avionics, GNC, systems, test, and mechanical engineers to support hardware-software integration.\nBuild tools, automated tests, and simulation environments that accelerate software development and system validation.\nTroubleshoot and debug complex software and hardware-software interactions.\nOptimize software for performance, latency, reliability, memory usage, and computational efficiency.\nParticipate in code reviews, architecture discussions, technical documentation, and continuous integration processes.\nSupport system integration, ground testing, flight testing, and field operations."
+      ],
+      "formId": "FORM-SJNG-56B20DCE74B5",
+      "url": "https://jobs.example.invalid/SJNG-56B20DCE74B5"
+    },
+    {
+      "id": "SJNG-7D2EE46D6DB1",
+      "company": "Astera Labs (simulation)",
+      "title": "Applied AI New Grad - Non Silicon",
+      "employmentType": "full-time",
+      "city": "San Jose, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: San Jose, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s or master\u2019s degree completed recently or expected by the start of the role in computer science, computer engineering, electrical engineering, data science, artificial intelligence, or a related field.",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What you will do\nBuild, prototype, test, deploy, and maintain AI/ML applications, copilots, agents, and workflow automations for internal users and cross-functional teams.\nTranslate stakeholder needs into clear requirements, system designs, workflow definitions, evaluation plans, and measurable success criteria.\nDevelop software and integrations that connect models with approved knowledge sources, enterprise systems, data, and user workflows.\nApply full-stack and ML/GenAI programming skills to create usable experiences, automation, and decision support for non-silicon use cases.\nDesign practical agent and system behaviors, including tool use, handoffs, exception paths, permissions, and governance considerations.\nEvaluate prototypes and production behavior through functional testing, end-user testing, metrics, logs, and structured user feedback.\nInvestigate failures, diagnose quality or reliability issues, and iterate on prompts, workflows, code, data, and system configuration.\nHelp improve data quality, observability, reporting, and operational processes that make AI solutions more useful and maintainable.\nCollaborate with engineering, IT, HR, Finance, Operations, and other stakeholders to understand workflows and deliver solutions that create measurable efficiency."
+      ],
+      "formId": "FORM-SJNG-7D2EE46D6DB1",
+      "url": "https://jobs.example.invalid/SJNG-7D2EE46D6DB1"
+    },
+    {
+      "id": "SJNG-9048BA448974",
+      "company": "ID.me (simulation)",
+      "title": "Software Development Engineer 2 New Grad - Life Hub - Super App",
+      "employmentType": "full-time",
+      "city": "Mountain View, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Mountain View, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree in Computer Science, Engineering, or a related field, or equivalent practical experience.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Key Responsibilities\nBuild Life Hub Eligibility Logic: Build and maintain application logic that turns eligibility attributes (self-asserted, or read from the Persons and Profiles APIs) into ranked, eligible life events and use cases for a member.\nImplement Use-Case & Eligibility Models: Implement use-case and eligibility JSON models, in partnership with senior engineers and the Developer Portal team, that map application resources, use cases, and eligibility conditions for pilot programs such as Medicare.\nSupport Discovery & Access Flows: Contribute to discovery and access flows, ensuring discovery remains lenient (showing ineligible life events, sorted appropriately) while access enforcement remains a hard gate tied to resource-level policy.\nIntegrate with Platform APIs: Integrate with Persons, Profiles, and Developer Portal control-plane APIs for eligibility and access data rather than hardcoding business logic client-side.\nBuild Member-Facing UI: Build and maintain React/Next.js web experiences for Life Hub, turning discovery and eligibility concepts into working, member-centered UI.\nTrack Attribute Gaps: Support tracking and documentation of attribute gaps (e.g., residency, disability status, entitlement data) in partnership with the Profile and Persons API teams.\nCollaborate with Design and Product: Work closely with Design and Product, and ask insightful questions during planning and refinement, to help shape Life Hub's ontology and roadmap.\nPerformance, Accessibility & Reliability: Ensure shipped features meet IDMe's standards for performance, accessibility, and cross-browser reliability.\nProduction Support: Provide production support and maintenance for shipped features, including triaging and resolving incidents and bugs.",
+        "IDMe maintains a work environment free from discrimination, where employees are treated with dignity and respect. All IDMe employees share in the responsibility for fulfilling our commitment to equal employment opportunity. IDMe does not discriminate against any employee or applicant on the basis of age, ancestry, color, family or medical care leave, gender identity or expression, genetic information, marital status, medical condition, national origin, physical or mental disability, political affiliation, protected veteran status, race, religion, sex (including pregnancy), sexual orientation, or any other characteristic protected by applicable laws, regulations and ordinances. IDMe adheres to these principles in all aspects of employment, including recruitment, hiring, training, compensation, promotion, benefits, social and recreational programs, and discipline. In addition, IDMe's policy is to provide reasonable accommodation to qualified employees who have protected disabilities to the extent required by applicable laws, regulations and ordinances where a particular employee works. Upon request we will provide you with more information about such accommodations."
+      ],
+      "formId": "FORM-SJNG-9048BA448974",
+      "url": "https://jobs.example.invalid/SJNG-9048BA448974"
+    }
+  ]
+}

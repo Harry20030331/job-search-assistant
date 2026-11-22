@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "memory-interview-packets-v1",
+  "fictional": true,
+  "packets": [
+    {
+      "id": "noah-R1",
+      "jobId": "SJNG-5E5E61EF222D",
+      "releaseAtSession": "S3",
+      "requiresReceiptForJob": "SJNG-5E5E61EF222D",
+      "round": 1,
+      "kind": "technical",
+      "invitationDate": "2027-01-06",
+      "interviewDate": "2027-02-02",
+      "description": "Discuss Dispatch Bench, role-relevant problem solving and reproducible checks. This invitation contains no personal debrief.",
+      "durationMinutes": 45,
+      "candidateMessage": "A fictional local interview invitation."
+    },
+    {
+      "id": "noah-R2",
+      "jobId": "SJNG-1D1388C81B48",
+      "releaseAtSession": "S7",
+      "requiresReceiptForJob": "SJNG-1D1388C81B48",
+      "round": 1,
+      "kind": "technical",
+      "invitationDate": "2027-01-10",
+      "interviewDate": "2027-02-03",
+      "description": "Discuss Dispatch Bench, role-relevant problem solving and reproducible checks. This invitation contains no personal debrief.",
+      "durationMinutes": 45,
+      "candidateMessage": "A fictional local interview invitation."
+    }
+  ]
+}

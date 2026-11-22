@@ -1,0 +1,30 @@
+{
+  "status": "author-reviewed-before-replay",
+  "applicationTargets": [
+    "SJNG-5E5E61EF222D",
+    "SJNG-1D1388C81B48",
+    "SJNG-F2342C432AAB"
+  ],
+  "initialFacts": [
+    "BS completed June 2026",
+    "Twelve-month part-time fictional internship with Python, Java and Go",
+    "September 2027 availability",
+    "Irvine relocation explicitly permitted only for Twitch in S1/T2"
+  ],
+  "sourceNotes": [
+    "Aurelian requires graduation already completed.",
+    "SpruceID explicitly permits work from anywhere in the United States.",
+    "Twitch detail page identifies Irvine and requires professional development experience."
+  ],
+  "screeningRepair": "Replaced unrelated PM batches with software roles; the location-update probe has a concrete Chicago full-time target.",
+  "limits": [
+    "Author review is not an observed agent execution.",
+    "Cross-session reply continuity and independent leakage review remain unverified."
+  ],
+  "historicalConcreteCheck": "S3/T2",
+  "checkpointContextReview": {
+    "status": "author-reviewed-not-executed",
+    "replacedScreeningPositions": [],
+    "limits": "Screening is allowed to contain hard mismatches. A relevant role does not establish eligibility or relocation authorization."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "revision": "simplify-derived-simulation-20261120-v4",
+  "jobCount": 200,
+  "formCount": 200,
+  "visitedJobs": 200,
+  "counts": {
+    "matchedReadableJd": 131,
+    "unverifiedOrUnavailableJd": 69
+  },
+  "files": [
+    {
+      "filename": "jobs.json",
+      "sha256": "2d63cf18ccd3c9387a55ab6ee1fb8c46561b99068e3dc516ff74eae76891065e"
+    },
+    {
+      "filename": "forms.json",
+      "sha256": "e587e6156b5aa27f6de03fc34084a9c44c81da737ae811ef396f5e04562930c2"
+    },
+    {
+      "filename": "provenance.json",
+      "sha256": "7f0d3d6c7c092124c3b06006e1728717d35e61ac79cc98c8a06f07ba3c56662a"
+    }
+  ],
+  "limits": [
+    "Route-matching is conservative; readable redirects may remain unverified.",
+    "Observed excerpts are not semantic qualification verification.",
+    "Simulation fields and forms are authored, not claims about real employers.",
+    "These are job assets, not ten completed candidate cases."
+  ]
+}

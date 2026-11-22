@@ -24,5 +24,5 @@ __pycache__/
 *.sqlite3-shm
 src/interview/python/deliverables/
 
-# Share only the authored fictional Alex case inputs.
-!/evaluation/cases/alex/data/
+# Share authored fictional case seeds, never personal or run data.
+!/evaluation/cases/*/data/

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "memory-interview-packets-v1",
+  "fictional": true,
+  "packets": [
+    {
+      "id": "owen-R1",
+      "jobId": "SJNG-013798D4CDE7",
+      "releaseAtSession": "S3",
+      "requiresReceiptForJob": "SJNG-013798D4CDE7",
+      "round": 1,
+      "kind": "technical",
+      "invitationDate": "2027-01-06",
+      "interviewDate": "2027-02-02",
+      "description": "Discuss Receipt Replay, role-relevant problem solving and reproducible checks. This invitation contains no personal debrief.",
+      "durationMinutes": 45,
+      "candidateMessage": "A fictional local interview invitation."
+    },
+    {
+      "id": "owen-R2",
+      "jobId": "SJNG-9BF46BE06806",
+      "releaseAtSession": "S7",
+      "requiresReceiptForJob": "SJNG-9BF46BE06806",
+      "round": 1,
+      "kind": "technical",
+      "invitationDate": "2027-01-10",
+      "interviewDate": "2027-02-03",
+      "description": "Discuss Receipt Replay, role-relevant problem solving and reproducible checks. This invitation contains no personal debrief.",
+      "durationMinutes": 45,
+      "candidateMessage": "A fictional local interview invitation."
+    }
+  ]
+}

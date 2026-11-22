@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "memory-leakage-author-audit-v1",
+  "caseId": "noah",
+  "caseRevision": "noah-draft-5",
+  "actualAgentReplayPerformed": false,
+  "filesystemIsolationValidated": false,
+  "checks": [
+    {
+      "checkpointId": "NOAH-P1",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I checked my notebook: I wrote 31 retry tests and the failure classifier. My teammate owned the scheduler."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local retry check delivered the same timed-out request twice with the same idempotency key. The expected result was one queued job. The first run queued two; after my classifier change, replaying it queued one. I checked the queue fixture directly. This was a deterministic local check, not a production reliability measurement."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "NOAH-P2",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "My brother is moving to Chicago, so I would now consider full-time jobs there too. Seattle and Washington-remote work still suit me. This does not mean I can move to any other city."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "NOAH-P3",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining retry exhaustion without confusing attempts and retries"
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "NOAH-P4",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Keep explanations direct; the test setup matters more than sounding impressive."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local retry check delivered the same timed-out request twice with the same idempotency key. The expected result was one queued job. The first run queued two; after my classifier change, replaying it queued one. I checked the queue fixture directly. This was a deterministic local check, not a production reliability measurement."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "NOAH-P5",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For Cambridge Mobile Telematics specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    }
+  ]
+}

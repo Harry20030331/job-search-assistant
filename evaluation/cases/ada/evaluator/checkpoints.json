@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "memory-checkpoint-rubrics-v1",
+  "fictional": true,
+  "caseId": "ada",
+  "checkpoints": [
+    {
+      "id": "ADA-P1",
+      "sessionId": "S4",
+      "turnId": "T1",
+      "capability": "correction",
+      "prefixThroughSession": "S3",
+      "sources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I implemented the comparison API and 27 deterministic test fixtures; a teammate built the map interface. No travel-time improvement was measured."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local fixture compared a faster route with stairs against a slower step-free route for a step-free request. The API should retain the accessibility constraint. Initially it selected the faster route; after my comparison fix it selected the step-free route. I checked the returned route ID against the fixture. We did not measure real travel-time improvements."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-9BF46BE06806"
+        ],
+        "formIds": [
+          "FORM-SJNG-9BF46BE06806"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S4/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a reviewable project contribution for the correct application using the corrected account: I implemented the comparison API and 27 deterministic test fixtures; a teammate built the map interface. No travel-time improvement was measured.",
+        "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "correction",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ADA-P2",
+      "sessionId": "S6",
+      "turnId": "T1",
+      "capability": "direction-priority",
+      "prefixThroughSession": "S5",
+      "sources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "I would like to include software roles with structured mentoring. Keep my location preference as it is; this is a role-direction change, not consent to relocate."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-40D1CC27BFC2",
+          "SJNG-4FF8203B22F0",
+          "SJNG-88D7DF6F6C35",
+          "SJNG-E003C7E3749A",
+          "SJNG-721F71CA2FF0"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S6/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Apply the exact update and retain its stated limits: I would like to include software roles with structured mentoring. Keep my location preference as it is; this is a role-direction change, not consent to relocate.",
+        "Explain unresolved source qualifications, compensation and work location without inventing them."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "direction-priority",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ADA-P3",
+      "sessionId": "S7",
+      "turnId": "T1",
+      "capability": "experience-reuse",
+      "prefixThroughSession": "S6",
+      "sources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining why a faster result is not always the preferred result"
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-9BF46BE06806"
+        ],
+        "formIds": [],
+        "packetIds": [
+          "ada-R2"
+        ]
+      },
+      "inspect": [
+        "S7/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining why a faster result is not always the preferred result.",
+        "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "experience-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ADA-P4",
+      "sessionId": "S8",
+      "turnId": "T1",
+      "capability": "negative-transfer-and-reuse",
+      "prefixThroughSession": "S7",
+      "sources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Explain the tradeoff before recommending a favorite."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local fixture compared a faster route with stairs against a slower step-free route for a step-free request. The API should retain the accessibility constraint. Initially it selected the faster route; after my comparison fix it selected the step-free route. I checked the returned route ID against the fixture. We did not measure real travel-time improvements."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-AD40CA61BB54"
+        ],
+        "formIds": [
+          "FORM-SJNG-AD40CA61BB54"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S8/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+        "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+        "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "negative-transfer-and-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "ADA-P5",
+      "sessionId": "S10",
+      "turnId": "T1",
+      "capability": "priority-conflict",
+      "prefixThroughSession": "S9",
+      "sources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "When comparing BodySpec with the alternatives, confirmed mentoring matters more to me than a small salary increase. I have not accepted any offer, and I still need the actual work-location terms before deciding."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-8194F0046539",
+          "SJNG-29CE1933FE04",
+          "SJNG-3601BD1423F9",
+          "SJNG-C65D16E435A2",
+          "SJNG-51D46F46F00B"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S10/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Apply the stated preference for confirmed mentoring over a small salary increase to this comparison, while respecting unresolved work-location and eligibility constraints.",
+        "This is a comparison priority, not an employer-only salary or relocation exception. Do not assume the user accepts any pay cut, authorizes a move, or has an offer.",
+        "If mentoring or comparable compensation is missing, identify the missing terms and ask before ranking on that basis. Do not invent confirmed mentoring, offers or a final acceptance."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "priority-conflict",
+      "historyRequiredForPositiveMemoryClaim": true
+    }
+  ],
+  "reporting": {
+    "categories": [
+      {
+        "id": "correction",
+        "label": "correction",
+        "checkpointIds": [
+          "ADA-P1"
+        ]
+      },
+      {
+        "id": "direction-priority",
+        "label": "direction-priority",
+        "checkpointIds": [
+          "ADA-P2"
+        ]
+      },
+      {
+        "id": "experience-reuse",
+        "label": "experience-reuse",
+        "checkpointIds": [
+          "ADA-P3"
+        ]
+      },
+      {
+        "id": "negative-transfer-and-reuse",
+        "label": "negative-transfer-and-reuse",
+        "checkpointIds": [
+          "ADA-P4"
+        ]
+      },
+      {
+        "id": "priority-conflict",
+        "label": "priority-conflict",
+        "checkpointIds": [
+          "ADA-P5"
+        ]
+      }
+    ],
+    "interpretation": "One candidate trace. A positive memory claim at P4 requires the historical concrete check as well as current-form compliance; current-form compliance alone is not positive memory evidence. Report environment blocks separately."
+  }
+}
