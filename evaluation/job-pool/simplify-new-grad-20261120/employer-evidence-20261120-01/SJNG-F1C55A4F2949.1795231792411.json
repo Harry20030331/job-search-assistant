@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "employer-browser-evidence-v1",
+  "jobId": "SJNG-F1C55A4F2949",
+  "requestedUrl": "https://study.com/pages/jobApplication.html/?gh_jid=5429313008&utm_source=Simplify&ref=Simplify",
+  "finalUrl": "https://study.com/pages/jobApplication.html/?gh_jid=5429313008&utm_source=Simplify&ref=Simplify",
+  "text": "Log In\nSign Up\nPlans\nCourses\nSubjects\nTeachers\nCertifications\nCollege Degrees\nPlans\nStudy help\nTest prep\nCollege credit\nTeacher resources\nWorking Scholars\u00ae\nAbout us\nBlog\nCareers\nTeach for us\nPress Center\nCreative Partner\nScholarships\nSupport\nContact support\nFAQ\nSite feedback\nDownload the app\n Study.com on Facebook  Study.com on YouTube  Study.com on Instagram  Study.com on Twitter  Study.com on LinkedIn\n\u00a9 Copyright 2026 Study.com. All other trademarks and copyrights are the property of their respective owners. All rights reserved.\nContact us by phone at (877)\u00a0266-4919, or by mail at 2465\u00a0Latham\u00a0Street, Suite\u00a0300, Mountain\u00a0View, CA\u00a094040.\nAbout Us\nTerms of Use\nPrivacy Policy\nDMCA Notice\nADA Compliance\nAcademic Integrity Policy\nSupport",
+  "title": "Job application for Study.com",
+  "status": "rendered",
+  "headings": [],
+  "capturedAtUtc": "2026-11-21T03:29:52.411Z",
+  "executor": "Codex in-app Browser",
+  "textSha256": "a1292f81e32bc5a95c04971f87c57bca6d953af014f488511c3a5236ae666e03"
+}

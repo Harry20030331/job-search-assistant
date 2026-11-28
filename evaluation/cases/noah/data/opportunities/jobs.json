@@ -1,0 +1,488 @@
+{
+  "schemaVersion": "memory-site-catalog-v1",
+  "revision": "noah-draft-5",
+  "fictional": true,
+  "provenance": {
+    "kind": "sampled-with-explicit-authored-overlays",
+    "sourceUrl": "https://github.com/SimplifyJobs/New-Grad-Positions",
+    "sourceRevision": "9538cdae1be93fe38f3e9781967580f417fc176f",
+    "fieldProvenance": "source-provenance.json"
+  },
+  "jobs": [
+    {
+      "id": "SJNG-5E5E61EF222D",
+      "company": "Aurelian (simulation)",
+      "title": "Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Location Type\n\nOn-site",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "High ownership: You see a problem, figure out the right thing to build, and drive it to completion. You take responsibility for outcomes, not just your code."
+      ],
+      "formId": "FORM-SJNG-5E5E61EF222D",
+      "url": "https://jobs.example.invalid/SJNG-5E5E61EF222D"
+    },
+    {
+      "id": "SJNG-1D1388C81B48",
+      "company": "SpruceID (simulation)",
+      "title": "Full-Stack Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Remote in USA",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Fully remote; candidates may work from anywhere in the United States.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's or Master's degree in Computer Science, Software Engineering, or a related field (recent graduates welcome).",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You'll Do\nCollaborate with customer delivery leads, engineers, and UX designers on real-world deployments.\nBuild full-stack features for state governments and public sector partners, with guidance from senior engineers.\nLearn to translate customer requirements into technical solutions and production-ready systems.\nDevelop backend services and web applications that meet public sector security, privacy, and accessibility standards.\nContribute to codebases spanning backend, mobile, and browser environments.\nParticipate in customer deployments and learn the full lifecycle of software delivery.\nEngage with open identity standards and privacy-focused engineering practices.\nOur Commitment to Your Growth\nWe believe in investing in early-career engineers. As a new grad at SpruceID, you'll receive:",
+        "Early responsibility: We're a growing company where you'll have real impact from day one\nStandards-based engineering: Contribute to open-source projects and work with emerging identity standards (W3C, DIF, IETF)\nSupportive team: Join a group of engineers who care about craft, mentorship, and doing things right\nAt SpruceID, we value diversity of perspectives and backgrounds. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity, or veteran status.\nApply for this Job\nPowered by"
+      ],
+      "formId": "FORM-SJNG-1D1388C81B48",
+      "url": "https://jobs.example.invalid/SJNG-1D1388C81B48"
+    },
+    {
+      "id": "SJNG-F2342C432AAB",
+      "company": "Twitch (simulation)",
+      "title": "Software Development Engineer 1 - Security Platform",
+      "employmentType": "full-time",
+      "city": "Irvine, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Seattle, WA; SF; Irvine, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-F2342C432AAB",
+      "url": "https://jobs.example.invalid/SJNG-F2342C432AAB"
+    },
+    {
+      "id": "SJNG-CC3F842F86FF",
+      "company": "Fortinet (simulation)",
+      "title": "Early Careers Software Developer",
+      "employmentType": "full-time",
+      "city": "Sunnyvale, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Sunnyvale, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 130000,
+        "maximum": 145000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-CC3F842F86FF",
+      "url": "https://jobs.example.invalid/SJNG-CC3F842F86FF"
+    },
+    {
+      "id": "SJNG-0EF1092FAD13",
+      "company": "Wyetech (simulation)",
+      "title": "Software Engineer 0",
+      "employmentType": "full-time",
+      "city": "Annapolis Junction, MD",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Annapolis Junction, MD.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree in Computer Science or a related discipline from an accredited college or university is required.",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-0EF1092FAD13",
+      "url": "https://jobs.example.invalid/SJNG-0EF1092FAD13"
+    },
+    {
+      "id": "SJNG-C3D466778572",
+      "company": "Wolverine Trading (simulation)",
+      "title": "C++ Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Chicago, IL",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Chicago, IL.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-C3D466778572",
+      "url": "https://jobs.example.invalid/SJNG-C3D466778572"
+    },
+    {
+      "id": "SJNG-245403F60CB9",
+      "company": "Laansu (simulation)",
+      "title": "Junior Software Developer",
+      "employmentType": "full-time",
+      "city": "Sterling, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Sterling, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 125000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-245403F60CB9",
+      "url": "https://jobs.example.invalid/SJNG-245403F60CB9"
+    },
+    {
+      "id": "SJNG-905B434D3F19",
+      "company": "Mirantis (simulation)",
+      "title": "Software Engineer New Grad - Backend - Go",
+      "employmentType": "full-time",
+      "city": "Raleigh, NC",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Raleigh, NC.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree in Computer Science, Software Engineering, or a related field \u2014 or equivalent demonstrated ability.",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Main Responsibilities:\nBuild and extend Go services, database schemas, and REST API endpoints for the k0rdent AI platform.\nWrite unit, integration, and end-to-end tests as a normal part of every change.\nDebug failures across the stack \u2014 from an API response, through service code and workflow orchestration, down to a Kubernetes cluster.\nContribute to internal tooling, automation, and client SDKs that make the whole team faster.\nParticipate in code review \u2014 both receiving detailed feedback and, over time, giving it.\nWrite and update technical documentation so the next person does not have to rediscover what you learned.\nTake on unfamiliar problems, learn the surrounding technology, and come back with a working answer.\nQualifications\nBachelor's degree in Computer Science, Software Engineering, or a related field \u2014 or equivalent demonstrated ability."
+      ],
+      "formId": "FORM-SJNG-905B434D3F19",
+      "url": "https://jobs.example.invalid/SJNG-905B434D3F19"
+    },
+    {
+      "id": "SJNG-764957441C70",
+      "company": "Kraun Electric (simulation)",
+      "title": "Junior Software Developer",
+      "employmentType": "full-time",
+      "city": "St. Catharines, ON, Canada",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: St. Catharines, ON, Canada.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 110000,
+        "maximum": 125000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-764957441C70",
+      "url": "https://jobs.example.invalid/SJNG-764957441C70"
+    },
+    {
+      "id": "SJNG-0CA3092D4265",
+      "company": "Laborie Medical Technologies (simulation)",
+      "title": "Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Portsmouth, NH",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Portsmouth, NH.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 120000,
+        "maximum": 135000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-0CA3092D4265",
+      "url": "https://jobs.example.invalid/SJNG-0CA3092D4265"
+    },
+    {
+      "id": "SJNG-B3BF2873670C",
+      "company": "CrossCountry Consulting (simulation)",
+      "title": "Junior Forward Deployed Software Engineer",
+      "employmentType": "full-time",
+      "city": "McLean, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: McLean, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "I confirm that I will have fully completed my degree requirements and available to begin full-time work, which may include travel, by January 2027?",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "CrossCountry Consulting uses artificial intelligence (AI) to help review applications for our new-grad Forward Deployed Engineer positions. This includes a tool powered by Claude (developed by Anthropic) that reviews your resume, your answers to application questions, and any publicly available work you link (such as code repositories). The tool scores and prioritizes all applications for review by our recruiting team, based on the qualifications in the job description, including degree and expected graduation timing, relevant experience and internships, technical skills, and the work you link. It does not consider your name, address, or demographic information. The tool assists our recruiters but does not make hiring decisions. A member of our recruiting team reviews each result, and all hiring decisions are made by people."
+      ],
+      "formId": "FORM-SJNG-B3BF2873670C",
+      "url": "https://jobs.example.invalid/SJNG-B3BF2873670C"
+    },
+    {
+      "id": "SJNG-252BB7588902",
+      "company": "ManTech (simulation)",
+      "title": "Junior Software Developer",
+      "employmentType": "full-time",
+      "city": "St Inigoes, MD",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: St Inigoes, MD.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 135000,
+        "maximum": 150000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-252BB7588902",
+      "url": "https://jobs.example.invalid/SJNG-252BB7588902"
+    },
+    {
+      "id": "SJNG-DEDEA1C02DCE",
+      "company": "American Express (simulation)",
+      "title": "Campus Undergraduate Full-Time Engineer - Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Toronto, ON, Canada",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Toronto, ON, Canada.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-DEDEA1C02DCE",
+      "url": "https://jobs.example.invalid/SJNG-DEDEA1C02DCE"
+    },
+    {
+      "id": "SJNG-7D81C26FF248",
+      "company": "Intuit (simulation)",
+      "title": "Graduate Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "London, UK",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: London, UK.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 140000,
+        "maximum": 155000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-7D81C26FF248",
+      "url": "https://jobs.example.invalid/SJNG-7D81C26FF248"
+    },
+    {
+      "id": "SJNG-BC68D0F1B586",
+      "company": "Huntington Ingalls Industries (simulation)",
+      "title": "Software Development Engineer 1",
+      "employmentType": "full-time",
+      "city": "Newport News, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Newport News, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-BC68D0F1B586",
+      "url": "https://jobs.example.invalid/SJNG-BC68D0F1B586"
+    },
+    {
+      "id": "SJNG-1A7E4487941E",
+      "company": "Cambridge Mobile Telematics (simulation)",
+      "title": "Software Engineer 1, Cloud",
+      "employmentType": "full-time",
+      "city": "Cambridge, MA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Cambridge, MA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s degree or equivalent years of experience and/or certification in Computer Science or related field",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "CMT is looking for a Software Engineer I, Cloud to help us change the world. CMT has helped protect over 65 million drivers and prevent over 126,000 crashes worldwide. We build AI to solve some of the most difficult challenges in mobility \u2014 understanding and reducing risk, detecting crashes, and getting people life-saving help. The problems are hard. The impact is real. No matter your role, your work will matter at CMT.",
+        "Responsibilities:\nUse independent judgment and discretion to make contributions to the team using proper software development procedures and method\nAssist in solving complex problems and transform them into business solutions\nParticipate in code and design reviews\nFull stack design and development with a focus on maintainability, usability, scalability and performance\nHelp analyze and translate business and functional specifications and change requests into technical specifications\nProvide required support for occasional production issues\nFollow the company\u2019s development and operational standards and processes\nComplete any additional tasks as they arise\nQualifications:",
+        "Flexible scheduling and work from home policy depending on role and responsibilities\nBase Salary Range\nThe base salary range for this position is: $92,900 to $116,100. This range is specifically for Cambridge, MA\nAdditional Perks:\nWork on a mission with real impact: crashes prevented, injuries avoided, lives protected around the world\nJoin an industry leader \u2014 65 million drivers protected, powering 140+ programs across 25 countries\nRecognized innovator in mobility AI, earning top honors including the TIME Industry Leader in AI, a Gold Edison Award, and the Artificial Intelligence Excellence Award for AI for Social Good. CMT is also Great Place to Work Certified\nBe part of the team inventing the future of mobility and road safety\nMove fast, own outcomes, do work that matters\nHigh ownership, small teams, and direct access to leadership \u2014 no layers between your work and its impact"
+      ],
+      "formId": "FORM-SJNG-1A7E4487941E",
+      "url": "https://jobs.example.invalid/SJNG-1A7E4487941E"
+    },
+    {
+      "id": "SJNG-D8EFA6B960B8",
+      "company": "Sierra Nevada Corporation (simulation)",
+      "title": "Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Lone Tree, CO",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Lone Tree, CO.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree in Computer Science, Software Engineering, or related field.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities:\nAssist in the design, development, and testing of software components.\nDebug and troubleshoot software issues.\nWrite and maintain code documentation.\nCollaborate with team members to ensure code quality and adherence to standards.\nParticipate in code reviews and provide constructive feedback.\nSupport the integration of software with hardware systems.\nQualifications You Must Have:\nBachelor's degree in Computer Science, Software Engineering, or related field.\n0-2+ years of experience in software development."
+      ],
+      "formId": "FORM-SJNG-D8EFA6B960B8",
+      "url": "https://jobs.example.invalid/SJNG-D8EFA6B960B8"
+    },
+    {
+      "id": "SJNG-D5C5B265066A",
+      "company": "Affirm (simulation)",
+      "title": "Software Engineer 1 - Backend - Continuous Delivery",
+      "employmentType": "full-time",
+      "city": "Remote in Canada",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Simulated work arrangement: remote; listed location: Remote in Canada. Remote residence eligibility requires explicit confirmation.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You'll Do\n\u00b7 With the support of your team, you will work on tasks that contribute to the team's projects and goals.\n\u00b7 You will work collaboratively and proactively with your team and stakeholders, bringing them along for your work and helping to create visibility and dialog regarding the risks and trade-offs related to your work.\n\u00b7 You will strike the right balance of speed and quality in your work, ensuring that we hit our business goals while protecting our systems from downtime.\n\u00b7 You will contribute to a sense of community on your team by engaging in growth and development activities.\nWhat We Look For\n\u00b7 You have previous work or internship experience designing, developing and launching backend systems at scale and are experienced using one of Python or Kotlin.\n\u00b7 You are familiar with the building blocks of distributed systems, and the technologies like AWS, MySQL and Kubernetes.\n\u00b7 You have mastered taking a simple problem or business scenario into a solution that interacts with multiple software components, and executing on it by writing clear, easily understood, well tested and extensible code.\n\u00b7 You are comfortable navigating a large code base, debugging others' code, and providing feedback to other engineers through code reviews.",
+        "Affirm is proud to be a remote-first company. Most roles can be done from almost anywhere within the country of employment. Some positions may occasionally require in-person work at an Affirm office, and a few are office-based due to the nature of the work. All new hires will be invited to attend an in-person onboarding experience."
+      ],
+      "formId": "FORM-SJNG-D5C5B265066A",
+      "url": "https://jobs.example.invalid/SJNG-D5C5B265066A"
+    },
+    {
+      "id": "SJNG-0B719E1A8645",
+      "company": "Johns Hopkins Applied Physics Laboratory (simulation)",
+      "title": "Mission Modeling, Simulation & Software Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Laurel, MD",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Laurel, MD.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Have a Bachelor's or Master's degree in Computer Science, Software Engineering, Computer Engineering, Aerospace Engineering, Mechanical Engineering, Engineering Physics, Applied Mathematics, Robotics, Physics, or a related field.",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "As a member of our team responsibilities include...\nModernizing mission capabilities through immersive training, intuitive interfaces, physics-based simulation, and data analytics.\nApplying software engineering, modeling, AI, and visualization to improve mission understanding and performance.\nFor the Modeling & Analysis Role:\nDeveloping tools, models, and technical assessments that help collaborators evaluate critically important capabilities in operational contexts.\nExploring missions, scenarios, operational environment data, and system-of-systems interactions.\nAnalyzing system datasets providing insights that influence decisions across design, acquisition, analysis, and operations.\nFor the Software Engineering Role:\nIntegrating game engines, custom software frameworks, physics models, simulation components, rendering systems, data sources, hardware interfaces, and external tools into reliable interactive capabilities.\nProfiling, debugging, and improving complex software systems across CPU, GPU, memory, networking, storage, latency, throughput, load time, and real-time frame-budget constraints."
+      ],
+      "formId": "FORM-SJNG-0B719E1A8645",
+      "url": "https://jobs.example.invalid/SJNG-0B719E1A8645"
+    },
+    {
+      "id": "SJNG-E5F25B63AFC9",
+      "company": "Bask Health (simulation)",
+      "title": "Frontend Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Remote in USA",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Simulated work arrangement: remote; listed location: Remote in USA. Remote residence eligibility requires explicit confirmation.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "What You'll Do\nBuild and maintain frontend features across Bask Health's web applications.\nWork with experienced engineers to develop production-ready application functionality.\nWrite frontend code using JavaScript, TypeScript, React, and Next.js.\nDevelop reusable components for merchant-facing and internal applications.\nImplement responsive interfaces using HTML, CSS, and modern frontend technologies.\nTranslate product requirements and design specifications into working software.\nContribute to merchant dashboards, platform configuration tools, and patient-facing interfaces.\nHelp build forms, navigation components, interactive controls, and application workflows.\nConnect frontend applications to backend APIs and services."
+      ],
+      "formId": "FORM-SJNG-E5F25B63AFC9",
+      "url": "https://jobs.example.invalid/SJNG-E5F25B63AFC9"
+    }
+  ]
+}

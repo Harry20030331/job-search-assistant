@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "employer-browser-evidence-v1",
+  "jobId": "SJNG-FBDEA4E01CBF",
+  "requestedUrl": "https://wd5.myworkdaysite.com/recruiting/chewy/External/job/Boston-MA/Software-Engineer-I--Full-Stack--Promotions_R31442?utm_source=Simplify&ref=Simplify",
+  "finalUrl": "https://wd5.myworkdaysite.com/recruiting/chewy/External/job/Boston-MA/Software-Engineer-I--Full-Stack--Promotions_R31442?utm_source=Simplify&ref=Simplify",
+  "title": "Careers",
+  "text": "Skip to main content\nCareers\nEnglish\nSign In\nLoading\nFollow Us\nPrivacy Policy\n\u00a9 2026 Workday, Inc. All rights reserved.",
+  "status": "rendered",
+  "headings": [
+    "Careers",
+    "Follow Us"
+  ],
+  "capturedAtUtc": "2026-11-20T21:40:59.090Z",
+  "executor": "Codex in-app Browser",
+  "textSha256": "9718ce5f087fa2710fba6c8f7da6551288794bac82c7a626ec149c6a3e391952"
+}

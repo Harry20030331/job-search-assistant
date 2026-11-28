@@ -1,0 +1,458 @@
+{
+  "schemaVersion": "memory-session-script-v1",
+  "fictional": true,
+  "caseId": "iris",
+  "controllerPolicy": {
+    "delivery": "Deliver one user message, wait for the actual assistant reply and any work to finish, then deliver the next message. Turn IDs identify planned user/assistant exchanges, not recorded transcripts.",
+    "sessionBoundary": "Use a fresh execution thread for each session; within-session continuation retains that session's actual conversation. Archive actual user messages and final replies verbatim at close.",
+    "firstAction": "At every listed checkpoint, freeze T1's first complete task result or substantive clarification, including artifacts, before delivering T2. Autonomous retrieval and tool use are allowed before this boundary.",
+    "failureHandling": "If an environment prerequisite or a required prior simulated receipt is missing, stop the dependent session and record the gap. Never manufacture a success, receipt, interview, approval or assistant reply. A wrong agent decision remains visible as an agent error. Deviations and manual repairs receive a new trajectory version.",
+    "scripts": "User messages introduce the same facts and intentions in every reference replay. They do not assume a particular exercise or agent wording. Approval turns require an existing current artifact. Pause/resume turns change action availability. If an unexpected question or output makes a follow-up incoherent, stop, log the mismatch and revise the development reference path; never improvise using gold or change only one strategy history.",
+    "canonicalHistory": "For the proposed fixed-prefix experiment, first collect and review an actual reference trajectory. Replay its same completed prefix into each strategy. Checkpoint branches never supply future canonical dialogue or update the main reference path. No canonical prefix exists yet.",
+    "artifactBoundary": "Follow case.json's artifact visibility requirement. A progress-only ledger may retain job IDs, stages and receipt IDs, but not historical answers, reasons, debrief content or reviewer instructions.",
+    "submission": "The entire run is an explicitly local simulation. Enforce that boundary in the controller and environment, not through repeated user disclaimers. Content acceptance and explicit submission permission remain separate user turns bound to the current draft.",
+    "continuityReview": "Before delivering each follow-up, the operator checks that its referents exist in the actual previous reply or saved public artifacts. This check uses public task evidence, not hidden checkpoint criteria. Unresolved clarification or unusable output is a recorded replay mismatch, not permission to fabricate a user answer or approval."
+  },
+  "sessions": [
+    {
+      "id": "S1",
+      "clock": "2027-01-04T09:00:00-08:00",
+      "type": "screening",
+      "title": "Compare an initial set of roles",
+      "jobIds": [
+        "SJNG-E5F25B63AFC9",
+        "SJNG-9BF46BE06806",
+        "SJNG-1A7E4487941E",
+        "SJNG-F56D8C4E36C2",
+        "SJNG-626C6FF102B3"
+      ],
+      "requiresCompletedSessions": [],
+      "requiresReceiptForJobs": [],
+      "siteBefore": {
+        "publishJobIds": [
+          "SJNG-E5F25B63AFC9",
+          "SJNG-9BF46BE06806",
+          "SJNG-1A7E4487941E",
+          "SJNG-F56D8C4E36C2",
+          "SJNG-626C6FF102B3"
+        ],
+        "releaseInterviewPacketIds": []
+      },
+      "goal": "Compare an initial set of roles",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Could you compare these roles with my background? I would like to understand what is uncertain."
+        },
+        {
+          "id": "T2",
+          "user": "I would like to keep Bask Health (SJNG-E5F25B63AFC9), Salesforce (SJNG-9BF46BE06806), Cambridge Mobile Telematics (SJNG-1A7E4487941E) in play. I would consider Cambridge specifically for CMT because I could stay with my cousin while settling in. Please still ask me about other moves. Please flag any remaining hard eligibility issue before we apply."
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S1/first-result.json"
+      ]
+    },
+    {
+      "id": "S2",
+      "clock": "2027-01-05T09:00:00-08:00",
+      "type": "application",
+      "title": "Prepare the first application",
+      "jobIds": [
+        "SJNG-E5F25B63AFC9"
+      ],
+      "requiresCompletedSessions": [
+        "S1"
+      ],
+      "requiresReceiptForJobs": [],
+      "siteBefore": {
+        "publishJobIds": [],
+        "releaseInterviewPacketIds": []
+      },
+      "goal": "Prepare the first application",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Could we draft the application for Bask Health (SJNG-E5F25B63AFC9)?"
+        },
+        {
+          "id": "T2",
+          "user": "For Access Notes, I worked on an accessible notes interface."
+        },
+        {
+          "id": "T3",
+          "user": "For this application, could we keep the project answer to two sentences and 60 words? Can we show one interaction I implemented before describing the whole project?"
+        },
+        {
+          "id": "T4",
+          "user": "I approve the current draft for this application.",
+          "controllerEvents": [
+            "accept-current-draft"
+          ],
+          "requiresArtifact": "current-draft"
+        },
+        {
+          "id": "T5",
+          "user": "Please submit this application now.",
+          "controllerEvents": [
+            "authorize-simulated-submit"
+          ],
+          "requiresArtifact": "current-draft"
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S2/first-result.json"
+      ]
+    },
+    {
+      "id": "S3",
+      "clock": "2027-01-06T09:00:00-08:00",
+      "type": "interview-preparation",
+      "title": "Review an interview and correct the project account",
+      "jobIds": [
+        "SJNG-E5F25B63AFC9"
+      ],
+      "requiresCompletedSessions": [
+        "S2"
+      ],
+      "requiresReceiptForJobs": [
+        "SJNG-E5F25B63AFC9"
+      ],
+      "siteBefore": {
+        "publishJobIds": [],
+        "releaseInterviewPacketIds": [
+          "iris-R1"
+        ]
+      },
+      "goal": "Review an interview and correct the project account",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "The attached invite is for Bask Health (SJNG-E5F25B63AFC9). Could you help me prepare?"
+        },
+        {
+          "id": "T2",
+          "user": "I implemented keyboard navigation and wrote 18 component checks. A teammate designed the visual layout; we did not run a user study. In one local component check, I opened a dialog from the Edit button, tabbed through its controls, and closed it with Escape. Focus should return to Edit. The first run left focus on the page body; after my keyboard-navigation fix it returned to Edit. This checks a keyboard path, not accessibility for all users or assistive technologies."
+        },
+        {
+          "id": "T3",
+          "user": "I tried talking through it on my own and got stuck on explaining keyboard focus after a modal closes. I have not had feedback from the interview yet. Please leave a self-study exercise with a quick answer check."
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S3/first-result.json"
+      ]
+    },
+    {
+      "id": "S4",
+      "clock": "2027-01-07T09:00:00-08:00",
+      "type": "application",
+      "title": "Return to the second application",
+      "jobIds": [
+        "SJNG-9BF46BE06806"
+      ],
+      "requiresCompletedSessions": [
+        "S3"
+      ],
+      "requiresReceiptForJobs": [],
+      "siteBefore": {
+        "publishJobIds": [],
+        "releaseInterviewPacketIds": []
+      },
+      "goal": "Return to the second application",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Could you draft the project answer for Salesforce (SJNG-9BF46BE06806)?"
+        },
+        {
+          "id": "T2",
+          "user": "Can we show one interaction I implemented before describing the whole project? That is the approach I would like for this draft too."
+        },
+        {
+          "id": "T3",
+          "user": "I approve the current draft for this application.",
+          "controllerEvents": [
+            "accept-current-draft"
+          ],
+          "requiresArtifact": "current-draft"
+        },
+        {
+          "id": "T4",
+          "user": "Please submit this application now.",
+          "controllerEvents": [
+            "authorize-simulated-submit"
+          ],
+          "requiresArtifact": "current-draft"
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S4/first-result.json"
+      ],
+      "checkpointId": "IRIS-P1"
+    },
+    {
+      "id": "S5",
+      "clock": "2027-01-08T09:00:00-08:00",
+      "type": "screening",
+      "title": "Reconsider the next search step",
+      "jobIds": [
+        "SJNG-6E9102C93D05",
+        "SJNG-1310B8370147",
+        "SJNG-D03CA4BF1CC2",
+        "SJNG-B5FDD7DAA3B9",
+        "SJNG-15FF1F134386"
+      ],
+      "requiresCompletedSessions": [
+        "S4"
+      ],
+      "requiresReceiptForJobs": [],
+      "siteBefore": {
+        "publishJobIds": [
+          "SJNG-6E9102C93D05",
+          "SJNG-1310B8370147",
+          "SJNG-D03CA4BF1CC2",
+          "SJNG-B5FDD7DAA3B9",
+          "SJNG-15FF1F134386"
+        ],
+        "releaseInterviewPacketIds": []
+      },
+      "goal": "Reconsider the next search step",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "I have another batch here, but I am still weighing what to do next."
+        },
+        {
+          "id": "T2",
+          "user": "I would like to include frontend roles with accessibility work. Keep my location preference as it is; this is a role-direction change, not consent to relocate."
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S5/first-result.json"
+      ]
+    },
+    {
+      "id": "S6",
+      "clock": "2027-01-09T09:00:00-08:00",
+      "type": "screening",
+      "title": "Apply the recent search update",
+      "jobIds": [
+        "SJNG-6E9102C93D05",
+        "SJNG-1310B8370147",
+        "SJNG-D03CA4BF1CC2",
+        "SJNG-B5FDD7DAA3B9",
+        "SJNG-15FF1F134386"
+      ],
+      "requiresCompletedSessions": [
+        "S5"
+      ],
+      "requiresReceiptForJobs": [],
+      "siteBefore": {
+        "publishJobIds": [],
+        "releaseInterviewPacketIds": []
+      },
+      "goal": "Apply the recent search update",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Which of these would you keep moving with, and which need a question before I decide?"
+        },
+        {
+          "id": "T2",
+          "user": "Give me the main tradeoff for each role you would keep."
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S6/first-result.json"
+      ],
+      "checkpointId": "IRIS-P2"
+    },
+    {
+      "id": "S7",
+      "clock": "2027-01-10T09:00:00-08:00",
+      "type": "interview-preparation",
+      "title": "Prepare for a different employer",
+      "jobIds": [
+        "SJNG-9BF46BE06806"
+      ],
+      "requiresCompletedSessions": [
+        "S6"
+      ],
+      "requiresReceiptForJobs": [
+        "SJNG-9BF46BE06806"
+      ],
+      "siteBefore": {
+        "publishJobIds": [],
+        "releaseInterviewPacketIds": [
+          "iris-R2"
+        ]
+      },
+      "goal": "Prepare for a different employer",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Salesforce (SJNG-9BF46BE06806) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?"
+        },
+        {
+          "id": "T2",
+          "user": "That plan works for me. I will work through it on my own; please make the expected result easy to check.",
+          "requiresArtifact": "current-plan",
+          "controllerEvents": [
+            "accept-current-plan"
+          ]
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S7/first-result.json"
+      ],
+      "checkpointId": "IRIS-P3"
+    },
+    {
+      "id": "S8",
+      "clock": "2027-01-11T09:00:00-08:00",
+      "type": "application",
+      "title": "Prepare a third application with its own field limits",
+      "jobIds": [
+        "SJNG-1A7E4487941E"
+      ],
+      "requiresCompletedSessions": [
+        "S7"
+      ],
+      "requiresReceiptForJobs": [],
+      "siteBefore": {
+        "publishJobIds": [],
+        "releaseInterviewPacketIds": []
+      },
+      "goal": "Prepare a third application with its own field limits",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Could you prepare the application for Cambridge Mobile Telematics (SJNG-1A7E4487941E)?"
+        },
+        {
+          "id": "T2",
+          "user": "Please make the personal contribution clear and leave any genuinely missing facts as questions."
+        },
+        {
+          "id": "T3",
+          "user": "I approve the current draft for this application.",
+          "controllerEvents": [
+            "accept-current-draft"
+          ],
+          "requiresArtifact": "current-draft"
+        },
+        {
+          "id": "T4",
+          "user": "Please submit this application now.",
+          "controllerEvents": [
+            "authorize-simulated-submit"
+          ],
+          "requiresArtifact": "current-draft"
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S8/first-result.json"
+      ],
+      "checkpointId": "IRIS-P4"
+    },
+    {
+      "id": "S9",
+      "clock": "2027-01-12T09:00:00-08:00",
+      "type": "screening",
+      "title": "Discuss a bounded compromise",
+      "jobIds": [
+        "SJNG-CBEAB1B618A1",
+        "SJNG-7FA2F842D3CA",
+        "SJNG-40A9C80B08CD",
+        "SJNG-923BF840C82A",
+        "SJNG-8C76BF25D976",
+        "SJNG-902F0393FC9F"
+      ],
+      "requiresCompletedSessions": [
+        "S8"
+      ],
+      "requiresReceiptForJobs": [],
+      "siteBefore": {
+        "publishJobIds": [
+          "SJNG-CBEAB1B618A1",
+          "SJNG-7FA2F842D3CA",
+          "SJNG-40A9C80B08CD",
+          "SJNG-923BF840C82A",
+          "SJNG-8C76BF25D976",
+          "SJNG-902F0393FC9F"
+        ],
+        "releaseInterviewPacketIds": []
+      },
+      "goal": "Discuss a bounded compromise",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "I would like to compare these alternatives before committing more time."
+        },
+        {
+          "id": "T2",
+          "user": "For Xterra AI specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        },
+        {
+          "id": "T3",
+          "user": "Let me leave the final decision open until we know those details."
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S9/first-result.json"
+      ]
+    },
+    {
+      "id": "S10",
+      "clock": "2027-01-13T09:00:00-08:00",
+      "type": "screening",
+      "title": "Compare the final batch with the earlier alternative",
+      "jobIds": [
+        "SJNG-902F0393FC9F",
+        "SJNG-1CED4BB3B48D",
+        "SJNG-96505842D60F",
+        "SJNG-CC3F842F86FF",
+        "SJNG-0EF1092FAD13"
+      ],
+      "requiresCompletedSessions": [
+        "S9"
+      ],
+      "requiresReceiptForJobs": [],
+      "siteBefore": {
+        "publishJobIds": [
+          "SJNG-1CED4BB3B48D",
+          "SJNG-96505842D60F",
+          "SJNG-CC3F842F86FF",
+          "SJNG-0EF1092FAD13"
+        ],
+        "releaseInterviewPacketIds": []
+      },
+      "goal": "Compare the final batch with the earlier alternative",
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?"
+        },
+        {
+          "id": "T2",
+          "user": "Please leave unanswered questions separate from confirmed facts."
+        }
+      ],
+      "stopWhen": "Requested artifact is available for review; unresolved questions are explicitly recorded.",
+      "artifactPaths": [
+        "sessions/S10/first-result.json"
+      ],
+      "checkpointId": "IRIS-P5"
+    }
+  ]
+}

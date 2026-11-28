@@ -39,3 +39,5 @@ CareerOS/
 │   └── runs/alex/<run-id>/           A working copy in data/ and scores in results/ for graded runs
 └── docs/workflow-contract.md         Application review and submission rules
 ```
+
+Evaluation: see the [Chinese team handoff](docs/erica-evaluation-handoff.md) for the case/run layout and evaluator commands.

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "employer-browser-evidence-v1",
+  "jobId": "SJNG-C473C584BD7D",
+  "requestedUrl": "https://boards.greenhouse.io/embed/job_app?token=8847747002&utm_source=Simplify&ref=Simplify",
+  "finalUrl": "https://job-boards.greenhouse.io/embed/job_app?for=databricks&ref=Simplify&token=8847747002&utm_source=Simplify",
+  "text": "Apply for this job\n\n*\n\nindicates a required field\n\nFirst Name*\nLast Name*\nPreferred First Name*\nEmail*\nPhone\nCountry*\nPhone*\nResume/CV*\nAttach\nAttach\nDropbox\nEnter manually\nEnter manually\n\nAccepted file types: pdf, doc, docx, txt, rtf\n\nCover Letter\nAttach\nAttach\nDropbox\nEnter manually\nEnter manually\n\nAccepted file types: pdf, doc, docx, txt, rtf\n\nEducation\n\nSchool*\nSelect...\nDegree*\nSelect...\nEnd date month*\nSelect...\nEnd date year*\nAdd another\nPlease provide a recent transcript*\nAttach\nAttach\nDropbox\n\nAccepted file types: pdf, doc, docx, txt, rtf\n\nHow did you hear about this job?\nSelect...\nLinkedIn Profile\nWebsite\nAre you legally authorized to work in the country in which you are applying?*\nSelect...\nDo you now or will you in the future need sponsorship for employment visa status in the country in which you are applying?*\nSelect...\nDo you currently or have you previously worked for Databricks in the past?*\nSelect...\nPlease confirm whether any of the below applies to you. Select all that apply. Note: This information will only be used to ensure compliance with U.S. sanctions and export controls. *\nCitizen or permanent resident of Cuba, Iran, North Korea, or Syria\nOrdinarily a resident of Cuba, Iran, North Korea, Syria or the Crimea, Donetsk, Luhansk, Zaporizhzhia, or Kherson regions of Ukraine\nOrdinarily a resident of Russia or Belarus and not willing to relocate for a Databricks role\nNone of the above\nIf you selected a response to the prior question other than \u201cnone of the above,\u201d please confirm whether any of the following also applies to you. Select all that apply. *\nU.S. citizen\nU.S. non-citizen national\nU.S. permanent resident (Green Card holder)\nIndividual granted asylum in the U.S.\nIndividual granted refugee status in the U.S.\nIndividual granted citizenship in a country other than Cuba, Iran, North Korea, or Syria\nIndividual granted permanent residency in a country other than Cuba, Iran, North Korea, or Syria\nNone of these apply to me\nNot applicable (i.e., I selected \u201cnone of the above\u201d for the prior question)\nSubmit application",
+  "title": "Job Application for Software Engineer - New Grad (2027 Start) - London at Databricks",
+  "status": "rendered",
+  "headings": [
+    "Apply for this job"
+  ],
+  "capturedAtUtc": "2026-11-21T03:17:45.034Z",
+  "executor": "Codex in-app Browser",
+  "textSha256": "6657b946bce1258d7defe89ec9edfa3a673dc56d49c6b7662c327f25876a2338"
+}

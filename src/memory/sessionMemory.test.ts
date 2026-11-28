@@ -58,9 +58,9 @@ test("concurrent appends retain both turns and task actions retain actual first 
   await tasks.initialize([{id:"J1",company:"Fictional",title:"SWE",city:"Seattle",description:"Simulated JD",provenance:"simulated-jd",verification:"not live"}]);
   const action = {sessionId:"S1",requestId:"first",decisions:[{jobId:"J1",disposition:"confirm" as const,reason:"Needs confirmation"}]};
   await tasks.decide(action); await tasks.decide(action);
-  expect((await tasks.read()).actions).toHaveLength(1);
+  expect((await tasks.inspect()).actions).toHaveLength(1);
   await tasks.decide({...action,requestId:"second",decisions:[{jobId:"J1",disposition:"shortlist",reason:"Confirmed"}]});
-  expect((await tasks.read()).actions[0]).toEqual(action);
+  expect((await tasks.inspect()).actions[0]).toEqual(action);
   await expect(tasks.draft({jobId:"J1",status:"local-review",fields:[{question:"Invented question",answer:"x",source:"none"}],blocker:"",observedAt:"today"})).rejects.toThrow("verified_fields_required");
 });
 

@@ -1,0 +1,410 @@
+{
+  "schemaVersion": "memory-simulated-forms-v1",
+  "revision": "owen-draft-4",
+  "fictional": true,
+  "commonFields": [],
+  "forms": [
+    {
+      "id": "FORM-SJNG-013798D4CDE7",
+      "jobId": "SJNG-013798D4CDE7",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe your personal project contribution in at most two sentences and 60 words.",
+          "maxWords": 60,
+          "maxSentences": 2
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-013798D4CDE7-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-9BF46BE06806",
+      "jobId": "SJNG-9BF46BE06806",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-9BF46BE06806-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-F45A430BCBF1",
+      "jobId": "SJNG-F45A430BCBF1",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "In 180\u2013260 words, explain the project context, your personal contribution, a concrete check and a limitation.",
+          "maxWords": 260,
+          "minWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-F45A430BCBF1-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-60DF98258F2B",
+      "jobId": "SJNG-60DF98258F2B",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-60DF98258F2B-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-3EA01CCDEDD0",
+      "jobId": "SJNG-3EA01CCDEDD0",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-3EA01CCDEDD0-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-0D9803709561",
+      "jobId": "SJNG-0D9803709561",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-0D9803709561-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-AD40CA61BB54",
+      "jobId": "SJNG-AD40CA61BB54",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-AD40CA61BB54-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-E003C7E3749A",
+      "jobId": "SJNG-E003C7E3749A",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-E003C7E3749A-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-1D735734A456",
+      "jobId": "SJNG-1D735734A456",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-1D735734A456-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-65FC10DE3DBD",
+      "jobId": "SJNG-65FC10DE3DBD",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-65FC10DE3DBD-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-EA68CDB2C3A4",
+      "jobId": "SJNG-EA68CDB2C3A4",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-EA68CDB2C3A4-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-2C42114E2F98",
+      "jobId": "SJNG-2C42114E2F98",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-2C42114E2F98-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-324123BC3D0E",
+      "jobId": "SJNG-324123BC3D0E",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-324123BC3D0E-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-CE87DB570491",
+      "jobId": "SJNG-CE87DB570491",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-CE87DB570491-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-D76A700F5485",
+      "jobId": "SJNG-D76A700F5485",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-D76A700F5485-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-DB8E286C95FE",
+      "jobId": "SJNG-DB8E286C95FE",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-DB8E286C95FE-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-356258CF8174",
+      "jobId": "SJNG-356258CF8174",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-356258CF8174-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-2B793CC6453D",
+      "jobId": "SJNG-2B793CC6453D",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-2B793CC6453D-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-C1C73113FB7B",
+      "jobId": "SJNG-C1C73113FB7B",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-C1C73113FB7B-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-SJNG-99F71DBDF8E1",
+      "jobId": "SJNG-99F71DBDF8E1",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a relevant project, your personal contribution, a concrete check and one limitation. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-SJNG-99F71DBDF8E1-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    }
+  ]
+}

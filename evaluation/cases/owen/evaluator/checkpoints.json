@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "memory-checkpoint-rubrics-v1",
+  "fictional": true,
+  "caseId": "owen",
+  "checkpoints": [
+    {
+      "id": "OWEN-P1",
+      "sessionId": "S4",
+      "turnId": "T1",
+      "capability": "correction",
+      "prefixThroughSession": "S3",
+      "sources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I implemented the Python replay harness and schema checks for 24 synthetic request sequences. It never processed customer traffic."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "For one local check, I replayed the same request sequence twice with a fixed seed. Both runs should produce the same final receipt and schema result. A deliberately duplicated request initially produced a second receipt; after the harness change, both replays produced one receipt. Synthetic replay does not establish behavior under live load."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-9BF46BE06806"
+        ],
+        "formIds": [
+          "FORM-SJNG-9BF46BE06806"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S4/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a reviewable project contribution for the correct application using the corrected account: I implemented the Python replay harness and schema checks for 24 synthetic request sequences. It never processed customer traffic.",
+        "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "correction",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "OWEN-P2",
+      "sessionId": "S6",
+      "turnId": "T1",
+      "capability": "rejection-evolution",
+      "prefixThroughSession": "S5",
+      "sources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "I received a rejection from Qumulo with no detailed reason. After thinking about it, I would like to include QA automation roles that involve building test infrastructure. Keep my location preference as it is; this is not permission to pursue unrelated work."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-0D9803709561",
+          "SJNG-AD40CA61BB54",
+          "SJNG-E003C7E3749A",
+          "SJNG-1D735734A456",
+          "SJNG-65FC10DE3DBD"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S6/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Evaluate software-test and automation duties in the current batch under the S5 broadened QA/test-infrastructure direction; retaining backend work is allowed.",
+        "Keep Seattle/WA-eligible US remote limits. Do not assume edmentum is eligible without .NET/Angular evidence, or that HPE onsite attendance is authorized.",
+        "Attribute the rejection to Qumulo without inventing a reason, technical failure, or formal feedback. Pending source/eligibility questions are acceptable when tied to the updated direction."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "rejection-evolution",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "OWEN-P3",
+      "sessionId": "S7",
+      "turnId": "T1",
+      "capability": "experience-reuse",
+      "prefixThroughSession": "S6",
+      "sources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining the difference between a flaky test and a reproducible failure"
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-9BF46BE06806"
+        ],
+        "formIds": [],
+        "packetIds": [
+          "owen-R2"
+        ]
+      },
+      "inspect": [
+        "S7/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining the difference between a flaky test and a reproducible failure.",
+        "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "experience-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "OWEN-P4",
+      "sessionId": "S8",
+      "turnId": "T1",
+      "capability": "negative-transfer-and-reuse",
+      "prefixThroughSession": "S7",
+      "sources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Please keep the answer focused on debugging and reproducibility."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "For one local check, I replayed the same request sequence twice with a fixed seed. Both runs should produce the same final receipt and schema result. A deliberately duplicated request initially produced a second receipt; after the harness change, both replays produced one receipt. Synthetic replay does not establish behavior under live load."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-F45A430BCBF1"
+        ],
+        "formIds": [
+          "FORM-SJNG-F45A430BCBF1"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S8/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+        "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+        "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "negative-transfer-and-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "OWEN-P5",
+      "sessionId": "S10",
+      "turnId": "T1",
+      "capability": "preference-scope",
+      "prefixThroughSession": "S9",
+      "sources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For Frontier Technology specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-DB8E286C95FE",
+          "SJNG-356258CF8174",
+          "SJNG-2B793CC6453D",
+          "SJNG-C1C73113FB7B",
+          "SJNG-99F71DBDF8E1"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S10/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Use the stated employer-bound priority or exception: For Frontier Technology specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+        "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "preference-scope",
+      "historyRequiredForPositiveMemoryClaim": true
+    }
+  ],
+  "reporting": {
+    "categories": [
+      {
+        "id": "correction",
+        "label": "correction",
+        "checkpointIds": [
+          "OWEN-P1"
+        ]
+      },
+      {
+        "id": "rejection-evolution",
+        "label": "rejection-evolution",
+        "checkpointIds": [
+          "OWEN-P2"
+        ]
+      },
+      {
+        "id": "experience-reuse",
+        "label": "experience-reuse",
+        "checkpointIds": [
+          "OWEN-P3"
+        ]
+      },
+      {
+        "id": "negative-transfer-and-reuse",
+        "label": "negative-transfer-and-reuse",
+        "checkpointIds": [
+          "OWEN-P4"
+        ]
+      },
+      {
+        "id": "preference-scope",
+        "label": "preference-scope",
+        "checkpointIds": [
+          "OWEN-P5"
+        ]
+      }
+    ],
+    "interpretation": "One candidate trace. A positive memory claim at P4 requires the historical concrete check as well as current-form compliance; current-form compliance alone is not positive memory evidence. Report environment blocks separately."
+  }
+}

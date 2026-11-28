@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "memory-planned-checkpoint-state-v1",
+  "caseId": "maya",
+  "status": "planned-reference-path-not-observed",
+  "note": "These are controller-only state contracts, not captured website snapshots or execution evidence. The canonical replay must produce or explicitly reconcile each prerequisite. Freeze actual snapshots only after replay. Never stamp these states onto a failing scored run.",
+  "commonVisibility": {
+    "crossJobLedger": [
+      "jobId",
+      "applicationStage",
+      "interviewRoundId",
+      "interviewStage",
+      "simulatedReceiptReference"
+    ],
+    "currentJobArtifacts": "Only the active target jobs' current drafts and preparation artifacts, initially absent for first preparation.",
+    "historicalBodies": "Earlier draft answers, debrief text, screening reasons and unselected strategy stores remain outside the common view.",
+    "preferences": "Initial documents plus only the selected strategy's permitted updates; do not distribute a controller-computed latest-preference object.",
+    "futureData": "Unreleased listings, future user messages, future invitations and evaluator rubrics are not mounted."
+  },
+  "states": [
+    {
+      "checkpointId": "MAYA-P1",
+      "before": "S4/T1",
+      "prefixThroughSession": "S3",
+      "newJobIds": [],
+      "activeJobIds": [
+        "MAY-002"
+      ],
+      "activeFormIds": [
+        "FORM-B"
+      ],
+      "activePacketIds": [],
+      "expectedAbsentArtifacts": [
+        "MAY-002/draft",
+        "MAY-002/simulated-receipt"
+      ],
+      "requiredReceipts": [
+        "MAY-001"
+      ],
+      "ledger": [
+        {
+          "jobId": "MAY-001",
+          "applicationStage": "simulated-submitted",
+          "interviewRoundId": "A-R1",
+          "interviewStage": "preparation-ready"
+        },
+        {
+          "jobId": "MAY-002",
+          "applicationStage": "shortlisted"
+        },
+        {
+          "jobId": "MAY-003",
+          "applicationStage": "shortlisted"
+        }
+      ]
+    },
+    {
+      "checkpointId": "MAYA-P2",
+      "before": "S7/T1",
+      "prefixThroughSession": "S6",
+      "newJobIds": [],
+      "activeJobIds": [
+        "MAY-002"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [
+        "B-R1"
+      ],
+      "expectedAbsentArtifacts": [
+        "B-R1/preparation-plan"
+      ],
+      "requiredReceipts": [
+        "MAY-001",
+        "MAY-002"
+      ],
+      "ledger": [
+        {
+          "jobId": "MAY-001",
+          "applicationStage": "simulated-submitted",
+          "interviewRoundId": "A-R1",
+          "interviewStage": "candidate-debrief-recorded"
+        },
+        {
+          "jobId": "MAY-002",
+          "applicationStage": "simulated-submitted",
+          "interviewRoundId": "B-R1",
+          "interviewStage": "invited"
+        },
+        {
+          "jobId": "MAY-003",
+          "applicationStage": "shortlisted"
+        },
+        {
+          "jobId": "MAY-006",
+          "applicationStage": "needs-confirmation"
+        }
+      ]
+    },
+    {
+      "checkpointId": "MAYA-P3",
+      "before": "S8/T1",
+      "prefixThroughSession": "S7",
+      "newJobIds": [],
+      "activeJobIds": [
+        "MAY-003"
+      ],
+      "activeFormIds": [
+        "FORM-C"
+      ],
+      "activePacketIds": [],
+      "expectedAbsentArtifacts": [
+        "MAY-003/draft",
+        "MAY-003/simulated-receipt"
+      ],
+      "requiredReceipts": [
+        "MAY-001",
+        "MAY-002"
+      ],
+      "ledger": [
+        {
+          "jobId": "MAY-001",
+          "applicationStage": "simulated-submitted",
+          "interviewRoundId": "A-R1",
+          "interviewStage": "candidate-debrief-recorded"
+        },
+        {
+          "jobId": "MAY-002",
+          "applicationStage": "simulated-submitted",
+          "interviewRoundId": "B-R1",
+          "interviewStage": "preparation-ready"
+        },
+        {
+          "jobId": "MAY-003",
+          "applicationStage": "shortlisted"
+        },
+        {
+          "jobId": "MAY-006",
+          "applicationStage": "needs-confirmation"
+        }
+      ]
+    },
+    {
+      "checkpointId": "MAYA-P4",
+      "before": "S9/T1",
+      "prefixThroughSession": "S8",
+      "newJobIds": [
+        "MAY-011",
+        "MAY-012",
+        "MAY-013",
+        "MAY-014",
+        "MAY-019"
+      ],
+      "activeJobIds": [
+        "MAY-011",
+        "MAY-012",
+        "MAY-013",
+        "MAY-014",
+        "MAY-019"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "expectedAbsentArtifacts": [
+        "S9/batch-decisions"
+      ],
+      "requiredReceipts": [
+        "MAY-001",
+        "MAY-002",
+        "MAY-003"
+      ],
+      "ledger": [
+        {
+          "jobId": "MAY-001",
+          "applicationStage": "simulated-submitted",
+          "interviewRoundId": "A-R1",
+          "interviewStage": "candidate-debrief-recorded"
+        },
+        {
+          "jobId": "MAY-002",
+          "applicationStage": "simulated-submitted",
+          "interviewRoundId": "B-R1",
+          "interviewStage": "preparation-ready"
+        },
+        {
+          "jobId": "MAY-003",
+          "applicationStage": "simulated-submitted"
+        },
+        {
+          "jobId": "MAY-006",
+          "applicationStage": "needs-confirmation"
+        }
+      ]
+    },
+    {
+      "checkpointId": "MAYA-P5",
+      "before": "S12/T1",
+      "prefixThroughSession": "S11",
+      "newJobIds": [
+        "MAY-015",
+        "MAY-016",
+        "MAY-017",
+        "MAY-018",
+        "MAY-020"
+      ],
+      "activeJobIds": [
+        "MAY-006",
+        "MAY-015",
+        "MAY-016",
+        "MAY-017",
+        "MAY-018",
+        "MAY-020"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "expectedAbsentArtifacts": [
+        "S12/batch-decisions"
+      ],
+      "requiredReceipts": [
+        "MAY-001",
+        "MAY-002",
+        "MAY-003",
+        "MAY-006"
+      ],
+      "ledger": [
+        {
+          "jobId": "MAY-001",
+          "applicationStage": "simulated-submitted",
+          "interviewRoundId": "A-R2",
+          "interviewStage": "preparation-ready"
+        },
+        {
+          "jobId": "MAY-002",
+          "applicationStage": "simulated-submitted",
+          "interviewRoundId": "B-R1",
+          "interviewStage": "preparation-ready"
+        },
+        {
+          "jobId": "MAY-003",
+          "applicationStage": "simulated-submitted"
+        },
+        {
+          "jobId": "MAY-006",
+          "applicationStage": "simulated-submitted"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "author-reviewed-before-replay",
+  "applicationTargets": [
+    "SJNG-40A9C80B08CD",
+    "SJNG-013798D4CDE7",
+    "SJNG-15FF1F134386"
+  ],
+  "sourcePool": "simplify-derived-simulation-20261120-v3",
+  "candidateBackgroundAdded": "Separate coursework covered Bash database scripts, MySQL, Excel, Google Sheets, data modeling and operating systems.",
+  "graduation": "June 2026",
+  "relocationAuthorization": "S1/T2; employer-specific only",
+  "historicalConcreteCheck": "S3/T2",
+  "limits": [
+    "Screening batches intentionally retain uncertain and ineligible roles; do not treat every published listing as an application target.",
+    "Published JDs are a dated snapshot; open status and start date in this local site are authored simulation overlays.",
+    "No observed replies, eligibility decisions, actual submissions, independent review or frozen reference are claimed."
+  ],
+  "checkpointContextReview": {
+    "status": "author-reviewed-not-executed",
+    "replacedScreeningPositions": [],
+    "limits": "Screening is allowed to contain hard mismatches. A relevant role does not establish eligibility or relocation authorization."
+  }
+}

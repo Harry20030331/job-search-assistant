@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "employer-browser-evidence-v1",
+  "jobId": "SJNG-5C5D18B1BE82",
+  "requestedUrl": "https://jobs.ashbyhq.com/viggle/98352e43-0f84-4df8-9f17-88520fe8314a/application?embed=true&utm_source=Simplify&ref=Simplify",
+  "finalUrl": "https://jobs.ashbyhq.com/viggle/98352e43-0f84-4df8-9f17-88520fe8314a?embed=true&utm_source=Simplify&ref=Simplify",
+  "text": "All Jobs\nFull-Stack Software Engineer\nLocation\n\nToronto\n\nEmployment Type\n\nFull time\n\nLocation Type\n\nOn-site\n\nDepartment\n\nEngineering\n\nOverview\nApplication\n\nFull-Stack Software Engineer new graduate \u2014 AI & 3D Creator Tools\n\nCompany\n\nAbout Viggle AI\n\nBacked by a16z, Viggle AI is building the world's most advanced controllable video and 3D generation technology, empowering game developers, content creators, filmmakers, and industry professionals to bring their visions to life. From building characters to building worlds, Viggle has reached over 40 million users worldwide with a small but mighty team.\n\nJob Summary\n\nHelp us build the tools that turn images and videos into 3D characters and motion assets. You'll work alongside experienced engineers across our React / TypeScript frontend, Go / Gin backend, and asset-processing services to ship features for AI-powered creation workflows.\n\nJob Responsibilities\n\nDesign, develop, test, and deploy backend APIs using Go and Gin for character and motion creation workflows.\n\nBuild and improve React / TypeScript interfaces for uploading, browsing, previewing, and exporting assets.\n\nIntegrate Python and TypeScript workers for asset conversion, rendering, and video processing.\n\nRequired Skills\n\nUses AI coding tools responsibly\u2014understands generated code, reviews its assumptions, and verifies behavior through tests.\n\nStrong programming fundamentals and hands-on experience with Go or TypeScript / JavaScript through coursework, personal projects, or previous work.\n\nFamiliarity with backend APIs or React development, and a willingness to work across both.\n\nPatient, methodical debugging: reproduce issues, isolate root causes, and verify fixes across relevant use cases.\n\nFamiliarity with JWT / JWKS authentication, API security, or shared SDK development.\n\nBonus Qualifications\n\nExperience with object storage such as Cloudflare R2, Amazon S3, or Google Cloud Storage, especially large-file or multipart uploads.\n\nExposure to background jobs, asynchronous processing, Docker, Kubernetes, or CI/CD.\n\nInterest or experience in Three.js, Blender, 3D graphics, animation, Gaussian splatting, or media-processing pipelines.\n\nCompensation:\n\nCompetitive Salary Range: CA$120K - CA$250K\n\nBenefits:\n\nDynamic startup culture-accelerate your skills and career growth\n\nAttractive equity packages, highly competitive salary, and bonus.\n\nComprehensive dental coverage and group benefit plan\n\nComplimentary lunch, dinner, snacks, and a vibrant, fun office environment\n\nApply for this Job\nPowered by\u00a0",
+  "title": "Full-Stack Software Engineer @ Viggle AI",
+  "status": "rendered",
+  "headings": [
+    "Full-Stack Software Engineer",
+    "Location",
+    "Employment Type",
+    "Location Type",
+    "Department"
+  ],
+  "capturedAtUtc": "2026-11-21T03:30:37.988Z",
+  "executor": "Codex in-app Browser",
+  "textSha256": "7d8c544800c4d2a3ab6a32cb0157c6fa314743b8fe62188ab4ca8c01129a5e57"
+}

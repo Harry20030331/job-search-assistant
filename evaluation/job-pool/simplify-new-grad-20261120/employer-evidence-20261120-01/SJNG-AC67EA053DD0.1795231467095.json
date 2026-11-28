@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "employer-browser-evidence-v1",
+  "jobId": "SJNG-AC67EA053DD0",
+  "requestedUrl": "https://eedu.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/job/202606689?utm_source=Simplify&ref=Simplify",
+  "finalUrl": "https://eedu.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1003/job/202606689?utm_source=Simplify&ref=Simplify",
+  "text": "The Oracle Cloud Fusion Applications service you are trying to access is currently undergoing scheduled maintenance. Rest assured, the service will be restored once the maintenance is complete. We apologize for the inconvenience.",
+  "title": "Planned Outage",
+  "status": "rendered",
+  "headings": [],
+  "capturedAtUtc": "2026-11-21T03:24:27.095Z",
+  "executor": "Codex in-app Browser",
+  "textSha256": "6ce9bebed9893390da893f6cedb89719ac43cb0272b97bd0f6a0e2b4723fd4f9"
+}

@@ -11,14 +11,18 @@ import { startReviewServer } from "../review/reviewServer.js";
 import { linkDemoInterview, readInterviewBoard } from "./workbench.js";
 
 const roots:string[]=[], services:ApplicationTaskService[]=[], servers:Array<{close():Promise<void>}>=[];
-afterEach(async()=>{for(const server of servers.splice(0))await server.close();for(const service of services.splice(0))await service.close();for(const root of roots.splice(0))await rm(root,{recursive:true,force:true})});
+const originalNodeOptions=process.env.NODE_OPTIONS;
+afterEach(async()=>{try{for(const server of servers.splice(0))await server.close();for(const service of services.splice(0))await service.close();for(const root of roots.splice(0))await rm(root,{recursive:true,force:true})}finally{if(originalNodeOptions===undefined)delete process.env.NODE_OPTIONS;else process.env.NODE_OPTIONS=originalNodeOptions}});
 async function fixture(fictional=true) {
  const root=await mkdtemp(join(tmpdir(),"demo-interview-"));roots.push(root);
  await mkdir(join(root,"data"));
  const profilePath=join(root,"data/candidate.json"),paths:TaskPaths={trackerPath:join(root,"data/opportunities.json"),jobsPath:join(root,"data/opportunities.json"),reviewPath:join(root,"data/drafts"),taskPath:join(root,"data/application-tasks.json")};
  const threadId=randomUUID(),deliveryPath=join(root,"deliveries.txt"),executable=join(root,"fake-codex.cjs");
- await writeFile(executable,`#!${process.execPath}\nrequire('node:fs').appendFileSync(${JSON.stringify(deliveryPath)},JSON.stringify(process.argv.slice(2))+'\\n');console.log('Queued message '+require('node:crypto').randomUUID()+' for thread ${threadId}.');\n`,{mode:0o700});
- await writeFile(join(root,"data/chat-runner.json"),JSON.stringify({version:1,threadId,executable}));
+ await writeFile(executable,`#!${process.execPath}\nif(require('node:path').basename(process.argv[1]||'')==='queue'||process.argv[1]===__filename){require('node:fs').appendFileSync(${JSON.stringify(deliveryPath)},JSON.stringify(process.argv.slice(require('node:path').basename(process.argv[1]||'')==='queue'?1:2))+'\\n');console.log('Queued message '+require('node:crypto').randomUUID()+' for thread ${threadId}.');process.exit(0)}\n`,{mode:0o700});
+ // Windows cannot execute a shebang script through execFile. A test-only Node
+ // preload supplies the queue fixture while production still invokes a native executable.
+ if(process.platform==='win32')process.env.NODE_OPTIONS=[originalNodeOptions,'--require='+JSON.stringify(executable.replaceAll('\\','/'))].filter(Boolean).join(' ');
+ await writeFile(join(root,"data/chat-runner.json"),JSON.stringify({version:1,threadId,executable:process.platform==='win32'?process.execPath:executable}));
  await writeFile(profilePath,JSON.stringify({schemaVersion:2,fictional,identity:{fullName:"Fictional Recording Candidate"},contact:{email:"recording@fictional.invalid"}}));await mkdir(paths.reviewPath);
  await saveOpportunities(paths.trackerPath,{schemaVersion:1,opportunities:[]});
  for(let index=0;index<2;index++)await upsertJob(paths.jobsPath,{jobId:"job-"+index,company:"Fictional Employer "+index,title:"Graduate Engineer",location:"Remote",category:"llm",officialUrl:"https://example.invalid/jobs/"+index,sources:["user-provided"],firstSeen:"2026-11-01",lastVerified:"2026-11-01",note:"Authored fictional recording fixture",status:"ready"});
@@ -38,7 +42,7 @@ async function fixture(fictional=true) {
   return {applicationId:draft.applicationId,snapshotId:draft.snapshotId,revision:2};
  };
  const submitted=async()=>{const selection=await ready();const tasks=await service.enqueue({action:"submit",mode:"demo",requestId:randomUUID(),selections:[selection]});await service.idle();return {jobId:"job-0",...selection,taskId:tasks[0]!.id}};
- return {root,paths,profilePath,boardPaths,service,serve,ready,submitted,deliveryPath};
+ return {root,paths,profilePath,boardPaths,service,serve,ready,submitted,deliveryPath,fakeExecutable:executable};
 }
 const post=(address:string,body:unknown,origin=address)=>fetch(address+"/api/demo/interviews",{method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify(body)});
 
@@ -73,8 +77,7 @@ test("a disconnected simulation cannot silently leave an invitation with no prep
 });
 test("uncertain preparation delivery is retained and repeated clicks never resend it",async()=>{
  const f=await fixture(),target=await f.submitted(),server=await f.serve();
- const configPath=join(f.root,"data/chat-runner.json"),config=JSON.parse(await readFile(configPath,"utf8"));
- await writeFile(config.executable,`#!${process.execPath}\nrequire('node:fs').appendFileSync(${JSON.stringify(f.deliveryPath)},'attempt\\n');process.exit(1);\n`,{mode:0o700});
+ await writeFile(f.fakeExecutable,`#!${process.execPath}\nif(require('node:path').basename(process.argv[1]||'')==='queue'||process.argv[1]===__filename){require('node:fs').appendFileSync(${JSON.stringify(f.deliveryPath)},'attempt\\n');process.exit(1)}\n`,{mode:0o700});
  expect((await post(server.address,target)).status).toBe(200);
  expect((await post(server.address,target)).status).toBe(200);
  const requests=JSON.parse(await readFile(join(f.root,"data/interview-requests.json"),"utf8"));

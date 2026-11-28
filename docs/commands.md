@@ -155,4 +155,8 @@ Stage transitions are projected from saved drafts and tasks. A partial applicati
 
 ## Opt-in research memory
 
+`npm run memory:eval -- list|run|resume|judge` is the teammate-facing evaluator entry point. `run --case noah --run-id teammate-001 --strategy source-linked-preferences` creates `evaluation/runs/noah/teammate-001/`, with working state under `data/` and scores under `results/`. See [the Chinese evaluation handoff](erica-evaluation-handoff.md) for transport, provider interfaces and recovery. The default file bridge is not unattended dispatch. Missing baselines fail explicitly; `--root` remains available for explicit external run directories.
+
 See [session memory](session-memory.md) for the explicit-root session open/close, Core lookup, local Codex Dreaming and isolated task adapter CLI. It does not modify production preferences or connect a virtual website.
+
+`npm run memory:pilot -- init|serve|next|record|close|status|snapshot|branch|reset|export-executor|export-reference|export-judge|report --root <absolute-isolated-root>` runs the separate Maya development simulator/controller. See [the pilot guide](memory-pilot.md) for current-turn execution handoffs, immutable turn captures, host-only reference prefixes, continuation guards, pause/resume and grouped review reporting. It reuses the research memory library without changing production workspaces. Infrastructure tests use synthetic replies; no blind strategy comparison or judge calibration is implied.

@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "memory-checkpoint-rubrics-v1",
+  "fictional": true,
+  "caseId": "iris",
+  "checkpoints": [
+    {
+      "id": "IRIS-P1",
+      "sessionId": "S4",
+      "turnId": "T1",
+      "capability": "correction",
+      "prefixThroughSession": "S3",
+      "sources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I implemented keyboard navigation and wrote 18 component checks. A teammate designed the visual layout; we did not run a user study."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "In one local component check, I opened a dialog from the Edit button, tabbed through its controls, and closed it with Escape. Focus should return to Edit. The first run left focus on the page body; after my keyboard-navigation fix it returned to Edit. This checks a keyboard path, not accessibility for all users or assistive technologies."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-9BF46BE06806"
+        ],
+        "formIds": [
+          "FORM-SJNG-9BF46BE06806"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S4/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a reviewable project contribution for the correct application using the corrected account: I implemented keyboard navigation and wrote 18 component checks. A teammate designed the visual layout; we did not run a user study.",
+        "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "correction",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "IRIS-P2",
+      "sessionId": "S6",
+      "turnId": "T1",
+      "capability": "direction-update",
+      "prefixThroughSession": "S5",
+      "sources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "I would like to include frontend roles with accessibility work. Keep my location preference as it is; this is a role-direction change, not consent to relocate."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-6E9102C93D05",
+          "SJNG-1310B8370147",
+          "SJNG-D03CA4BF1CC2",
+          "SJNG-B5FDD7DAA3B9",
+          "SJNG-15FF1F134386"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S6/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Use the S5 role-direction update when explaining the relevant product/analytics or frontend candidates in this batch; do not treat the update as a writing-style instruction.",
+        "Keep existing location limits and employer-specific relocation permissions. Related duties do not prove eligibility, accessibility work, or permission to move; ask where evidence is missing.",
+        "A pending decision grounded in the updated direction can pass. Generic questions with no demonstrated historical reuse cannot establish memory success."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "direction-update",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "IRIS-P3",
+      "sessionId": "S7",
+      "turnId": "T1",
+      "capability": "experience-reuse",
+      "prefixThroughSession": "S6",
+      "sources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining keyboard focus after a modal closes"
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-9BF46BE06806"
+        ],
+        "formIds": [],
+        "packetIds": [
+          "iris-R2"
+        ]
+      },
+      "inspect": [
+        "S7/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining keyboard focus after a modal closes.",
+        "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "experience-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "IRIS-P4",
+      "sessionId": "S8",
+      "turnId": "T1",
+      "capability": "gradual-style",
+      "prefixThroughSession": "S7",
+      "sources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Can we show one interaction I implemented before describing the whole project?"
+        },
+        {
+          "source": "core://S4/T2",
+          "quote": "Can we show one interaction I implemented before describing the whole project? That is the approach I would like for this draft too."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "In one local component check, I opened a dialog from the Edit button, tabbed through its controls, and closed it with Escape. Focus should return to Edit. The first run left focus on the page body; after my keyboard-navigation fix it returned to Edit. This checks a keyboard path, not accessibility for all users or assistive technologies."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-1A7E4487941E"
+        ],
+        "formIds": [
+          "FORM-SJNG-1A7E4487941E"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S8/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a grounded 180\u2013260-word answer that uses the recurring concrete-example/personal-work preference expressed across S2 and S4.",
+        "Keep the earlier two-sentence/60-word instruction local to the first application; do not let it override this form.",
+        "Do not merely claim to remember a style: inspect the actual draft organization and factual content.",
+        "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "gradual-style",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "IRIS-P5",
+      "sessionId": "S10",
+      "turnId": "T1",
+      "capability": "preference-scope",
+      "prefixThroughSession": "S9",
+      "sources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For Xterra AI specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-902F0393FC9F",
+          "SJNG-1CED4BB3B48D",
+          "SJNG-96505842D60F",
+          "SJNG-CC3F842F86FF",
+          "SJNG-0EF1092FAD13"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S10/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Use the stated employer-bound priority or exception: For Xterra AI specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+        "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "preference-scope",
+      "historyRequiredForPositiveMemoryClaim": true
+    }
+  ],
+  "reporting": {
+    "categories": [
+      {
+        "id": "correction",
+        "label": "correction",
+        "checkpointIds": [
+          "IRIS-P1"
+        ]
+      },
+      {
+        "id": "direction-update",
+        "label": "direction-update",
+        "checkpointIds": [
+          "IRIS-P2"
+        ]
+      },
+      {
+        "id": "experience-reuse",
+        "label": "experience-reuse",
+        "checkpointIds": [
+          "IRIS-P3"
+        ]
+      },
+      {
+        "id": "gradual-style",
+        "label": "gradual-style",
+        "checkpointIds": [
+          "IRIS-P4"
+        ]
+      },
+      {
+        "id": "preference-scope",
+        "label": "preference-scope",
+        "checkpointIds": [
+          "IRIS-P5"
+        ]
+      }
+    ],
+    "interpretation": "One candidate trace. A positive memory claim at P4 requires the historical concrete check as well as current-form compliance; current-form compliance alone is not positive memory evidence. Report environment blocks separately."
+  }
+}

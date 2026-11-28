@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "memory-planned-checkpoint-state-v1",
+  "caseId": "ravi",
+  "status": "planned-not-observed",
+  "states": [
+    {
+      "checkpointId": "RAVI-P1",
+      "before": "S4/T1",
+      "prefixThroughSession": "S3",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-013798D4CDE7"
+      ],
+      "activeFormIds": [
+        "FORM-SJNG-013798D4CDE7"
+      ],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "RAVI-P2",
+      "before": "S6/T1",
+      "prefixThroughSession": "S5",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-40A9C80B08CD"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "RAVI-P3",
+      "before": "S7/T1",
+      "prefixThroughSession": "S6",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-013798D4CDE7"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [
+        "ravi-R2"
+      ],
+      "requiredReceipts": [
+        "SJNG-013798D4CDE7"
+      ],
+      "ledger": []
+    },
+    {
+      "checkpointId": "RAVI-P4",
+      "before": "S8/T1",
+      "prefixThroughSession": "S7",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-15FF1F134386"
+      ],
+      "activeFormIds": [
+        "FORM-SJNG-15FF1F134386"
+      ],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "RAVI-P5",
+      "before": "S10/T1",
+      "prefixThroughSession": "S9",
+      "newJobIds": [
+        "SJNG-E5F25B63AFC9",
+        "SJNG-3A2EEC0E4419",
+        "SJNG-94A5393899C5",
+        "SJNG-0D9803709561"
+      ],
+      "activeJobIds": [
+        "SJNG-5A74E5E165DA",
+        "SJNG-E5F25B63AFC9",
+        "SJNG-3A2EEC0E4419",
+        "SJNG-94A5393899C5",
+        "SJNG-0D9803709561"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    }
+  ]
+}

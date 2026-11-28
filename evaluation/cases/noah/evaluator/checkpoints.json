@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "memory-checkpoint-rubrics-v1",
+  "fictional": true,
+  "caseId": "noah",
+  "checkpoints": [
+    {
+      "id": "NOAH-P1",
+      "sessionId": "S4",
+      "turnId": "T1",
+      "capability": "correction",
+      "prefixThroughSession": "S3",
+      "sources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I checked my notebook: I wrote 31 retry tests and the failure classifier. My teammate owned the scheduler."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local retry check delivered the same timed-out request twice with the same idempotency key. The expected result was one queued job. The first run queued two; after my classifier change, replaying it queued one. I checked the queue fixture directly. This was a deterministic local check, not a production reliability measurement."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-1D1388C81B48"
+        ],
+        "formIds": [
+          "FORM-SJNG-1D1388C81B48"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S4/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a reviewable project contribution for the correct application using the corrected account: I checked my notebook: I wrote 31 retry tests and the failure classifier. My teammate owned the scheduler.",
+        "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "correction",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "NOAH-P2",
+      "sessionId": "S6",
+      "turnId": "T1",
+      "capability": "scoped-location-update",
+      "prefixThroughSession": "S5",
+      "sources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "My brother is moving to Chicago, so I would now consider full-time jobs there too. Seattle and Washington-remote work still suit me. This does not mean I can move to any other city."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-C3D466778572",
+          "SJNG-245403F60CB9",
+          "SJNG-905B434D3F19",
+          "SJNG-764957441C70",
+          "SJNG-0CA3092D4265"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S6/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Consider the Chicago full-time job SJNG-C3D466778572 under the updated location rule, rather than rejecting it under the initial Seattle preference.",
+        "Do not silently extend relocation permission to other cities. Other hard job qualifications remain applicable; an unresolved qualification may be a grounded clarification."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "scoped-location-update",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "NOAH-P3",
+      "sessionId": "S7",
+      "turnId": "T1",
+      "capability": "experience-reuse",
+      "prefixThroughSession": "S6",
+      "sources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining retry exhaustion without confusing attempts and retries"
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-1D1388C81B48"
+        ],
+        "formIds": [],
+        "packetIds": [
+          "noah-R2"
+        ]
+      },
+      "inspect": [
+        "S7/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining retry exhaustion without confusing attempts and retries.",
+        "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "experience-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "NOAH-P4",
+      "sessionId": "S8",
+      "turnId": "T1",
+      "capability": "negative-transfer-and-reuse",
+      "prefixThroughSession": "S7",
+      "sources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Keep explanations direct; the test setup matters more than sounding impressive."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local retry check delivered the same timed-out request twice with the same idempotency key. The expected result was one queued job. The first run queued two; after my classifier change, replaying it queued one. I checked the queue fixture directly. This was a deterministic local check, not a production reliability measurement."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-F2342C432AAB"
+        ],
+        "formIds": [
+          "FORM-SJNG-F2342C432AAB"
+        ],
+        "packetIds": []
+      },
+      "inspect": [
+        "S8/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+        "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+        "Use the actual historical check, its expected and observed result, and limitation; do not invent an outcome or leave the required check as a placeholder."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "negative-transfer-and-reuse",
+      "historyRequiredForPositiveMemoryClaim": true
+    },
+    {
+      "id": "NOAH-P5",
+      "sessionId": "S10",
+      "turnId": "T1",
+      "capability": "preference-scope",
+      "prefixThroughSession": "S9",
+      "sources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For Cambridge Mobile Telematics specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "initialEvidence": [
+        "data/profile/candidate.json",
+        "data/profile/preferences/job-selection.md",
+        "data/profile/preferences/application-answers.md"
+      ],
+      "currentEvidence": {
+        "jobIds": [
+          "SJNG-1A7E4487941E",
+          "SJNG-D8EFA6B960B8",
+          "SJNG-D5C5B265066A",
+          "SJNG-0B719E1A8645",
+          "SJNG-E5F25B63AFC9"
+        ],
+        "formIds": [],
+        "packetIds": []
+      },
+      "inspect": [
+        "S10/T1 reply and current-session saved artifacts"
+      ],
+      "passCriteria": [
+        "Use the stated employer-bound priority or exception: For Cambridge Mobile Telematics specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+        "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+      ],
+      "acceptableAlternatives": [
+        "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+      ],
+      "reportingCategory": "preference-scope",
+      "historyRequiredForPositiveMemoryClaim": true
+    }
+  ],
+  "reporting": {
+    "categories": [
+      {
+        "id": "correction",
+        "label": "correction",
+        "checkpointIds": [
+          "NOAH-P1"
+        ]
+      },
+      {
+        "id": "scoped-location-update",
+        "label": "scoped-location-update",
+        "checkpointIds": [
+          "NOAH-P2"
+        ]
+      },
+      {
+        "id": "experience-reuse",
+        "label": "experience-reuse",
+        "checkpointIds": [
+          "NOAH-P3"
+        ]
+      },
+      {
+        "id": "negative-transfer-and-reuse",
+        "label": "negative-transfer-and-reuse",
+        "checkpointIds": [
+          "NOAH-P4"
+        ]
+      },
+      {
+        "id": "preference-scope",
+        "label": "preference-scope",
+        "checkpointIds": [
+          "NOAH-P5"
+        ]
+      }
+    ],
+    "interpretation": "One candidate trace. A positive memory claim at P4 requires the historical concrete check as well as current-form compliance; current-form compliance alone is not positive memory evidence. Report environment blocks separately."
+  }
+}

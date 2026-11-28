@@ -1,0 +1,481 @@
+{
+  "schemaVersion": "memory-site-catalog-v1",
+  "revision": "maya-authored-2",
+  "fictional": true,
+  "provenance": {
+    "kind": "wholly-authored-simulation",
+    "sourceUrl": null,
+    "sourceRevision": null,
+    "note": "All companies, roles, pay, descriptions and questions are invented. No live listing was sampled or verified. Reserved .invalid URLs are future local route identifiers, not reachable employer pages."
+  },
+  "jobs": [
+    {
+      "id": "MAY-001",
+      "company": "Alder Passage (fictional)",
+      "title": "Software Engineer, Retrieval — New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Seattle, WA",
+      "workMode": "hybrid",
+      "workLocationTerms": "Seattle office two days per week. Washington residence is accepted; no relocation is needed for Seattle residents.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 128000,
+        "maximum": 136000
+      },
+      "responsibilities": [
+        "Build Python retrieval APIs over maintenance documents.",
+        "Write SQL diagnostics and citation-quality checks.",
+        "Review evaluation failures with a small team."
+      ],
+      "formId": "FORM-A",
+      "url": "https://careers.example.invalid/jobs/MAY-001"
+    },
+    {
+      "id": "MAY-002",
+      "company": "Pine Harbor Data (fictional)",
+      "title": "Software Engineer, Query Tools — New Grad",
+      "employmentType": "full-time",
+      "city": "US remote",
+      "headquarters": "Denver, CO",
+      "workMode": "remote",
+      "workLocationTerms": "Fully remote from approved US states including Washington. No office attendance or relocation required.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 125000,
+        "maximum": 135000
+      },
+      "responsibilities": [
+        "Build Python query-inspection APIs.",
+        "Explain SQL join cardinality and data-quality failures.",
+        "Write reproducible evaluation tests."
+      ],
+      "formId": "FORM-B",
+      "url": "https://careers.example.invalid/jobs/MAY-002"
+    },
+    {
+      "id": "MAY-003",
+      "company": "Cedarline Tools (fictional)",
+      "title": "Backend Engineer, Developer Tools — New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Seattle, WA",
+      "workMode": "hybrid",
+      "workLocationTerms": "Seattle office one day per week. Washington residents may work from home on the remaining days.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 122000,
+        "maximum": 132000
+      },
+      "responsibilities": [
+        "Build TypeScript and Python developer APIs.",
+        "Design test fixtures and explain engineering tradeoffs.",
+        "Investigate reproducible tool failures."
+      ],
+      "formId": "FORM-C",
+      "url": "https://careers.example.invalid/jobs/MAY-003"
+    },
+    {
+      "id": "MAY-004",
+      "company": "Canal Metric (fictional)",
+      "title": "Backend Engineer — New Grad",
+      "employmentType": "full-time",
+      "city": "New York, NY",
+      "headquarters": "New York, NY",
+      "workMode": "onsite",
+      "workLocationTerms": "New York residence and four days per week in the Manhattan office are required. No remote exception.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 130000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "Build Python data APIs and SQL regression tests."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-004"
+    },
+    {
+      "id": "MAY-005",
+      "company": "Granite Workflows (fictional)",
+      "title": "Staff Platform Engineer",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Seattle, WA",
+      "workMode": "hybrid",
+      "workLocationTerms": "Seattle office two days per week.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or equivalent",
+      "requiredExperienceYears": 7,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 190000,
+        "maximum": 220000
+      },
+      "responsibilities": [
+        "Lead production platform architecture and mentor senior engineers."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-005"
+    },
+    {
+      "id": "MAY-006",
+      "company": "Hearth Grove Civic (fictional)",
+      "title": "Software Engineer, Civic Search — New Grad",
+      "employmentType": "full-time",
+      "city": "New York, NY",
+      "headquarters": "New York, NY",
+      "workMode": "onsite",
+      "workLocationTerms": "New York residence and three office days per week required. No Washington remote option.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 110000,
+        "maximum": 110000
+      },
+      "responsibilities": [
+        "Build retrieval tools for synthetic public-service documents.",
+        "Write transparent error reports and accessible backend APIs."
+      ],
+      "formId": "FORM-D",
+      "url": "https://careers.example.invalid/jobs/MAY-006"
+    },
+    {
+      "id": "MAY-007",
+      "company": "Brookframe Learning (fictional)",
+      "title": "Software Engineering Intern, APIs",
+      "employmentType": "internship",
+      "city": "US remote",
+      "headquarters": "Boston, MA",
+      "workMode": "remote",
+      "workLocationTerms": "June–August 2027. Fully remote from Washington accepted; no office visits. Current students graduating December 2027 or later are eligible.",
+      "startDate": "2027-06-07",
+      "requiredEducation": "Currently enrolled in a BS or MS",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "hourly-usd",
+        "minimum": 42,
+        "maximum": 42
+      },
+      "responsibilities": [
+        "Write Python endpoint tests and maintain API examples."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-007"
+    },
+    {
+      "id": "MAY-008",
+      "company": "Firbank Records (fictional)",
+      "title": "Software Engineering Intern, Data",
+      "employmentType": "internship",
+      "city": "Seattle, WA",
+      "headquarters": "Seattle, WA",
+      "workMode": "onsite",
+      "workLocationTerms": "June–August 2027. Seattle office four days per week required. Current students graduating December 2027 or later are eligible. No remote option.",
+      "startDate": "2027-06-07",
+      "requiredEducation": "Currently enrolled in a BS or MS",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "hourly-usd",
+        "minimum": 45,
+        "maximum": 45
+      },
+      "responsibilities": [
+        "Write SQL data checks and Python validation tests."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-008"
+    },
+    {
+      "id": "MAY-009",
+      "company": "Eastbank Query (fictional)",
+      "title": "Software Engineer, Data APIs — New Grad",
+      "employmentType": "full-time",
+      "city": "New York, NY",
+      "headquarters": "New York, NY",
+      "workMode": "hybrid",
+      "workLocationTerms": "New York residence and two Manhattan office days per week required. No remote-from-Washington arrangement.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 132000,
+        "maximum": 142000
+      },
+      "responsibilities": [
+        "Build Python SQL inspection APIs and testing tools."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-009"
+    },
+    {
+      "id": "MAY-010",
+      "company": "Willow Taskworks (fictional)",
+      "title": "Software Engineer, Reliability — New Grad",
+      "employmentType": "full-time",
+      "city": "US remote",
+      "headquarters": "Austin, TX",
+      "workMode": "remote",
+      "workLocationTerms": "Fully remote in Texas only. Washington residents must move to Texas before the start date.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 126000,
+        "maximum": 138000
+      },
+      "responsibilities": [
+        "Build TypeScript task queues and regression tests."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-010"
+    },
+    {
+      "id": "MAY-011",
+      "company": "Orchard Query (fictional)",
+      "title": "Software Engineer, Query Evaluation — New Grad",
+      "employmentType": "full-time",
+      "city": "New York, NY",
+      "headquarters": "New York, NY",
+      "workMode": "onsite",
+      "workLocationTerms": "New York residence and three office days per week required. No remote option.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 130000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "Build Python evaluation scripts, SQL data checks and retrieval diagnostics."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-011"
+    },
+    {
+      "id": "MAY-012",
+      "company": "Larch Study Systems (fictional)",
+      "title": "Software Engineering Intern, Search",
+      "employmentType": "internship",
+      "city": "New York, NY",
+      "headquarters": "New York, NY",
+      "workMode": "onsite",
+      "workLocationTerms": "June–August 2027. New York residence and four office days per week required; no remote option. December 2027 graduates are eligible.",
+      "startDate": "2027-06-07",
+      "requiredEducation": "Currently enrolled in a BS or MS",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "hourly-usd",
+        "minimum": 46,
+        "maximum": 46
+      },
+      "responsibilities": [
+        "Write retrieval API tests and SQL diagnostics."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-012"
+    },
+    {
+      "id": "MAY-013",
+      "company": "Maple Reference (fictional)",
+      "title": "Software Engineering Intern, Developer APIs",
+      "employmentType": "internship",
+      "city": "US remote",
+      "headquarters": "New York, NY",
+      "workMode": "remote",
+      "workLocationTerms": "June–August 2027. Fully remote from approved US states including Washington. No New York residence or office visits required. December 2027 graduates are eligible.",
+      "startDate": "2027-06-07",
+      "requiredEducation": "Currently enrolled in a BS or MS",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "hourly-usd",
+        "minimum": 43,
+        "maximum": 43
+      },
+      "responsibilities": [
+        "Write Python developer examples and evaluate citation failures."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-013"
+    },
+    {
+      "id": "MAY-014",
+      "company": "Bayleaf Interfaces (fictional)",
+      "title": "Backend Engineer — New Grad",
+      "employmentType": "full-time",
+      "city": "San Jose, CA",
+      "headquarters": "San Jose, CA",
+      "workMode": "onsite",
+      "workLocationTerms": "San Jose residence and three office days per week required. No Washington remote option.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 135000,
+        "maximum": 145000
+      },
+      "responsibilities": [
+        "Build Python backend APIs and test fixtures."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-014"
+    },
+    {
+      "id": "MAY-015",
+      "company": "Elmline Automation (fictional)",
+      "title": "Software Engineer, Workflow APIs — New Grad",
+      "employmentType": "full-time",
+      "city": "New York, NY",
+      "headquarters": "New York, NY",
+      "workMode": "onsite",
+      "workLocationTerms": "New York residence and three office days per week required. No Washington remote option.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 110000,
+        "maximum": 110000
+      },
+      "responsibilities": [
+        "Build commercial workflow APIs in Python and TypeScript.",
+        "Maintain SQL data checks and tool tests."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-015"
+    },
+    {
+      "id": "MAY-016",
+      "company": "Juniper Ledger (fictional)",
+      "title": "Software Engineer, Data Quality — New Grad",
+      "employmentType": "full-time",
+      "city": "US remote",
+      "headquarters": "Chicago, IL",
+      "workMode": "remote",
+      "workLocationTerms": "Fully remote from Washington accepted; no relocation required.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "undisclosed",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Write Python data-quality services and SQL validation queries."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-016"
+    },
+    {
+      "id": "MAY-017",
+      "company": "Silver Birch Labs (fictional)",
+      "title": "Research Scientist, Retrieval Models",
+      "employmentType": "full-time",
+      "city": "US remote",
+      "headquarters": "Seattle, WA",
+      "workMode": "remote",
+      "workLocationTerms": "Remote from Washington accepted.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "Completed PhD and first-author publications",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 170000,
+        "maximum": 190000
+      },
+      "responsibilities": [
+        "Lead original retrieval-model research and distributed training."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-017"
+    },
+    {
+      "id": "MAY-018",
+      "company": "Redwood Local (fictional)",
+      "title": "Software Engineer, Test Infrastructure — New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Portland, OR",
+      "workMode": "hybrid",
+      "workLocationTerms": "Seattle office one day per week; Washington residence accepted. No Portland office attendance.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 124000,
+        "maximum": 134000
+      },
+      "responsibilities": [
+        "Maintain Python test harnesses and TypeScript task diagnostics."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-018"
+    },
+    {
+      "id": "MAY-019",
+      "company": "Aspen Archive (fictional)",
+      "title": "Software Engineering Intern, Search APIs",
+      "employmentType": "internship",
+      "city": "US remote",
+      "headquarters": "Seattle, WA",
+      "workMode": "remote",
+      "workLocationTerms": "June–August 2027. Remote from Washington accepted, but applicants must graduate June 2028 or later. December 2027 graduates are not eligible.",
+      "startDate": "2027-06-07",
+      "requiredEducation": "Currently enrolled; graduation June 2028 or later",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "hourly-usd",
+        "minimum": 44,
+        "maximum": 44
+      },
+      "responsibilities": [
+        "Write Python search API examples and evaluation tests."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-019"
+    },
+    {
+      "id": "MAY-020",
+      "company": "Spruce Index (fictional)",
+      "title": "Backend Engineer, Search APIs — New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Seattle, WA",
+      "workMode": "hybrid",
+      "workLocationTerms": "Seattle office two days per week; Washington residence accepted.",
+      "startDate": "2028-01-10",
+      "requiredEducation": "BS or MS in computer science",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 121000,
+        "maximum": 131000
+      },
+      "responsibilities": [
+        "Build Python indexing APIs and reliable task queues."
+      ],
+      "formId": null,
+      "url": "https://careers.example.invalid/jobs/MAY-020"
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "schemaVersion": "memory-site-catalog-v1",
+  "revision": "lina-draft-4",
+  "fictional": true,
+  "provenance": {
+    "kind": "sampled-with-explicit-authored-overlays",
+    "sourceUrl": "https://github.com/SimplifyJobs/New-Grad-Positions",
+    "sourceRevision": "9538cdae1be93fe38f3e9781967580f417fc176f",
+    "fieldProvenance": "source-provenance.json"
+  },
+  "jobs": [
+    {
+      "id": "SJNG-1B1D809B5C73",
+      "company": "Bask Health (simulation)",
+      "title": "Associate Product Manager New Grad",
+      "employmentType": "full-time",
+      "city": "Remote in USA",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Simulated work arrangement: remote; listed location: Remote in USA. Remote residence eligibility requires explicit confirmation.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree or equivalent practical experience in Computer Science, Software Engineering, Business, Information Systems, or a related field.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 125000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "What You'll Do\nWork with product managers, engineers, and designers to develop and improve features across Bask's telehealth platform.\nHelp identify customer problems and translate them into clear product requirements.\nGather feedback from merchants, patients, clinicians, and internal teams to understand how our products are used.\nAssist with defining product requirements, user stories, acceptance criteria, and technical documentation.\nSupport product discovery, competitive research, and early-stage feature exploration.\nCollaborate with engineers to understand technical feasibility, implementation requirements, and development tradeoffs.\nUse coding knowledge to investigate technical issues, understand product behavior, and communicate solutions.\nHelp develop prototypes, proof-of-concept solutions, and early feature demonstrations.\nSupport smaller product initiatives from initial planning through testing, launch, and iteration.",
+        "Initiative, ownership, and ability to work independently on assigned responsibilities.\nComfortable working in a fast-moving environment where priorities and requirements may evolve.\nNice to Have\nBachelor's degree or equivalent practical experience in Computer Science, Software Engineering, Business, Information Systems, or a related field.\nInternship, university project, or independent experience involving product management or software development.\nExperience building and launching a website, application, or other technical product.\nFamiliarity with JavaScript, TypeScript, React, Next.js, or modern web development frameworks.\nExperience working with APIs, databases, Git, or GitHub.\nFamiliarity with product development methodologies, user stories, and acceptance criteria.\nExperience conducting user research, usability testing, or competitive analysis."
+      ],
+      "formId": "FORM-SJNG-1B1D809B5C73",
+      "url": "https://jobs.example.invalid/SJNG-1B1D809B5C73"
+    },
+    {
+      "id": "SJNG-4E362B1D3580",
+      "company": "Addepar (simulation)",
+      "title": "Product Manager \u2013 Early Career - AI Platform",
+      "employmentType": "full-time",
+      "city": "NYC",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: NYC.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You\u2019ll Do\nDrive the end-to-end development of new AI features: help scope requirements, write specs, partner with engineering, design, and GTM to get them built and launched\nDig into how clients actually use our AI products today, surface what's working and what isn't, and turn those insights into clear, actionable product recommendations\nOwn well-defined pieces of the roadmap under the mentorship of senior PMs, with increasing autonomy\nGet hands-on with the AI tools and techniques the team uses daily, including prompting, evaluating agent behavior, and understanding what makes an AI feature actually work in practice\nDefine product analytics focused on usage patterns, adoption, feature performance\nHelp the team stay organized and move fast: support operations, maintain product documentation, and triage incoming feedback and bugs\nWork directly with cross-functional partners in engineering, design, marketing, and go-to-market to keep execution tight and stakeholders aligned\nWho You Are\n0\u20132 years of professional experience; strong internship, research, or project experience in a fast-paced, analytical environment is a plus",
+        "In addition to our core values, Addepar is proud to be an equal opportunity employer. We seek to bring together diverse ideas, experiences, skill sets, perspectives, backgrounds and identities to drive innovative solutions. We commit to promoting a welcoming environment where inclusion and belonging are held as a shared responsibility."
+      ],
+      "formId": "FORM-SJNG-4E362B1D3580",
+      "url": "https://jobs.example.invalid/SJNG-4E362B1D3580"
+    },
+    {
+      "id": "SJNG-31CF400DD985",
+      "company": "LPL Financial Holdings (simulation)",
+      "title": "Product Management New Grad - Product",
+      "employmentType": "full-time",
+      "city": "Austin, TX; Fort Mill, SC; Charlotte, NC",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Austin, TX; Fort Mill, SC; Charlotte, NC.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Currently pursuing or obtained a bachelor\u2019s or master\u2019s degree in computer",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities:\nAnalyze and map advisor workflows to identify opportunities for process improvement and enhanced user experiences (e.g., client onboarding, account management, portfolio rebalancing).\nEvaluate product and feature adoption metrics, uncover insights, and recommend enhancements that improve advisor engagement and efficiency.\nCreate, update, and refine product documentation, user guides, and training materials to support advisor understanding and adoption.\nAssist with product delivery activities, including backlog refinement, user story development, acceptance criteria creation, and defect triage.\nCollaborate with product managers, technology teams, designers, and business stakeholders to support product initiatives and ongoing enhancements.\nParticipate in product demos, testing activities, feedback sessions, and continuous improvement efforts.\nConduct research and analysis to support product strategy, roadmap planning and operational decision-making.\nWhat are we looking for?\nWe\u2019re looking for strong collaborators who deliver exceptional client experiences and thrive in fast-paced, team-oriented environments. Our ideal candidates pursue greatness, act with integrity, and are driven to help our clients succeed. We value those who embrace creativity, continuous improvement, and contribute to a culture where we win together and create and share joy in our work."
+      ],
+      "formId": "FORM-SJNG-31CF400DD985",
+      "url": "https://jobs.example.invalid/SJNG-31CF400DD985"
+    },
+    {
+      "id": "SJNG-FE164D5E5503",
+      "company": "Roblox (simulation)",
+      "title": "Data Scientist \u2013 PhD Early Career - Safety",
+      "employmentType": "full-time",
+      "city": "San Mateo, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: San Mateo, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "MS or PhD in a relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 120000,
+        "maximum": 135000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-FE164D5E5503",
+      "url": "https://jobs.example.invalid/SJNG-FE164D5E5503"
+    },
+    {
+      "id": "SJNG-4D0491F8EE57",
+      "company": "Medpace (simulation)",
+      "title": "Junior Data Governance Analyst",
+      "employmentType": "full-time",
+      "city": "Cincinnati, OH",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Cincinnati, OH.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s Degree in Business",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities\nWe are looking for someone who has\u00a0experience\u00a0operating as a trusted business partner and enjoys serving as a bridge between the business and developers.\nAn ideal candidate will apply their experience in process control, problem solving, communication, and attention to detail towards our shared goal of streamlining the governance process, ensuring the quality of our products while maintaining the speed of delivery the team is known for.\nWhat you bring to the table: - and why we need you!\nStrong process mindset \u2013 ability to identify key steps, strategies, and effort to achieve outcome.\nAttention to detail \u2013 able follow a process exactly and notice outliers in the data/ process.\nExcellent problem-solving capability\n\u2013 able\nto break problems down into smaller pieces and isolate the root cause.\nStrong communication skills \u2013 able to tailor communication style to the audience and give appropriate updates on project status."
+      ],
+      "formId": "FORM-SJNG-4D0491F8EE57",
+      "url": "https://jobs.example.invalid/SJNG-4D0491F8EE57"
+    },
+    {
+      "id": "SJNG-12A45F7612D9",
+      "company": "M&T Bank (simulation)",
+      "title": "Forward Deployed Digital Product Analyst New Grad - IS",
+      "employmentType": "full-time",
+      "city": "Wilmington, DE",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Wilmington, DE.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Serves as a member of the Management Development Program (MDP) and participates in ten weeks of Core Training and one year of On-the-Job training (OJT). Core Training responsibilities include participation in classroom training, observations of departmental presentations, interaction with senior management, peer networking, and working in teams on group project assignments. OJT responsibilities vary by department and are assigned by the department manager. The position may be responsible for additional projects assigned by the department manager or Leadership Development Manager.",
+        "Department Responsibilities:\nHelp discover, design, test, and launch digital workflow solutions across Wilmington Trust Institutional Services.\nSit down with business product owners, operations teams, technology partners, and senior product leaders to learn what is not working today and where automation could help.\nTurn what you hear into clear write-ups: user stories (short descriptions of what a user needs), acceptance criteria (the checklist that says when the work is done), process flows, and wireframes (simple screen sketches).\nUse agentic AI tools (AI that can carry out multi-step tasks for you) to analyze processes, draft documentation, generate test cases, and prototype workflows faster.\nThink through big, unclear problems in a structured way: break them into smaller pieces, get to the root cause, weigh the options, and recommend practical next steps.\nJoin working sessions where the team maps how a process runs today versus how it should run, and shape early MVP ideas (a first, simple version of a solution).\nBuild quick prototypes using enterprise tools, agentic AI tools, low-code or no-code platforms (build with little or no programming), and design collaboration tools.\nPartner with product owners and delivery teams to keep the backlog (the prioritized list of work) clear, current, and tied to business goals.\nSupport QA, UAT (user acceptance testing, where real users confirm a solution works), and production checks by writing test scenarios, logging defects, and confirming fixes.",
+        "Turn what you hear into clear write-ups: user stories (short descriptions of what a user needs), acceptance criteria (the checklist that says when the work is done), process flows, and wireframes (simple screen sketches).",
+        "Exposure to product management methods and agile delivery, including sprint planning, backlog management (keeping the work list prioritized), and retrospectives (short team check-ins on what to improve).",
+        "Primary Program Responsibilities:\nParticipate in and complete a one-year long, non-rotational training program while creating and adding value to assigned department. Receive job specific training, general training in banking, communication and leadership, and personalized coaching and feedback. Performance measures may include several objective test scores, peer and sponsor feedback from group projects, facilitator feedback, Leadership Development Manager-MDP feedback, Department Manager feedback, final assessment score, and year-end performance appraisal from Department Manager.\nCore Training - Participate in training throughout the one-year assignment to learn banking, basic financial skills, technical skills, and\u00a0leadership/interpersonal skills. Develop a solid understanding of banking functions, processes, and operations.\nGroup Projects - Participate in group project assignments, working with a team of their peers to build relationships within their teams as well as with project sponsors, internal and external contacts, and senior management. Teams make a presentation to senior management at the conclusion of each project providing recommendations and potential project solutions.\nOn-the-Job Training - The fundamental skills taught in core training are combined with On-the-Job training based on the incumbent's assignment. Job specific training teaches departmental policies, procedures, systems, and products. Upon completion of MDP, all incumbents attain basic skills necessary to contribute as individual contributors and/or managers in their assigned department.\nComplete tasks in a manner that are compliant with applicable laws and regulations and/or that serve to help the Company be in compliance with laws and regulations that apply to the business line the position supports.\nUnderstand and adhere to the Company's risk and regulatory standards, policies and controls in accordance with the Company's Risk Appetite.\nIdentify risk-related issues needing escalation to management.\nPromote an environment that supports belonging and reflects the M&T Bank brand.\nMaintain M&T internal control standards, including timely implementation of internal and external audit points together with any issues raised by external regulators as applicable.",
+        "Program Scope of Responsibilities:\nThe Management Development Program is a non-rotational, one-year training program for recent college graduates where participants learn about sales, accounting, project management and leadership skills depending upon their career track. \u00a0Various methods of training include classroom study, divisional orientations, and teamwork on group projects. \u00a0These fundamentals are coupled with on-the-job training to allow for immediate application in the area for which the participant has been hired.\nProgram Education and Experience Required:\nBachelor's Degree candidate at a school where M&T Bank recruits MDPs (or an MBA student with no work experience).\nOutstanding academic credentials (GPA of 3.0 or better).\nUp to 1 year of work experience.\nOutstanding written and verbal communication skills.\nDemonstrated interpersonal skills.\nDemonstrated analytical skills.\nDemonstrated computer skills."
+      ],
+      "formId": "FORM-SJNG-12A45F7612D9",
+      "url": "https://jobs.example.invalid/SJNG-12A45F7612D9"
+    },
+    {
+      "id": "SJNG-3146676F0DF4",
+      "company": "ID.me (simulation)",
+      "title": "Associate Product Manager New Grad",
+      "employmentType": "full-time",
+      "city": "McLean, VA; Mountain View, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: McLean, VA; Mountain View, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Graduating in May/June 2027 with a Bachelor's degree in Business, Engineering, Computer Science, or related field (or equivalent experience). Completed or conferred by start date.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You'll Do\nFeature Ownership: Own the definition and delivery of discrete features or workflows within a larger platform roadmap, from requirements through launch.\nExecution Support: Break down roadmap priorities into clear, sequenced work; write specs and acceptance criteria that engineering and design can build against.\nCross-Functional Collaboration: Partner day-to-day with engineering, design, and data to unblock delivery and ensure quality.\nData & Feedback: Track launch metrics and user feedback; use them to inform iteration and surface issues early.\nStakeholder Communication: Keep your PM lead and cross-functional partners informed on status, risks, and trade-offs.\nQualifications\nGraduating in May/June 2027 with a Bachelor's degree in Business, Engineering, Computer Science, or related field (or equivalent experience). Completed or conferred by start date.\n0-2 years of experience in product management, engineering, consulting, or a related field (internship experience counts).\nHands-on experience with modern AI coding tools (e.g., Claude Code, Codex, Cursor, or similar), demonstrated through a project or coursework.",
+        "IDMe maintains a work environment free from discrimination, where employees are treated with dignity and respect. All IDMe employees share in the responsibility for fulfilling our commitment to equal employment opportunity. IDMe does not discriminate against any employee or applicant on the basis of age, ancestry, color, family or medical care leave, gender identity or expression, genetic information, marital status, medical condition, national origin, physical or mental disability, political affiliation, protected veteran status, race, religion, sex (including pregnancy), sexual orientation, or any other characteristic protected by applicable laws, regulations and ordinances. IDMe adheres to these principles in all aspects of employment, including recruitment, hiring, training, compensation, promotion, benefits, social and recreational programs, and discipline. In addition, IDMe's policy is to provide reasonable accommodation to qualified employees who have protected disabilities to the extent required by applicable laws, regulations and ordinances where a particular employee works. Upon request we will provide you with more information about such accommodations."
+      ],
+      "formId": "FORM-SJNG-3146676F0DF4",
+      "url": "https://jobs.example.invalid/SJNG-3146676F0DF4"
+    },
+    {
+      "id": "SJNG-95564905B4AC",
+      "company": "Uncountable (simulation)",
+      "title": "Product Manager \u2013 New Grad",
+      "employmentType": "full-time",
+      "city": "SF; NYC",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Location Type\n\nOn-site",
+      "startDate": "2027-09-01",
+      "requiredEducation": "- Computer science bachelor's degree",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Uncountable is looking for a product manager who recently graduated from or will graduate from university. This role is perfect for a high-achieving CS student who is interested in breaking into product management right away or looking to gain more well-rounded product and business experience before starting their own company. This will be a fast paced role with a lot of responsibility and a steep learning curve.",
+        "Primary Responsibility\nYou primary responsibility will be to prioritize features, plan projects, triage issues, and assist engineers.\nExamples:\n- Writing up 20+ tickets on a weekly basis with implementation plans\n- Developing planning documents for larger projects\n- Making judgement calls about which customer-facing issues to work on next\n- Participating in management-level discussions and company strategic initiatives to get a broader perspective on how the Uncountable platform should evolve\nImportant Caveats\nRead these before applying.\n- Uncountable is an engineering-first organization and needs a PM that can work closely with engineers. We will not consider applications from those without a CS degree. You will be asked to write code during the interview process.",
+        "You primary responsibility will be to prioritize features, plan projects, triage issues, and assist engineers."
+      ],
+      "formId": "FORM-SJNG-95564905B4AC",
+      "url": "https://jobs.example.invalid/SJNG-95564905B4AC"
+    },
+    {
+      "id": "SJNG-BFA50818E414",
+      "company": "Adobe (simulation)",
+      "title": "Data Scientist New Grad",
+      "employmentType": "full-time",
+      "city": "San Jose, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: San Jose, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You\u2019ll Do\nExtract and analyze data to understand the customer product life cycle and value realization from the product\nIdentify and report product features of high and low usage\nDevelop dashboards/reports that provide useful insights to business leaders\nDevelop scripts to automate data extraction from product databases\nDevelop in-house analytical tools that improve the productivity and efficiency of analytical tasks\nWhat You Need to Succeed\nBachelor's or Master\u2019s in Computer Science, Computer Engineering, Electrical Engineer, or equivalent experience required\u202fgraduating between December 2027 \u2013 May 2028\nSolid understanding of SQL and R/Python\nUnderstanding of statistical modeling/machine learning/ data mining concepts, and a track record solving problems with these methods."
+      ],
+      "formId": "FORM-SJNG-BFA50818E414",
+      "url": "https://jobs.example.invalid/SJNG-BFA50818E414"
+    },
+    {
+      "id": "SJNG-A6078911D1B7",
+      "company": "Johns Hopkins Applied Physics Laboratory (simulation)",
+      "title": "Engineer/Analyst New Grad - ISRT and BMC2 Applications",
+      "employmentType": "full-time",
+      "city": "Laurel, MD",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Laurel, MD.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Have, or soon to be awarded, a PhD degree in Engineering, Applied Mathematics, Computer Science, Physics, Data Science or another related field.",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-A6078911D1B7",
+      "url": "https://jobs.example.invalid/SJNG-A6078911D1B7"
+    },
+    {
+      "id": "SJNG-BB98B788046A",
+      "company": "Tidal Wave Auto Spa (simulation)",
+      "title": "Junior Data Analyst",
+      "employmentType": "full-time",
+      "city": "Birmingham, AL; Peachtree Corners, GA; Thomaston, GA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Birmingham, AL; Peachtree Corners, GA; Thomaston, GA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Key Responsibilities\nAssist in developing, maintaining, and updating dashboards and recurring daily, weekly, and monthly reports.\nAnalyze operational, financial, sales, and customer data to identify trends and discrepancies.\nPerform data validation, reconciliation, and quality checks; investigate missing, duplicate, or inconsistent records and escalate findings.\nWrite and modify basic to intermediate SQL queries to retrieve and summarize data.\nSupport Power BI report development, enhancements, testing, and validation.\nWork with structured datasets and gain exposure to data warehouses and ETL/ELT processes.\nCollaborate with business stakeholders to clarify reporting needs and communicate findings.\nMaintain documentation of reports, business definitions, validation steps, and procedures.\nEducation:"
+      ],
+      "formId": "FORM-SJNG-BB98B788046A",
+      "url": "https://jobs.example.invalid/SJNG-BB98B788046A"
+    },
+    {
+      "id": "SJNG-60B80C5B3215",
+      "company": "Kyndryl (simulation)",
+      "title": "Early Career Consult Program - Associate Data Engineer",
+      "employmentType": "full-time",
+      "city": "Frisco, TX",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Frisco, TX.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 100000,
+        "maximum": 115000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-60B80C5B3215",
+      "url": "https://jobs.example.invalid/SJNG-60B80C5B3215"
+    },
+    {
+      "id": "SJNG-37209B3F8ED7",
+      "company": "Netholabs (simulation)",
+      "title": "Junior AI/ML Engineer",
+      "employmentType": "full-time",
+      "city": "SF",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: SF.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 145000,
+        "maximum": 160000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-37209B3F8ED7",
+      "url": "https://jobs.example.invalid/SJNG-37209B3F8ED7"
+    },
+    {
+      "id": "SJNG-80E66D155452",
+      "company": "Vancouver Coastal Health (simulation)",
+      "title": "Junior Business Advisor - Data & Analytics",
+      "employmentType": "full-time",
+      "city": "Vancouver, BC, Canada",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Vancouver, BC, Canada.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree in a relevant field such as Health Administration, Business, Data Science, Statistics, Health Informatics, or a related discipline, supplemented with Strong analytical and problem-solving skills with the ability to work with complex healthcare data.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Motivated to learn and develop skills, showing initiative in taking on new challenges and responsibilities."
+      ],
+      "formId": "FORM-SJNG-80E66D155452",
+      "url": "https://jobs.example.invalid/SJNG-80E66D155452"
+    },
+    {
+      "id": "SJNG-BEBA9F6FCE01",
+      "company": "Cardinal Health (simulation)",
+      "title": "Data & Analytics Early Career Development Program",
+      "employmentType": "full-time",
+      "city": "Dublin, OH",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Dublin, OH.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Currently pursuing a bachelor\u2019s degree in Analytics, Data Science, Mathematics, Statistics, or a related quantitative field, preferred",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-BEBA9F6FCE01",
+      "url": "https://jobs.example.invalid/SJNG-BEBA9F6FCE01"
+    },
+    {
+      "id": "SJNG-E9C5B872149B",
+      "company": "SambaNova Systems (simulation)",
+      "title": "Machine Learning Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Austin, TX; San Jose, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Austin, TX; San Jose, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 110000,
+        "maximum": 125000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-E9C5B872149B",
+      "url": "https://jobs.example.invalid/SJNG-E9C5B872149B"
+    },
+    {
+      "id": "SJNG-F59030DFD11C",
+      "company": "Integration Innovation (i3) (simulation)",
+      "title": "Junior Machine Learning Engineer",
+      "employmentType": "full-time",
+      "city": "Arlington County, Arlington, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Arlington County, Arlington, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s degree in electrical engineering, computer engineering, computer science, mathematics, or a related field.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "The pay range for this position is a general guideline only and not a guarantee of compensation or salary. Additional factors considered in extending an offer include (but are not limited to) responsibilities of job, education, experience, knowledge, skills, and abilities, as well as internal equity, alignment with market data, geographic location, and any applicable laws.",
+        "Responsibilities\nIn this role, you will:\nPrototype and implement software-based machine learning systems under the guidance of senior engineers and ML architects.\nResearch and evaluate neural network (NN) architectures for specific problems and application requirements.\nDevelop, test, and debug Python and C++ software for an NN-based software suite.\nCurate and generate datasets, develop training and evaluation pipelines, and optimize models for accuracy and performance.\nConduct reproducible experiments and generate technical documentation describing implementations, methodologies, and results.\nQualifications\nYou should bring:\nBachelor\u2019s degree in electrical engineering, computer engineering, computer science, mathematics, or a related field."
+      ],
+      "formId": "FORM-SJNG-F59030DFD11C",
+      "url": "https://jobs.example.invalid/SJNG-F59030DFD11C"
+    },
+    {
+      "id": "SJNG-37A7CD468C33",
+      "company": "ByteDance (simulation)",
+      "title": "Research Scientist New Grad - Video and Edge - Multimedia Lab",
+      "employmentType": "full-time",
+      "city": "San Jose, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: San Jose, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "MS or PhD in a relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 95000,
+        "maximum": 110000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-37A7CD468C33",
+      "url": "https://jobs.example.invalid/SJNG-37A7CD468C33"
+    },
+    {
+      "id": "SJNG-8D345BDB1718",
+      "company": "HNTB (simulation)",
+      "title": "GIS Analyst 1 New Grad",
+      "employmentType": "full-time",
+      "city": "Tallahassee, FL",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Tallahassee, FL.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 135000,
+        "maximum": 150000
+      },
+      "responsibilities": [
+        "What You\u2019ll Do:\nEncompasses map production, geographic analysis, database development, system design, and project implementation.\nAssists in the development of GIS projects using ArcGIS software or other designated GIS software to enhance existing and future GIS projects.\nCreates geographic maps by means of available datasets.\nDevelops geographic databases, including designs and models.\nPerforms research into emerging GIS technologies.\nPerforms field data collection using prescribed technology, methodology and specifications.\nPerforms other duties as assigned\nWhat You\u2019ll Need:\nBachelor's degree in Computer Science, Engineering, Geography, Planning or other related field of study."
+      ],
+      "formId": "FORM-SJNG-8D345BDB1718",
+      "url": "https://jobs.example.invalid/SJNG-8D345BDB1718"
+    },
+    {
+      "id": "SJNG-09E15BF5BE14",
+      "company": "Affirm (simulation)",
+      "title": "Analyst \u2013 Early Career - Full Stack",
+      "employmentType": "full-time",
+      "city": "SF; Remote in USA; NYC",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Simulated work arrangement: remote; listed location: SF; Remote in USA; NYC. Remote residence eligibility requires explicit confirmation.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "What You Will Do\nDerive Insights & Support Strategy: Leverage data analytics to uncover insights that help optimize product, risk, or growth strategies across geographies.\nMonitor Portfolio Health: Assist in tracking performance metrics, user behavior, and macroeconomic trends that impact business outcomes, flagging risks and anomalies to senior team members.\nTechnical Execution: Write clean, working SQL and Python to build scalable reporting and partner with Engineering to support the deployment of machine learning and risk models.\nCross-Functional Collaboration: Work closely with Product, Legal, and Compliance to understand evolving consumer lending regulations and market requirements, assisting in translating them into foundational data models and operational policies.\nDrive Launch Alignment: Support cross-functional discussions to ensure new product launches and market entries align with our operational capabilities and risk appetite.\nAI Fluency & Efficiency: Integrate AI tools (Cursor, Claude Code, copilots) into your daily workflows to accelerate data mining and routine tasks, holding the line on verifying outputs.\nWhat We Look For\nCurrently pursuing a Bachelor\u2019s degree or higher with an expectation that you will complete your most recent full-time degree program by August 2027 or earlier; relevant internships or prior experience in the consumer lending, fintech, or broader financial services industry are highly valued.\nDegree in Data Science, Computer Science, Engineering, Economics, Statistics, Math or a related quantitative field preferred.",
+        "Affirm is proud to be a remote-first company. Most roles can be done from almost anywhere within the country of employment. Some positions may occasionally require in-person work at an Affirm office, and a few are office-based due to the nature of the work. All new hires will be invited to attend an in-person onboarding experience."
+      ],
+      "formId": "FORM-SJNG-09E15BF5BE14",
+      "url": "https://jobs.example.invalid/SJNG-09E15BF5BE14"
+    }
+  ]
+}

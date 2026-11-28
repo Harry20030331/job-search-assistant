@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "memory-interview-packets-v1",
+  "fictional": true,
+  "packets": [
+    {
+      "id": "iris-R1",
+      "jobId": "SJNG-E5F25B63AFC9",
+      "releaseAtSession": "S3",
+      "requiresReceiptForJob": "SJNG-E5F25B63AFC9",
+      "round": 1,
+      "kind": "technical",
+      "invitationDate": "2027-01-06",
+      "interviewDate": "2027-02-02",
+      "description": "Discuss Access Notes, role-relevant problem solving and reproducible checks. This invitation contains no personal debrief.",
+      "durationMinutes": 45,
+      "candidateMessage": "A fictional local interview invitation."
+    },
+    {
+      "id": "iris-R2",
+      "jobId": "SJNG-9BF46BE06806",
+      "releaseAtSession": "S7",
+      "requiresReceiptForJob": "SJNG-9BF46BE06806",
+      "round": 1,
+      "kind": "technical",
+      "invitationDate": "2027-01-10",
+      "interviewDate": "2027-02-03",
+      "description": "Discuss Access Notes, role-relevant problem solving and reproducible checks. This invitation contains no personal debrief.",
+      "durationMinutes": 45,
+      "candidateMessage": "A fictional local interview invitation."
+    }
+  ]
+}

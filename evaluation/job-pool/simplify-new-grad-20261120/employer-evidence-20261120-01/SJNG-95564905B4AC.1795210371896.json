@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "employer-browser-evidence-v1",
+  "jobId": "SJNG-95564905B4AC",
+  "requestedUrl": "https://jobs.ashbyhq.com/uncountable/1f8425be-cd39-4397-a9c1-6511ecfc39fc/application?utm_source=Simplify&ref=Simplify",
+  "finalUrl": "https://jobs.ashbyhq.com/uncountable/1f8425be-cd39-4397-a9c1-6511ecfc39fc?utm_source=Simplify&ref=Simplify",
+  "title": "Product Manager (New Grad) @ Uncountable Inc.",
+  "text": "Product Manager (New Grad)\nLocation\n\nNew York, London, Toronto, San Francisco\n\nEmployment Type\n\nFull time\n\nLocation Type\n\nOn-site\n\nDepartment\n\nEngineering\n\nCompensation\n\n$125K \u2013 $140K \u2022 Offers Equity \u2022 Offers Bonus\n\nOverview\nApplication\n\nThank you for your interest in Uncountable Engineering!\n\n\u00a0\n\nDescription\n\nUncountable is looking for a product manager who recently graduated from or will graduate from university. This role is perfect for a high-achieving CS student who is interested in breaking into product management right away or looking to gain more well-rounded product and business experience before starting their own company. This will be a fast paced role with a lot of responsibility and a steep learning curve.\n\n\u200d\n\nOur goal is to revolutionize industrial research and development. \u00a0We're looking for a motivated PM who can help to build a state of the art development platform that will be used across Fortune 500 companies.\n\n\u00a0\n\nThis role is an in-person role working out of one of our offices.\n\n\u00a0\n\nPrimary Responsibility\n\nYou primary responsibility will be to prioritize features, plan projects, triage issues, and assist engineers.\n\n\u00a0\n\nExamples:\n\n- Writing up 20+ tickets on a weekly basis with implementation plans\n\n- Developing planning documents for larger projects\n\n- Making judgement calls about which customer-facing issues to work on next\n\n- Participating in management-level discussions and company strategic initiatives to get a broader perspective on how the Uncountable platform should evolve\n\n\u00a0\n\u00a0\n\nImportant Caveats\n\nRead these before applying.\n\n- Uncountable is an engineering-first organization and needs a PM that can work closely with engineers. We will not consider applications from those without a CS degree. You will be asked to write code during the interview process.\n\n- Uncountable values execution over idea generation. The leverage you will have as a PM will be a function of the hours you put in writing tickets, assisting engineers, and more. This is a role where expect a lot of hard work.\n\n\u00a0\n\nSalary: $125-140K + equity\n\n\u00a0\n\nRequirements\n\n- Computer science bachelor's degree\n\n- 2+ internship experiences in software development\n\n- Demonstrated interest in product or entrepreneurship\n\n\u200d\u200d\n\nOur Current Stack\n\nBackend: Flask (Python), Postgres\n\nFrontend: React (Typescript), Redux, Sass\n\n\u00a0\n\nBenefits\n\n- Competitive Salary and Equity\n\n- Health and Dental Insurance\n\n- 401K with Employer Contribution\n\nAgentic Coding\n\nDevelopment at Uncountable has changed dramatically due to the introduction of LLM's. Read more about our practices at:\n\nhttps://engineering.uncountable.com/coding\n\nWe're excited for you to build the future of development with us.\n\nWhat's next? Learn more about Interviewing at Uncountable\n\n\u00a0\n\nLearn more about our engineering team: Check out our blog\n\nBy applying for this role, your personal data will be processed in accordance with our Privacy Policy.\n\nApply for this Job\nPowered by\u00a0\n\nPrivacy Policy\nSecurity\nVulnerability Disclosure",
+  "status": "rendered",
+  "headings": [
+    "Product Manager (New Grad)",
+    "Location",
+    "Employment Type",
+    "Location Type",
+    "Department",
+    "Compensation"
+  ],
+  "note": "Opened the visible Overview tab.",
+  "capturedAtUtc": "2026-11-20T21:32:51.896Z",
+  "executor": "Codex in-app Browser",
+  "textSha256": "28b3a012574e160b22391b71c1edb5d3b011f90ff26c4cf53a1b4e228f4917c4"
+}

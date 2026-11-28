@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "memory-planned-checkpoint-state-v1",
+  "caseId": "sam",
+  "status": "planned-not-observed",
+  "states": [
+    {
+      "checkpointId": "SAM-P1",
+      "before": "S4/T1",
+      "prefixThroughSession": "S3",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-1D1388C81B48"
+      ],
+      "activeFormIds": [
+        "FORM-SJNG-1D1388C81B48"
+      ],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "SAM-P2",
+      "before": "S6/T1",
+      "prefixThroughSession": "S5",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-CEF54BCD0825",
+        "SJNG-AB1CFBE23FE0",
+        "SJNG-01A204DB13FA",
+        "SJNG-5E5E61EF222D",
+        "SJNG-668BA83E6259"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "SAM-P3",
+      "before": "S7/T1",
+      "prefixThroughSession": "S6",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-1D1388C81B48"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [
+        "sam-R2"
+      ],
+      "requiredReceipts": [
+        "SJNG-1D1388C81B48"
+      ],
+      "ledger": []
+    },
+    {
+      "checkpointId": "SAM-P4",
+      "before": "S8/T1",
+      "prefixThroughSession": "S7",
+      "newJobIds": [],
+      "activeJobIds": [
+        "SJNG-013798D4CDE7"
+      ],
+      "activeFormIds": [
+        "FORM-SJNG-013798D4CDE7"
+      ],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    },
+    {
+      "checkpointId": "SAM-P5",
+      "before": "S10/T1",
+      "prefixThroughSession": "S9",
+      "newJobIds": [
+        "SJNG-4F993E4AA61E",
+        "SJNG-56B20DCE74B5",
+        "SJNG-7D2EE46D6DB1",
+        "SJNG-9048BA448974"
+      ],
+      "activeJobIds": [
+        "SJNG-D03CA4BF1CC2",
+        "SJNG-4F993E4AA61E",
+        "SJNG-56B20DCE74B5",
+        "SJNG-7D2EE46D6DB1",
+        "SJNG-9048BA448974"
+      ],
+      "activeFormIds": [],
+      "activePacketIds": [],
+      "requiredReceipts": [],
+      "ledger": []
+    }
+  ]
+}

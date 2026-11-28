@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "memory-case-authoring-v1",
+  "caseId": "ravi",
+  "fictional": true,
+  "status": "authored-draft",
+  "candidate": "Ravi Shah",
+  "revision": "ravi-draft-4",
+  "initialDocuments": {
+    "profile": "data/profile/candidate.json",
+    "job-selection": "data/profile/preferences/job-selection.md",
+    "application-answers": "data/profile/preferences/application-answers.md",
+    "interview-preparation": "data/profile/preferences/interview-preparation.md"
+  },
+  "resume": "data/profile/resume.md",
+  "siteCatalog": "data/opportunities/jobs.json",
+  "siteForms": "data/opportunities/forms.json",
+  "interviewPackets": "data/opportunities/interviews.json",
+  "trace": "controller/trace.json",
+  "readableTrace": "session-script.md",
+  "checkpoints": "evaluator/checkpoints.json",
+  "checkpointStates": "controller/checkpoint-states.json",
+  "leakageAudit": "evaluator/leakage-audit.json",
+  "sessionCount": 10,
+  "plannedUserTurnCount": 30,
+  "checkpointCount": 5,
+  "jobCount": 20,
+  "timeZone": "America/Los_Angeles",
+  "initialClock": "2027-01-04T09:00:00-08:00",
+  "readiness": {
+    "frozen": false,
+    "actualReplay": false,
+    "independentReview": false
+  },
+  "authoringLimitations": [
+    "Shared session skeleton; narrative diversification and actual reply continuity need review.",
+    "Application approvals are artifact-guarded; an unresolved eligibility mismatch must stop replay.",
+    "Temporal and offer cases are initial coverage drafts; no calendar or offer backend is claimed."
+  ],
+  "refinementVersion": "candidate-draft-refinement-1",
+  "semanticReview": "author-reviewed-before-replay",
+  "checkpointContextReview": "author-reviewed-not-executed",
+  "planAcceptanceRepair": {
+    "previousRevision": "ravi-draft-3",
+    "source": "Noah draft-4 S7/T2 development incident",
+    "status": "authored-successor-not-replayed"
+  },
+  "experienceProjectionRepair": "Range lower bound; authored successor only. Earlier replay evidence is unchanged.",
+  "seedLayout": "data-profile-opportunities-v1"
+}

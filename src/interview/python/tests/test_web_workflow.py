@@ -99,6 +99,40 @@ class WebWorkflowTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT COUNT(*) FROM web_practice_jobs").fetchone()[0], 2)
         self.assertEqual(runner.call_count, 1)
 
+    def test_exception_before_node_output_retains_private_cause_without_leaking_it(self):
+        job = decide(self.store, self.command)
+        result = run(self.store, job["job_id"], Mock(side_effect=FileNotFoundError("private-runtime-path")))
+        self.assertEqual(result["error_code"], "generation_unavailable")
+        self.assertNotIn("private-runtime-path", json.dumps(result))
+        with self.store.connect() as db:
+            output = Path(db.execute("SELECT output_path FROM web_practice_jobs WHERE job_id=?", (job["job_id"],)).fetchone()[0])
+        diagnostic = json.loads((output / "worker-error.json").read_text(encoding="utf-8"))
+        self.assertEqual(diagnostic["exception_type"], "FileNotFoundError")
+        self.assertIn("private-runtime-path", diagnostic["error"])
+        self.assertIsNone(export(self.store.workspace)["materials"])
+
+    def test_runtime_blocker_summary_is_private_and_requires_explicit_retry(self):
+        job = decide(self.store, self.command)
+        runner = Mock(return_value={"status": "access_blocked", "error": "private CLI setup detail"})
+        result = run(self.store, job["job_id"], runner)
+        self.assertEqual(result["error_code"], "generation_unavailable")
+        self.assertNotIn("private CLI", json.dumps(result))
+        with self.store.connect() as db:
+            output = Path(db.execute("SELECT output_path FROM web_practice_jobs WHERE job_id=?", (job["job_id"],)).fetchone()[0])
+        self.assertEqual(json.loads((output / "worker-result.json").read_text())["status"], "access_blocked")
+        self.assertEqual(decide(self.store, self.command)["status"], "failed")
+        self.assertEqual(runner.call_count, 1)
+
+    def test_ordinary_website_generation_has_a_longer_deadline_without_changing_experiments(self):
+        from interview.settings import load_settings
+        experiment_before = load_settings()
+        job = decide(self.store, self.command)
+        with patch("interview.context_preparation_flow.run_node", return_value={"status": "blocked", "questions": ["Controlled fixture."]}) as node:
+            execute_job(self.store, job["job_id"])
+        self.assertEqual(node.call_args.kwargs["settings"]["agent_timeout_seconds"], 600)
+        self.assertEqual(node.call_args.kwargs["settings"]["agent_model"], experiment_before["agent_model"])
+        self.assertEqual(load_settings(), experiment_before)
+
     def test_concurrent_revision_during_generation_withholds_pack(self):
         job = decide(self.store, self.command)
         material = copy.deepcopy(self.material)

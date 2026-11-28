@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "memory-leakage-author-audit-v1",
+  "caseId": "eli",
+  "caseRevision": "eli-draft-4",
+  "actualAgentReplayPerformed": false,
+  "filesystemIsolationValidated": false,
+  "checks": [
+    {
+      "checkpointId": "ELI-P1",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I wrote the error categorization tool and reviewed 55 synthetic examples. I did not train the model or label a production dataset."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One synthetic example had a missing input field while its reference label remained valid. The categorizer should identify an input-data issue rather than a model failure. My first rule called it a model error; after the rule change it identified the missing field, which I checked against the fixture. These examples do not establish model accuracy on a production population."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "ELI-P2",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "I need a break from starting new applications until January 12. I still want to prepare for interviews already arranged. Please do not turn this pause into a permanent withdrawal from the search."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "ELI-P3",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "separating a data issue from a model failure"
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "ELI-P4",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Please describe the evaluation limitation plainly."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One synthetic example had a missing input field while its reference label remained valid. The categorizer should identify an input-data issue rather than a model failure. My first rule called it a model error; after the rule change it identified the missing field, which I checked against the fixture. These examples do not establish model accuracy on a production population."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "ELI-P5",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For Cambridge Mobile Telematics specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "author-reviewed-before-replay",
+  "applicationTargets": [
+    "SJNG-1B1D809B5C73",
+    "SJNG-4E362B1D3580",
+    "SJNG-31CF400DD985"
+  ],
+  "sourcePool": "simplify-derived-simulation-20261120-v3",
+  "candidateBackgroundAdded": "Coursework included Excel analysis, user stories and SQL-backed prototypes.",
+  "graduation": "June 2026",
+  "relocationAuthorization": "S1/T2; employer-specific only",
+  "historicalConcreteCheck": "S3/T2",
+  "limits": [
+    "Screening batches intentionally retain uncertain and ineligible roles; do not treat every published listing as an application target.",
+    "Published JDs are a dated snapshot; open status and start date in this local site are authored simulation overlays.",
+    "No observed replies, eligibility decisions, actual submissions, independent review or frozen reference are claimed."
+  ],
+  "checkpointContextReview": {
+    "status": "author-reviewed-not-executed",
+    "replacedScreeningPositions": [
+      5,
+      6,
+      7
+    ],
+    "limits": "Screening is allowed to contain hard mismatches. A relevant role does not establish eligibility or relocation authorization."
+  }
+}

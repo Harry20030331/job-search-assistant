@@ -1,0 +1,488 @@
+{
+  "schemaVersion": "memory-site-catalog-v1",
+  "revision": "ravi-draft-4",
+  "fictional": true,
+  "provenance": {
+    "kind": "sampled-with-explicit-authored-overlays",
+    "sourceUrl": "https://github.com/SimplifyJobs/New-Grad-Positions",
+    "sourceRevision": "9538cdae1be93fe38f3e9781967580f417fc176f",
+    "fieldProvenance": "source-provenance.json"
+  },
+  "jobs": [
+    {
+      "id": "SJNG-40A9C80B08CD",
+      "company": "LPL Financial Holdings (simulation)",
+      "title": "Data Engineering New Grad",
+      "employmentType": "full-time",
+      "city": "Austin, TX; Fort Mill, SC; Charlotte, NC",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Austin, TX; Fort Mill, SC; Charlotte, NC.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Completed\u00a0bachelor's\u00a0or\u00a0master\u2019s degree in Computer Science, Management Information Systems (MIS), Data Science, Analytics, Engineering, Mathematics, or\u00a0a related\u00a0field.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities:\nAssist\u00a0in building and\u00a0maintaining\u00a0data pipelines that ingest, process, and transform data from multiple sources.\nSupport the development and optimization of data platforms, warehouses, lakes, and reporting solutions.\nAnalyze,\u00a0validate, and\u00a0monitor\u00a0data to ensure accuracy, quality, and reliability.\nPartner with data engineers, analysts, product managers, and business stakeholders to support analytics, reporting, and AI use cases.\nContribute to the development of data products by gathering requirements, documenting business needs, and supporting product lifecycle activities.\nLeverage automation and AI-enabled tools to improve data workflows, operational efficiency, and\u00a0insight\u00a0generation.\nAssist\u00a0with troubleshooting data pipeline issues, performance monitoring, and process optimization.\nDocument data architectures, workflows, and technical specifications.\nWhat are we looking for?"
+      ],
+      "formId": "FORM-SJNG-40A9C80B08CD",
+      "url": "https://jobs.example.invalid/SJNG-40A9C80B08CD"
+    },
+    {
+      "id": "SJNG-013798D4CDE7",
+      "company": "Qumulo (simulation)",
+      "title": "Software Development Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Seattle, WA",
+      "headquarters": "Undisclosed",
+      "workMode": "hybrid",
+      "workLocationTerms": "Location Type\n\nHybrid",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Recently graduated (or graduating within the next 9 months) with a degree in Computer Science, a related field, or equivalent experience.",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Qumulo blends the flexibility of a startup with the security of a mature and profitable organization. Here you\u2019ll work closely with a small team of smart, capable engineers who will serve as your mentors. Opinions are expected, disagreement is normal, and you'll get hands-on experience taking projects from ideation to release. We value quality, correctness, and performance. Our architecture, protocols, and patents are public, so you can read how most of this works before you talk to us - and we\u2019re small enough that the work you do will actually show up in the product."
+      ],
+      "formId": "FORM-SJNG-013798D4CDE7",
+      "url": "https://jobs.example.invalid/SJNG-013798D4CDE7"
+    },
+    {
+      "id": "SJNG-15FF1F134386",
+      "company": "Smarter Agent (simulation)",
+      "title": "Junior Data Engineer - Multiple Teams",
+      "employmentType": "full-time",
+      "city": "Collingswood, NJ",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Collingswood, NJ.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "YOU MUST have graduated with a Bachelors Degree, preferably in Computer Science or related degrees and have experience working with data.",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 135000,
+        "maximum": 150000
+      },
+      "responsibilities": [
+        "Build reproducible data or model evaluation workflows.",
+        "Analyze data-quality failures and document findings."
+      ],
+      "formId": "FORM-SJNG-15FF1F134386",
+      "url": "https://jobs.example.invalid/SJNG-15FF1F134386"
+    },
+    {
+      "id": "SJNG-245403F60CB9",
+      "company": "Laansu (simulation)",
+      "title": "Junior Software Developer",
+      "employmentType": "full-time",
+      "city": "Sterling, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Sterling, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 125000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-245403F60CB9",
+      "url": "https://jobs.example.invalid/SJNG-245403F60CB9"
+    },
+    {
+      "id": "SJNG-905B434D3F19",
+      "company": "Mirantis (simulation)",
+      "title": "Software Engineer New Grad - Backend - Go",
+      "employmentType": "full-time",
+      "city": "Raleigh, NC",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Raleigh, NC.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree in Computer Science, Software Engineering, or a related field \u2014 or equivalent demonstrated ability.",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Main Responsibilities:\nBuild and extend Go services, database schemas, and REST API endpoints for the k0rdent AI platform.\nWrite unit, integration, and end-to-end tests as a normal part of every change.\nDebug failures across the stack \u2014 from an API response, through service code and workflow orchestration, down to a Kubernetes cluster.\nContribute to internal tooling, automation, and client SDKs that make the whole team faster.\nParticipate in code review \u2014 both receiving detailed feedback and, over time, giving it.\nWrite and update technical documentation so the next person does not have to rediscover what you learned.\nTake on unfamiliar problems, learn the surrounding technology, and come back with a working answer.\nQualifications\nBachelor's degree in Computer Science, Software Engineering, or a related field \u2014 or equivalent demonstrated ability."
+      ],
+      "formId": "FORM-SJNG-905B434D3F19",
+      "url": "https://jobs.example.invalid/SJNG-905B434D3F19"
+    },
+    {
+      "id": "SJNG-764957441C70",
+      "company": "Kraun Electric (simulation)",
+      "title": "Junior Software Developer",
+      "employmentType": "full-time",
+      "city": "St. Catharines, ON, Canada",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: St. Catharines, ON, Canada.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 110000,
+        "maximum": 125000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-764957441C70",
+      "url": "https://jobs.example.invalid/SJNG-764957441C70"
+    },
+    {
+      "id": "SJNG-0CA3092D4265",
+      "company": "Laborie Medical Technologies (simulation)",
+      "title": "Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Portsmouth, NH",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Portsmouth, NH.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 120000,
+        "maximum": 135000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-0CA3092D4265",
+      "url": "https://jobs.example.invalid/SJNG-0CA3092D4265"
+    },
+    {
+      "id": "SJNG-B3BF2873670C",
+      "company": "CrossCountry Consulting (simulation)",
+      "title": "Junior Forward Deployed Software Engineer",
+      "employmentType": "full-time",
+      "city": "McLean, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: McLean, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "I confirm that I will have fully completed my degree requirements and available to begin full-time work, which may include travel, by January 2027?",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "CrossCountry Consulting uses artificial intelligence (AI) to help review applications for our new-grad Forward Deployed Engineer positions. This includes a tool powered by Claude (developed by Anthropic) that reviews your resume, your answers to application questions, and any publicly available work you link (such as code repositories). The tool scores and prioritizes all applications for review by our recruiting team, based on the qualifications in the job description, including degree and expected graduation timing, relevant experience and internships, technical skills, and the work you link. It does not consider your name, address, or demographic information. The tool assists our recruiters but does not make hiring decisions. A member of our recruiting team reviews each result, and all hiring decisions are made by people."
+      ],
+      "formId": "FORM-SJNG-B3BF2873670C",
+      "url": "https://jobs.example.invalid/SJNG-B3BF2873670C"
+    },
+    {
+      "id": "SJNG-252BB7588902",
+      "company": "ManTech (simulation)",
+      "title": "Junior Software Developer",
+      "employmentType": "full-time",
+      "city": "St Inigoes, MD",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: St Inigoes, MD.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 135000,
+        "maximum": 150000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-252BB7588902",
+      "url": "https://jobs.example.invalid/SJNG-252BB7588902"
+    },
+    {
+      "id": "SJNG-DEDEA1C02DCE",
+      "company": "American Express (simulation)",
+      "title": "Campus Undergraduate Full-Time Engineer - Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Toronto, ON, Canada",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Toronto, ON, Canada.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-DEDEA1C02DCE",
+      "url": "https://jobs.example.invalid/SJNG-DEDEA1C02DCE"
+    },
+    {
+      "id": "SJNG-7D81C26FF248",
+      "company": "Intuit (simulation)",
+      "title": "Graduate Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "London, UK",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: London, UK.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 140000,
+        "maximum": 155000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-7D81C26FF248",
+      "url": "https://jobs.example.invalid/SJNG-7D81C26FF248"
+    },
+    {
+      "id": "SJNG-BC68D0F1B586",
+      "company": "Huntington Ingalls Industries (simulation)",
+      "title": "Software Development Engineer 1",
+      "employmentType": "full-time",
+      "city": "Newport News, VA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Newport News, VA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-BC68D0F1B586",
+      "url": "https://jobs.example.invalid/SJNG-BC68D0F1B586"
+    },
+    {
+      "id": "SJNG-1A7E4487941E",
+      "company": "Cambridge Mobile Telematics (simulation)",
+      "title": "Software Engineer 1, Cloud",
+      "employmentType": "full-time",
+      "city": "Cambridge, MA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Cambridge, MA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor\u2019s degree or equivalent years of experience and/or certification in Computer Science or related field",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "CMT is looking for a Software Engineer I, Cloud to help us change the world. CMT has helped protect over 65 million drivers and prevent over 126,000 crashes worldwide. We build AI to solve some of the most difficult challenges in mobility \u2014 understanding and reducing risk, detecting crashes, and getting people life-saving help. The problems are hard. The impact is real. No matter your role, your work will matter at CMT.",
+        "Responsibilities:\nUse independent judgment and discretion to make contributions to the team using proper software development procedures and method\nAssist in solving complex problems and transform them into business solutions\nParticipate in code and design reviews\nFull stack design and development with a focus on maintainability, usability, scalability and performance\nHelp analyze and translate business and functional specifications and change requests into technical specifications\nProvide required support for occasional production issues\nFollow the company\u2019s development and operational standards and processes\nComplete any additional tasks as they arise\nQualifications:",
+        "Flexible scheduling and work from home policy depending on role and responsibilities\nBase Salary Range\nThe base salary range for this position is: $92,900 to $116,100. This range is specifically for Cambridge, MA\nAdditional Perks:\nWork on a mission with real impact: crashes prevented, injuries avoided, lives protected around the world\nJoin an industry leader \u2014 65 million drivers protected, powering 140+ programs across 25 countries\nRecognized innovator in mobility AI, earning top honors including the TIME Industry Leader in AI, a Gold Edison Award, and the Artificial Intelligence Excellence Award for AI for Social Good. CMT is also Great Place to Work Certified\nBe part of the team inventing the future of mobility and road safety\nMove fast, own outcomes, do work that matters\nHigh ownership, small teams, and direct access to leadership \u2014 no layers between your work and its impact"
+      ],
+      "formId": "FORM-SJNG-1A7E4487941E",
+      "url": "https://jobs.example.invalid/SJNG-1A7E4487941E"
+    },
+    {
+      "id": "SJNG-1B1D809B5C73",
+      "company": "Bask Health (simulation)",
+      "title": "Associate Product Manager New Grad",
+      "employmentType": "full-time",
+      "city": "Remote in USA",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Simulated work arrangement: remote; listed location: Remote in USA. Remote residence eligibility requires explicit confirmation.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "Bachelor's degree or equivalent practical experience in Computer Science, Software Engineering, Business, Information Systems, or a related field.",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 125000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "What You'll Do\nWork with product managers, engineers, and designers to develop and improve features across Bask's telehealth platform.\nHelp identify customer problems and translate them into clear product requirements.\nGather feedback from merchants, patients, clinicians, and internal teams to understand how our products are used.\nAssist with defining product requirements, user stories, acceptance criteria, and technical documentation.\nSupport product discovery, competitive research, and early-stage feature exploration.\nCollaborate with engineers to understand technical feasibility, implementation requirements, and development tradeoffs.\nUse coding knowledge to investigate technical issues, understand product behavior, and communicate solutions.\nHelp develop prototypes, proof-of-concept solutions, and early feature demonstrations.\nSupport smaller product initiatives from initial planning through testing, launch, and iteration.",
+        "Initiative, ownership, and ability to work independently on assigned responsibilities.\nComfortable working in a fast-moving environment where priorities and requirements may evolve.\nNice to Have\nBachelor's degree or equivalent practical experience in Computer Science, Software Engineering, Business, Information Systems, or a related field.\nInternship, university project, or independent experience involving product management or software development.\nExperience building and launching a website, application, or other technical product.\nFamiliarity with JavaScript, TypeScript, React, Next.js, or modern web development frameworks.\nExperience working with APIs, databases, Git, or GitHub.\nFamiliarity with product development methodologies, user stories, and acceptance criteria.\nExperience conducting user research, usability testing, or competitive analysis."
+      ],
+      "formId": "FORM-SJNG-1B1D809B5C73",
+      "url": "https://jobs.example.invalid/SJNG-1B1D809B5C73"
+    },
+    {
+      "id": "SJNG-C5DEA97D9C50",
+      "company": "Hewlett Packard Enterprise (simulation)",
+      "title": "Campus Switching Product Manager New Grad",
+      "employmentType": "full-time",
+      "city": "San Jose, CA; Roseville, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: San Jose, CA; Roseville, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 125000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "Turn user problems into scoped requirements and acceptance criteria.",
+        "Collaborate with engineering and evaluate product outcomes."
+      ],
+      "formId": "FORM-SJNG-C5DEA97D9C50",
+      "url": "https://jobs.example.invalid/SJNG-C5DEA97D9C50"
+    },
+    {
+      "id": "SJNG-5A74E5E165DA",
+      "company": "TikTok (simulation)",
+      "title": "Product Solutions and Operations New Grad - Global Monetization Product and Technology",
+      "employmentType": "full-time",
+      "city": "San Jose, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: San Jose, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "- Individuals who are completing or have recently completed a Bachelor's degree in computer science or a related discipline.",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities\nThe Commerce Ads Product team, part of TikTok's Monetization Product organization, builds the advertising products that help web and e-commerce clients grow their businesses on TikTok.\nWe work across ad discovery, conversion, measurement, and optimization, balancing advertiser performance against a seamless, engaging user experience. The quality of those solutions shapes advertisers' ability to scale and TikTok's growth as a global commerce platform.\nYou will shape the future of performance advertising, on work with measurable impact for businesses worldwide.\nThe Global Product Solutions & Operations (PSO) team is the strategic bridge between TikTok\u2019s advertising partners and our Product teams. Our mission is to ensure that the world\u2019s largest Marketplace businesses\u2014from global e-Commerce giants to hyper-growth disruptors\u2014are empowered to turn discovery into measurable results through our commerce solutions.\nWe are looking for talented individuals to join our team. As a graduate, you will get opportunities to pursue bold ideas, tackle complex challenges, and unlock limitless growth. Successful candidates must be able to commit to an onboarding date by the end of the year. Please state your availability and graduation date clearly in your resume. Candidates can apply to a maximum of two positions and will be considered for jobs in the order you apply. The application limit is applicable to our Company and its affiliates' jobs globally. Applications will be reviewed on a rolling basis - we encourage you to apply early.\nResponsibilities:\n- Support go-to-market initiatives for the Marketplace business by helping with research, analysis, planning, and execution of programs that drive adoption of Smart+ Catalog Ads.\n- Help Marketplace partners adopt the unified Asset Manager by supporting onboarding, identifying common challenges, and helping partners get more value from their product catalogs and creative assets.\n- Gather customer and sales team feedback to help Product and Engineering teams understand Marketplace needs, including SKU management, APIs, signal quality, and measurement.",
+        "Responsibilities:\n- Support go-to-market initiatives for the Marketplace business by helping with research, analysis, planning, and execution of programs that drive adoption of Smart+ Catalog Ads.\n- Help Marketplace partners adopt the unified Asset Manager by supporting onboarding, identifying common challenges, and helping partners get more value from their product catalogs and creative assets.\n- Gather customer and sales team feedback to help Product and Engineering teams understand Marketplace needs, including SKU management, APIs, signal quality, and measurement.\n- Partner with regional and cross-functional teams across the Americas, Europe, and APAC to support global Marketplace initiatives and share learnings across markets.\n- Analyze campaign and Marketplace performance data to identify trends, opportunities, and areas where advertisers may be able to improve performance through better signals, creative, or measurement.\nQualifications\nMinimum Qualification(s):\n- Individuals who are completing or have recently completed a Bachelor's degree in computer science or a related discipline.\n- Academic background in computer science or related fields."
+      ],
+      "formId": "FORM-SJNG-5A74E5E165DA",
+      "url": "https://jobs.example.invalid/SJNG-5A74E5E165DA"
+    },
+    {
+      "id": "SJNG-E5F25B63AFC9",
+      "company": "Bask Health (simulation)",
+      "title": "Frontend Engineer New Grad",
+      "employmentType": "full-time",
+      "city": "Remote in USA",
+      "headquarters": "Undisclosed",
+      "workMode": "remote",
+      "workLocationTerms": "Simulated work arrangement: remote; listed location: Remote in USA. Remote residence eligibility requires explicit confirmation.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 105000,
+        "maximum": 120000
+      },
+      "responsibilities": [
+        "What You'll Do\nBuild and maintain frontend features across Bask Health's web applications.\nWork with experienced engineers to develop production-ready application functionality.\nWrite frontend code using JavaScript, TypeScript, React, and Next.js.\nDevelop reusable components for merchant-facing and internal applications.\nImplement responsive interfaces using HTML, CSS, and modern frontend technologies.\nTranslate product requirements and design specifications into working software.\nContribute to merchant dashboards, platform configuration tools, and patient-facing interfaces.\nHelp build forms, navigation components, interactive controls, and application workflows.\nConnect frontend applications to backend APIs and services."
+      ],
+      "formId": "FORM-SJNG-E5F25B63AFC9",
+      "url": "https://jobs.example.invalid/SJNG-E5F25B63AFC9"
+    },
+    {
+      "id": "SJNG-3A2EEC0E4419",
+      "company": "Sierra Space (simulation)",
+      "title": "Software Engineer 1 - DevOps - DevSecOps",
+      "employmentType": "full-time",
+      "city": "Centennial, CO; Louisville, CO",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Centennial, CO; Louisville, CO.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 0,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 125000,
+        "maximum": 140000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-3A2EEC0E4419",
+      "url": "https://jobs.example.invalid/SJNG-3A2EEC0E4419"
+    },
+    {
+      "id": "SJNG-94A5393899C5",
+      "company": "RTX (simulation)",
+      "title": "Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Marlborough, MA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Marlborough, MA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 2,
+      "compensation": {
+        "kind": "annual-base-usd",
+        "minimum": 140000,
+        "maximum": 155000
+      },
+      "responsibilities": [
+        "Implement and test role-relevant software components.",
+        "Investigate reproducible bugs and document technical tradeoffs."
+      ],
+      "formId": "FORM-SJNG-94A5393899C5",
+      "url": "https://jobs.example.invalid/SJNG-94A5393899C5"
+    },
+    {
+      "id": "SJNG-0D9803709561",
+      "company": "Hewlett Packard Enterprise (simulation)",
+      "title": "Systems/Software Engineer 1",
+      "employmentType": "full-time",
+      "city": "Sunnyvale, CA",
+      "headquarters": "Undisclosed",
+      "workMode": "onsite",
+      "workLocationTerms": "Simulated onsite attendance at a listed location: Sunnyvale, CA.",
+      "startDate": "2027-09-01",
+      "requiredEducation": "BS or MS in a role-relevant discipline",
+      "requiredExperienceYears": 1,
+      "compensation": {
+        "kind": "source-compensation-text",
+        "minimum": null,
+        "maximum": null
+      },
+      "responsibilities": [
+        "Responsibilities:\nCodes and programs enhancements, updates, and changes for portions and subsystems of systems software, including operating systems, compliers, networking, utilities, databases, and Internet-related tools\nExecutes established test plans and protocols for assigned portions of code; identifies, logs, and debugs assigned issues.\nDevelops understanding of and relationship with internal and outsourced development partners on software systems design and development.\nParticipates as a member of project team of other software systems engineers and internal and outsourced development partners to develop reliable, cost effective and high quality solutions for low to moderately- complex products.\nEducation and Experience Required:\nBachelor's or Master's degree in Computer Science, Information Systems, or equivalent\nTypically 0-2 years experience\nKnowledge and Skills:\nStrong programming fundamentals, including algorithms and data structures"
+      ],
+      "formId": "FORM-SJNG-0D9803709561",
+      "url": "https://jobs.example.invalid/SJNG-0D9803709561"
+    }
+  ]
+}

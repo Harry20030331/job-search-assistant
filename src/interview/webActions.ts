@@ -15,14 +15,21 @@ export async function pythonAction(action: "decide" | "run" | "fail", workspace:
       ...(jobId ? ["--job-id", jobId] : [])], { cwd: root, shell: false, windowsHide: true,
       stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, PYTHONIOENCODING: "utf-8", PYTHONDONTWRITEBYTECODE: "1" } });
     let output = "";
-    const timer = action === "run" ? undefined : setTimeout(() => { child.kill(); reject(new Error("interview_plan_conflict")); }, 20_000);
+    const timer = action === "run" ? undefined : setTimeout(() => { child.kill(); reject(new Error("interview_generation_unavailable")); }, 20_000);
     child.stdout.setEncoding("utf8").on("data", part => { output += part; if (output.length > 16_384) child.kill(); });
     child.stderr.resume(); child.stdin.on("error", () => {}); child.stdin.end(input ? JSON.stringify(input) : "");
     child.on("error", () => { clearTimeout(timer); reject(new Error("interview_generation_unavailable")); });
-    child.on("close", code => { clearTimeout(timer); try {
-      const value = JSON.parse(output);
-      if (code !== 0 || value.error || output.length > 16_384) throw new Error(); accept(value);
-    } catch { reject(new Error("interview_plan_conflict")); } });
+    child.on("close", code => {
+      clearTimeout(timer);
+      let value: Record<string, unknown>;
+      try {
+        value = JSON.parse(output);
+        if (!value || typeof value !== "object" || Array.isArray(value) || output.length > 16_384) throw new Error();
+      } catch { reject(new Error("interview_generation_unavailable")); return; }
+      if (value.error) { reject(new Error("interview_plan_conflict")); return; }
+      if (code !== 0) { reject(new Error("interview_generation_unavailable")); return; }
+      accept(value);
+    });
   });
 }
 export async function approveWebsitePlan(paths: WorkbenchPaths, input: unknown, action = pythonAction) {

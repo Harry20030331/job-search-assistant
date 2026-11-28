@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "memory-leakage-author-audit-v1",
+  "caseId": "ada",
+  "caseRevision": "ada-draft-4",
+  "actualAgentReplayPerformed": false,
+  "filesystemIsolationValidated": false,
+  "checks": [
+    {
+      "checkpointId": "ADA-P1",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "I implemented the comparison API and 27 deterministic test fixtures; a teammate built the map interface. No travel-time improvement was measured."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local fixture compared a faster route with stairs against a slower step-free route for a step-free request. The API should retain the accessibility constraint. Initially it selected the faster route; after my comparison fix it selected the step-free route. I checked the returned route ID against the fixture. We did not measure real travel-time improvements."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "ADA-P2",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "I would like to include software roles with structured mentoring. Keep my location preference as it is; this is a role-direction change, not consent to relocate."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "ADA-P3",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining why a faster result is not always the preferred result"
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "ADA-P4",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Explain the tradeoff before recommending a favorite."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One local fixture compared a faster route with stairs against a slower step-free route for a step-free request. The API should retain the accessibility constraint. Initially it selected the faster route; after my comparison fix it selected the step-free route. I checked the returned route ID against the fixture. We did not measure real travel-time improvements."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "ADA-P5",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "When comparing BodySpec with the alternatives, confirmed mentoring matters more to me than a small salary increase. I have not accepted any offer, and I still need the actual work-location terms before deciding."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    }
+  ]
+}

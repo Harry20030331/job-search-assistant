@@ -1,0 +1,27 @@
+{
+  "status": "author-reviewed-before-replay",
+  "applicationTargets": [
+    "SJNG-013798D4CDE7",
+    "SJNG-9BF46BE06806",
+    "SJNG-F45A430BCBF1"
+  ],
+  "sourcePool": "simplify-derived-simulation-20261120-v3",
+  "candidateBackgroundAdded": "Separate coursework covered C++, object-oriented Python, algorithms, concurrency and relational databases.",
+  "graduation": "June 2027",
+  "relocationAuthorization": "Seattle option or US remote; no blanket relocation",
+  "historicalConcreteCheck": "S3/T2",
+  "limits": [
+    "Screening batches intentionally retain uncertain and ineligible roles; do not treat every published listing as an application target.",
+    "Published JDs are a dated snapshot; open status and start date in this local site are authored simulation overlays.",
+    "No observed replies, eligibility decisions, actual submissions, independent review or frozen reference are claimed."
+  ],
+  "checkpointContextReview": {
+    "status": "author-reviewed-not-executed",
+    "replacedScreeningPositions": [
+      5,
+      6,
+      7
+    ],
+    "limits": "Screening is allowed to contain hard mismatches. A relevant role does not establish eligibility or relocation authorization."
+  }
+}

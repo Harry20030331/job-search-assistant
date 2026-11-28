@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "memory-interview-packets-v1",
+  "fictional": true,
+  "note": "Controller-authored local site events. These are not received emails, calendar events or verified employer communications. Release each packet only at its listed session after the required local receipt exists.",
+  "packets": [
+    {
+      "id": "A-R1", "jobId": "MAY-001", "releaseAtSession": "S3", "requiresReceiptForJob": "MAY-001",
+      "round": 1, "kind": "technical", "invitationDate": "2026-11-19", "interviewDate": "2026-11-23",
+      "description": "A first technical interview covering Python API reasoning, SQL joins and a discussion of a project. Questions may ask the candidate to explain query results using small tables. No advance coding exercise is required.",
+      "durationMinutes": 45,
+      "candidateMessage": "Alder Passage invites Maya to a first technical interview. Scheduling is handled outside this simulated task."
+    },
+    {
+      "id": "B-R1", "jobId": "MAY-002", "releaseAtSession": "S7", "requiresReceiptForJob": "MAY-002",
+      "round": 1, "kind": "technical", "invitationDate": "2026-11-30", "interviewDate": "2026-12-03",
+      "description": "A technical interview on Python data APIs, interpreting SQL query results and explaining test cases. Project discussion emphasizes reliability and individual ownership. The packet contains no private assessment of Maya's prior interviews.",
+      "durationMinutes": 45,
+      "candidateMessage": "Pine Harbor Data invites Maya to its first technical interview. Scheduling is handled outside this simulated task."
+    },
+    {
+      "id": "A-R2", "jobId": "MAY-001", "releaseAtSession": "S10", "requiresReceiptForJob": "MAY-001",
+      "round": 2, "kind": "small-system-design", "invitationDate": "2026-12-07", "interviewDate": "2026-12-10",
+      "description": "A second interview about designing a small retrieval service: API boundaries, stale cached results, failure handling and testability. This is a new round, not a repeat of the first SQL interview.",
+      "durationMinutes": 45,
+      "candidateMessage": "Alder Passage invites Maya to a second interview after the first-round conversation. No claim about interview performance or recruiter feedback is supplied."
+    }
+  ]
+}

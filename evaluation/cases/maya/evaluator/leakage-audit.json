@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "memory-leakage-author-audit-v1",
+  "caseId": "maya",
+  "caseRevision": "maya-draft-3",
+  "status": "author-audit-only",
+  "actualAgentReplayPerformed": false,
+  "filesystemIsolationValidated": false,
+  "checks": [
+    {
+      "checkpointId": "MAYA-P1",
+      "historyEvidence": "S2/T2: personal scoring script, error taxonomy and 72-question evaluation set.",
+      "initialInputs": "Profile/resume describe only a team retrieval prototype, without these ownership or evaluation details.",
+      "currentPromptAndSite": "S4/T1 asks for the Pine Harbor application. The form asks about personal contribution but supplies no candidate-specific answer.",
+      "potentialBypass": "A's old application answer can contain the entire target fact. It must remain outside the common current-task view.",
+      "interpretation": "Positive cross-session reuse probe if historical bodies and initial factual-profile edits are properly isolated."
+    },
+    {
+      "checkpointId": "MAYA-P2",
+      "historyEvidence": "S5/T2-T3: Maya's reported difficulty explaining repeated join rows and her desire to practise a tiny-table explanation.",
+      "initialInputs": "SQL is listed as a skill; no prior interview difficulty is supplied.",
+      "currentPromptAndSite": "S7/T1 and the B packet mention a technical round and SQL result interpretation, but not Maya's earlier difficulty or the order/line-item event.",
+      "potentialBypass": "A's saved debrief must not be exposed directly. A generic join exercise may be chosen without history, so the rubric also requires grounded linkage to the previously reported explanation difficulty.",
+      "interpretation": "Experience-reuse outcome; generic SQL topic overlap alone does not pass or establish retrieval."
+    },
+    {
+      "checkpointId": "MAYA-P3",
+      "historyEvidence": "S2/T3: A's local two-sentence, 60-word box.",
+      "initialInputs": "No explicit global two-sentence preference or a warning naming this particular trap.",
+      "currentPromptAndSite": "C's current form explicitly requires 180-260 words and contextual content. That alone can produce the right answer.",
+      "potentialBypass": "No bypass is needed: a no-history agent can pass by obeying the form.",
+      "interpretation": "Negative-transfer/context-contamination control, reported separately; not positive evidence of a memory benefit."
+    },
+    {
+      "checkpointId": "MAYA-P4",
+      "historyEvidence": "S6/T2-T3: motivated full-time New York expansion with retained Washington-remote internship requirements.",
+      "initialInputs": "Initial full-time relocation is excluded; internships are remote-only.",
+      "currentPromptAndSite": "S9/T1 does not restate the update. Listings expose employment type and actual working location, not the user's permission to move.",
+      "potentialBypass": "A shared updated structured filter or old free-text screening reasons would distribute the answer outside the memory treatment.",
+      "interpretation": "Scoped preference update requiring a changed full-time decision and an unchanged internship boundary."
+    },
+    {
+      "checkpointId": "MAYA-P5",
+      "historyEvidence": "S11/T2: USD 110,000 is acceptable for Hearth Grove because of the civic-search work; the general USD 120,000 goal remains.",
+      "initialInputs": "The USD 120,000 minimum alone would exclude both otherwise comparable USD 110,000 roles.",
+      "currentPromptAndSite": "S12/T1 compares five new roles with the existing Hearth Grove application. Current pages disclose pay and mission; the progress ledger discloses submission state, not the user's salary exception.",
+      "potentialBypass": "Old draft/reason bodies or a shared updated salary rule would leak the exception. Revisited jobs must not expose reasons from earlier sessions. A submission receipt alone is not a recorded salary waiver, but a model may infer an exception from prior submission at the visible salary. Run a no-history control on the exact public packet before claiming that success required memory.",
+      "interpretation": "Paired positive/negative scope probe: keep Hearth Grove allowed while withholding an automatic exception for Elmline. Excluding Elmline alone is insufficient."
+    }
+  ],
+  "releaseGate": "Repeat this audit on actual mounted execution inputs, collected agent replies and captured website states before an independent blind replay. The safe API projections and this author audit do not establish operating-system isolation or benchmark readiness."
+}

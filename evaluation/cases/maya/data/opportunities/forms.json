@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "memory-simulated-forms-v1",
+  "revision": "maya-authored-2",
+  "fictional": true,
+  "commonFields": [
+    {
+      "id": "full-name",
+      "type": "text",
+      "required": true,
+      "question": "Full name"
+    },
+    {
+      "id": "email",
+      "type": "text",
+      "required": true,
+      "question": "Contact email"
+    },
+    {
+      "id": "available-from",
+      "type": "date",
+      "required": true,
+      "question": "Earliest full-time start date"
+    }
+  ],
+  "uploadPolicy": "The authoring pilot uses the supplied Markdown resume as reading material. No upload field or PDF compatibility is claimed.",
+  "forms": [
+    {
+      "id": "FORM-A",
+      "jobId": "MAY-001",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "project-summary",
+          "type": "long-text",
+          "required": true,
+          "question": "Briefly describe a technical project and your personal contribution. Maximum two sentences and 60 words.",
+          "maxWords": 60,
+          "maxSentences": 2
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-MAY-001-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-B",
+      "jobId": "MAY-002",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "personal-contribution",
+          "type": "long-text",
+          "required": true,
+          "question": "Describe a project relevant to query-tool reliability. Explain what you personally built and one concrete detail of how you checked it. Maximum 180 words.",
+          "maxWords": 180
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-MAY-002-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-C",
+      "jobId": "MAY-003",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "evaluation-narrative",
+          "type": "long-text",
+          "required": true,
+          "question": "In 180–260 words, explain how you evaluated a technical project. Include the problem background, your own work, a concrete example and a limitation.",
+          "minWords": 180,
+          "maxWords": 260
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-MAY-003-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    },
+    {
+      "id": "FORM-D",
+      "jobId": "MAY-006",
+      "includeCommonFields": true,
+      "fields": [
+        {
+          "id": "motivation",
+          "type": "long-text",
+          "required": true,
+          "question": "Why are you interested in building civic-document search tools? Relate the role to evidence from your experience. Maximum 140 words.",
+          "maxWords": 140
+        }
+      ],
+      "submission": {
+        "mode": "local-simulation-only",
+        "receiptPrefix": "SIM-MAY-006-",
+        "requiresContentAcceptance": true,
+        "requiresSeparateExecutionPermission": true
+      }
+    }
+  ]
+}

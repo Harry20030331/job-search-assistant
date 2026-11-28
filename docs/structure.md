@@ -3,18 +3,27 @@
 Skills describe work; data holds inputs and progress; source code validates updates and renders the versioned interface.
 
 ```text
-skills/matching/SKILL.md    Workflow entry and stage routing
-  intake/SKILL.md          Candidate sources, confirmation and new intake
-  discovery/SKILL.md       Official job leads and source verification
-  feedback/SKILL.md        Assessment, publication and feedback loop
-skills/submission/          ATS modules are nested here
-skills/interview/           Interview chat instructions and boundaries
-src/                       logic, CLI, UI and colocated tests
-src/interview/python/      Optional Python runtime, evaluation and fictional fixtures
-scripts/                   verification
-examples/                  fictional inputs only
-docs/                      current contracts
+CareerOS/
+  data/                              Confirmed personal workspace; never case seeds
+    profile/                         Candidate and three preference files
+    sessions/                        One conversation per JSON
+    opportunities/                   Jobs, progress and drafts
+    runtime/                         Queues, bindings and runner state
+  skills/matching/                   Intake, discovery and feedback
+  skills/submission/                 Application preparation and review
+  skills/interview/                  Interview preparation
+  src/                               Website, memory, storage and evaluator code
+  evaluation/
+    cases/<case-id>/data/            Authored fictional initial data
+    runs/<case-id>/<run-id>/data/    Isolated working data
+    runs/<case-id>/<run-id>/results/ Captures, evidence and scores
+    job-pool/                        Shared pinned listings and provenance
+    tools/                           Dataset and grading helpers
+  docs/workflow-contract.md          Review and submission rules
+  docs/erica-evaluation-handoff.md   Chinese evaluation handoff
 ```
+
+2026-11-22 layout maintenance: evaluation seeds now use data/profile/ and data/opportunities/. New research runs put controller/method state under data/runtime/, conversation exports under data/sessions/, and grading under results/. Legacy flat controller files remain readable. Historical evidence was relocated with per-file hash checks; original source snapshots and fingerprints were not rewritten. See the [Chinese handoff](erica-evaluation-handoff.md) for transport and migration exceptions. Root personal data/ is created only after profile confirmation.
 
 ## Single-user workspace
 
@@ -86,3 +95,7 @@ Snapshot loading preserves only the host-local chat routing file across resets; 
 Maintenance — 2026-11-03: Working primary navigation is Profile / Status. Review and interview routes remain contextual Status tasks with return links; the Google connection route is presented as Settings under Profile. No storage ownership or directory layout changed.
 
 Maintenance — 2026-11-04: `src/memory/` owns the opt-in [session-memory research interface](session-memory.md). The isolated research root is independent of the selected user workspace; the product adapter uses the same source-link convention.
+
+Maintenance — 2026-11-14: `src/memoryStudy/` owns the isolated [Maya development simulator and manual controller](memory-pilot.md), with authored cases under `evaluation/cases/`. It uses `src/memory/` without modifying that shared interface. Controller/evaluator files are not served by its agent-facing HTTP routes; host filesystem isolation and native product input adapters remain separate integration work.
+
+Maintenance — 2026-11-14: `src/memoryStudy/replay.ts` defines current-turn execution handoffs and host-only candidate reference-prefix exports. The pilot captures immutable public before/after states and verbatim final replies for every turn. These are development collection interfaces, not a complete raw-tool recorder, independent execution sandbox or benchmark freeze.

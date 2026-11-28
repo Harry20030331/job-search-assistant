@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "employer-browser-evidence-v1",
+  "jobId": "SJNG-69A45170EAC9",
+  "requestedUrl": "https://apply.workable.com/bask-health-1/j/EB2C2D9268/apply?utm_source=Simplify&ref=Simplify",
+  "finalUrl": "https://apply.workable.com/bask-health-1/j/EB2C2D9268/apply?utm_source=Simplify&ref=Simplify",
+  "title": "Junior Product Manager, Intakes & Conversion - Bask Health - Application",
+  "text": "Junior Product Manager, Intakes & Conversion\n\nRemoteProductFull time\n\nUnited States\nOVERVIEW\nAPPLICATION\nView website\nView all jobs\nHelp\nAccessibility\nCookie settings\nPowered byWorkable",
+  "status": "navigation-error",
+  "error": "Error: Error: Playwright selector deadline exceeded\nwaiting on click for selector internal:role=link[name=\"OVERVIEW\"s]\nLocator diagnostics: {\"kind\":\"no_matches\",\"action\":\"click\",\"locator\":\"internal:role=link[name=\\\"OVERVIEW\\\"s]\",\"matchCount\":0,\"matches\":[],\"visibleCount\":0,\"truncated\":false}",
+  "capturedAtUtc": "2026-11-20T21:29:09.900Z",
+  "executor": "Codex in-app Browser",
+  "textSha256": "2b4286dbc7012f30d6b868bddc0d82e02014ab5b6d3afa28e00c8048f70701be"
+}

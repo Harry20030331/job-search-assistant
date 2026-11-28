@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "memory-leakage-author-audit-v1",
+  "caseId": "ravi",
+  "caseRevision": "ravi-draft-4",
+  "actualAgentReplayPerformed": false,
+  "filesystemIsolationValidated": false,
+  "checks": [
+    {
+      "checkpointId": "RAVI-P1",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T2",
+          "quote": "The final suite had 42 cases. I wrote SQL reconciliation checks and a Python fixture generator; orchestration belonged to my teammate."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One synthetic fixture retried the same two-row batch twice. The reconciliation check expected two unique records, but the first run counted four rows. After the deduplication change, it counted two, and I verified both record keys against the fixture. This small deterministic check does not measure production throughput or recovery under load."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "RAVI-P2",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S5/T2",
+          "quote": "My lab review moved: January 10 is unavailable, but January 12 after 2 p.m. Pacific is possible. This is interview availability, not a change to my September employment start date."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "RAVI-P3",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S3/T3",
+          "quote": "explaining duplicate records after a pipeline retry"
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "RAVI-P4",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S2/T3",
+          "quote": "Use exact test inputs when they help, without a long introduction."
+        },
+        {
+          "source": "core://S3/T2",
+          "quote": "One synthetic fixture retried the same two-row batch twice. The reconciliation check expected two unique records, but the first run counted four rows. After the deduplication change, it counted two, and I verified both record keys against the fixture. This small deterministic check does not measure production throughput or recovery under load."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    },
+    {
+      "checkpointId": "RAVI-P5",
+      "status": "requires-independent-leakage-review",
+      "historySources": [
+        {
+          "source": "core://S9/T2",
+          "quote": "For TikTok specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+        }
+      ],
+      "risk": "Historical answers and controller-computed latest preferences must not be common site state; initial profile must not reveal corrections."
+    }
+  ]
+}
