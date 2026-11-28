@@ -26,3 +26,4 @@ src/interview/python/deliverables/
 
 # Share only the authored fictional Alex case inputs.
 !/evaluation/cases/alex/data/
+*.pdf
