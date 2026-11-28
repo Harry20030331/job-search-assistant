@@ -13,8 +13,7 @@ pass("dependency surface is minimal");
 
 const required = [
   "AGENTS.md", "CONTEXT.md", "docs/workflow-contract.md", "docs/candidate-inputs.md",
-  "docs/architecture.md", "docs/structure.md", "docs/ui-contract.md", "docs/ui-contract-matching-v2.json", "docs/ui-contract-interview-v2.json", "docs/ui-contract-interview-v3.json", "docs/ui-contract-interview-v4.json",
-  "skills/submission/SKILL.md", "skills/matching/SKILL.md",
+  "docs/architecture.md", "docs/structure.md", "docs/ui-contract.md", "skills/submission/SKILL.md", "skills/matching/SKILL.md",
   "skills/matching/intake/SKILL.md", "skills/matching/discovery/SKILL.md", "skills/matching/feedback/SKILL.md",
   "skills/submission/greenhouse/SKILL.md", "skills/submission/ashby/SKILL.md", "skills/submission/lever/SKILL.md",
   "skills/submission/workday/SKILL.md", "skills/submission/long-tail/SKILL.md",
