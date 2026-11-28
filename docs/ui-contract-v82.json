@@ -1,10 +1,10 @@
 {
-  "version": 79,
-  "establishedAt": "2026-11-05",
-  "authorization": "User reported missing editable Review and Refresh jobs after integration. Restore the full isolated example workflow instead of preset snapshot navigation.",
-  "validation": "Regression coverage checks editable saved answers, required-field approval, separate demo Submit, URL navigation without mutation, refresh availability and personal-workspace isolation.",
+  "version": 82,
+  "establishedAt": "2026-11-28",
+  "authorization": "Hannah reviewed before/after screenshots, chose palette option B (orange accent) and asked to apply it. Primary navigation stays Profile and Status.",
+  "validation": "TypeScript passed; 627 of 629 Vitest tests passed (the two macOS shlock tests cannot run on the Linux check machine); Welcome, Status, Profile, Review and Interview rendered in headless Chromium against the Alex example with no console errors.",
   "files": {
-    "src/review/reviewViews.ts": "d8c2417c894fc415a1f9574cfe5edb2d1358f7ddb5e4b7dd0e4ca677b24e8aef",
+    "src/review/reviewViews.ts": "b12542c8f548897325045c11ca4792620d29404521e88d36afe12f0d2884a7c9",
     "src/review/statusView.ts": "abdb5380ca9906d2b97833cb318157d46423aa7099ee1a51b624c2dbfd96b6c3",
     "src/review/workflowViews.ts": "0486280d4a944c43f709e046631da58aa682d1c73e2ab58e4aaebc0a9bb7178d",
     "src/review/applicationStyles.ts": "1f44f248b69f14229956d9d06d72935aa65b090518b8ec3ed697d0bddca0468b",
@@ -13,7 +13,7 @@
     "src/interview/practiceText.ts": "4f0eb8b44740be89d087e6e31fdb528853adbfd436bfb22f6bbecb1827da7f8d",
     "src/interview/browserActions.ts": "2001f1525868184d68eb536b5cdc3b04be55119639c9d0b983c3b0c5be12dcaa",
     "src/workbench/profileView.ts": "2ca626d4b96233b7fffd9304030f34c9b5127f49b2d192320fe7597c1db0da81",
-    "src/workbench/start.ts": "5e9ba8fba545ed8fa36bc1d17985d793eb5f9dbfccb5dd81e5090cba3fe7201f",
+    "src/workbench/start.ts": "f25ac4c446abf51685cf4ccc5a47939c18635fbd9c24618c48de0c3bc494435b",
     "src/workbench/interviewRequests.ts": "56fba31af7805ead3d7716a2a20cdf10b6ab7291832dad9f2f6968fd47894293",
     "src/workbench/intakeView.ts": "690c2d7c3f00e7e53b292b249fc0478e97d04d0927fc2cb44ca401514c0b2fd2",
     "src/workbench/searchRefreshView.ts": "f35f05e765b573b15ab4806e9678dde8e52e07f4987d3a9ceb5d840a5338764f",
@@ -26,6 +26,8 @@
     "src/workbench/workspaceTheme.ts": "e4b73cb665962b58f03acdc178282bcd6260e2cdeb3348704e1a1577402127fb",
     "src/workbench/assets/careeros-mark.svg": "02d4ccd1a39c65771ee4580bdbeef66ebe86abc820871655ed80eebf94b37597",
     "src/workbench/exampleSnapshot.ts": "dc0b0d060f37855e78354eb1a40515a3d96c8d62bec24f064bd29624ae6f8256",
-    "src/workbench/exampleWorkflow.ts": "bf0a7e2d95aec51c96303fa5aecee4f9073abe0550712ca4518f4013a8f659d6"
+    "src/workbench/exampleWorkflow.ts": "bf0a7e2d95aec51c96303fa5aecee4f9073abe0550712ca4518f4013a8f659d6",
+    "src/workbench/exampleResumeBindings.ts": "40e030eab81b610f843555292cb457c273504755664d1afaf8fc65b8de869b48",
+    "src/workbench/theme.ts": "ab0d4c7021746520955325c620cc1fbde024f055249c556f589abca371f138c3"
   }
 }

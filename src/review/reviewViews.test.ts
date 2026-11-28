@@ -599,7 +599,7 @@ describe("review console views", () => {
     expect(rows.filter(row => row.includes('data-status="submitted"'))).toHaveLength(2);
     expect(html).toContain('<th scope="col">Status</th>');
     rows.forEach((row, index) => {
-      expect(row).toContain(`<span class="row-stage">${["In Review", "Submitted", "Submitted", "Interviewing", "Offer"][index]}</span>`);
+      expect(row).toContain(`<span class="row-stage" data-stage="${statuses[index] === "confirmed" ? "submitted" : statuses[index]}">${["In Review", "Submitted", "Submitted", "Interviewing", "Offer"][index]}</span>`);
       expect(row).toContain(`data-status="${statuses[index] === "confirmed" ? "submitted" : statuses[index]}"`);
     });
   });

@@ -1,3 +1,4 @@
+import { applyTheme } from "./theme.js";
 import { seedExampleResumeBindings } from "./exampleResumeBindings.js";
 import { userFiles } from "../storage/userWorkspace.js";
 import { serveWorkspaceFont } from "./assets.js";
@@ -69,6 +70,7 @@ export async function startWorkbench(repository: string, options: { port?: numbe
   const server = createServer(async (request,response) => {
     const url = new URL(request.url ?? "/", "http://127.0.0.1");
     const send = (status: number, body: string, type="text/html; charset=utf-8") => {
+      if (type.startsWith("text/html")) body = applyTheme(body);
       response.writeHead(status,{"content-type":type,"cache-control":"no-store","x-content-type-options":"nosniff","content-security-policy":"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"});response.end(body);
     };
     try {

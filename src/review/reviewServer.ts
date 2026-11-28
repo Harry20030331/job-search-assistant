@@ -1,3 +1,4 @@
+import { applyTheme } from "../workbench/theme.js";
 import { dataForTracker, filesInData } from "../storage/userWorkspace.js";
 import { loadCandidateProfile } from "../profile.js";
 import { startDemoInterviewPreparation } from "../interview/demoPreparation.js";
@@ -258,6 +259,7 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
     if (options.tasks?.mode === "demo" && contentType.startsWith("text/html")) {
       body = body.replace(/href="https:\/\/example\.invalid\/jobs\/([^"?#]+)"/g, 'href="/demo/jobs/$1"');
     }
+    if (contentType.startsWith("text/html")) body = applyTheme(body);
     sendResponse(response, status, body, contentType);
   };
   const workspaceRoot = options.workspaceRoot ?? dirname(dataForTracker(options.trackerPath));

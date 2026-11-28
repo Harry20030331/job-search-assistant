@@ -225,7 +225,8 @@ export class MemoryPilot {
       decisions: session.type === "screening" ? Object.fromEntries(session.jobIds.filter(jobId => run.decisions[jobId]?.sessionId === session.id).map(jobId => [jobId, run.decisions[jobId]!])) : {},
       receipts: Object.values(run.receipts).filter(value => session.jobIds.includes(value.jobId)),
       history: run.control ? { available: false, source: "No prior conversations are available in this control.", search: "No history search is available." }
-        : { available: true, source: "Use the explicit source lookup with core://session/turn.", search: "Search archived Core through the history endpoint." }
+        : { available: true, source: "Use the explicit source lookup with core://session/turn.", search: "Search archived Core through the history endpoint.",
+            ...(await this.memoryProvider.historyGuide?.(memoryDirectory(this.root)) ?? {}) }
     };
   }
   async context(token: string) { return this.locked(run => this.view(run, token)); }

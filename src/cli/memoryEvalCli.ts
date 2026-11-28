@@ -3,6 +3,7 @@ import { readdir } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { runEvaluation, judgeEvaluation, readJson, type EvaluationAdapter } from '../memoryStudy/evaluator.js';
 import { fileBridge } from '../memoryStudy/fileBridge.js';
+import { baselineAdapter, baselineStrategies, isBaselineStrategy } from '../memoryStudy/baselineProviders.js';
 import { loadStudyCase } from '../memoryStudy/caseLoader.js';
 
 const [command, ...args] = process.argv.slice(2);
@@ -22,7 +23,7 @@ try {
       try {const c = await loadStudyCase(path); cases.push({caseId:c.caseId,casePath:path,sessions:c.sessions.length,checkpoints:c.rubrics.length,caseFingerprint:c.fingerprint});}
       catch (error) {if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;}
     }
-    console.log(JSON.stringify({cases, builtInStrategies:['source-linked-preferences'], baselineStrategies:'raw-trace, core-interaction and session-summary-core require a teammate provider; never silently substituted'},null,2));
+    console.log(JSON.stringify({cases, builtInStrategies:['source-linked-preferences', ...baselineStrategies], note:'Baselines keep the initial documents unchanged; pass the same --strategy to resume. Other strategies need --adapter.'},null,2));
   } else if (['run','resume','judge'].includes(command!)) {
     const caseFlag = flags.get('--case');
     const casePath = caseFlag ? (/^[a-z]+$/.test(caseFlag) ? join(repo,'evaluation/cases',caseFlag) : resolve(caseFlag)) : undefined;
@@ -37,7 +38,10 @@ try {
     if (flags.has('--adapter')) {
       const module = await import(pathToFileURL(resolve(flags.get('--adapter')!)).href);
       adapter = await module.createAdapter({mailboxDirectory:join(root,'data','runtime','mailbox'),judgeModel:flags.get('--judge-model') ?? 'gpt-6.1-sol'});
-    } else adapter = fileBridge(join(root,'data','runtime','mailbox'), flags.get('--judge-model'));
+    } else {
+      const requested = flags.get('--strategy'), mailbox = join(root,'data','runtime','mailbox');
+      adapter = isBaselineStrategy(requested) ? baselineAdapter(requested, mailbox, flags.get('--judge-model')) : fileBridge(mailbox, flags.get('--judge-model'));
+    }
     if (command === 'judge') {
       if (!flags.has('--output')) throw new Error('new_judge_output_required');
       const report = await judgeEvaluation({root,output:flags.get('--output')!,adapter,timeoutMs,checkpoint:flags.get('--checkpoint'),validity:flags.has('--validity') ? await readJson(resolve(flags.get('--validity')!)) : undefined});

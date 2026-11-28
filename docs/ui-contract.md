@@ -61,7 +61,7 @@ Tracker and review mutations use atomic file replacement, restrictive file permi
 
 ## Verification and controlled UI changes
 
-`npm run ui:check` verifies the versioned SHA-256 baseline in `ui-contract-v81.json` for the Application renderer and styles, workflow controls, Status projection, shared navigation, Interview renderer and practice formatter. It is included in `npm run verify`. Existing view and interaction tests remain the behavioral checks. Data content, counts and timestamps are intentionally not frozen.
+`npm run ui:check` verifies the versioned SHA-256 baseline in `ui-contract-v82.json` for the Application renderer and styles, workflow controls, Status projection, shared navigation, Interview renderer and practice formatter. It is included in `npm run verify`. Existing view and interaction tests remain the behavioral checks. Data content, counts and timestamps are intentionally not frozen.
 
 A baseline failure is a signal to inspect the change, not a reason to regenerate hashes. Only explicit user direction to change layout/interaction can authorize a new UI version. For such a change: describe the requested difference, implement it narrowly, run tests, verify the real page, preserve the prior manifest, and record a reviewed successor baseline. Routine data requests never authorize changing this baseline.
 
@@ -342,3 +342,8 @@ V80 repairs the missing Resume tags exposed by the restored full example. The te
 ## Local fictional role details — 2026-11-05
 
 V81 maps the fictional example.invalid job links to selected-workspace local role pages in demo mode, including Status, Review and Interview links. The local endpoint requires a matching saved fictional URL and demo runner; unknown roles return 404. Canonical URLs and real-mode links are unchanged. Details show the saved listing and return to Status; viewing a listing does not prepare, approve or submit an application.
+
+
+## Orange workspace theme — 2026-11-28
+
+V82 adds `src/workbench/theme.ts`. Both local servers pass HTML responses through `applyTheme`, which moves every existing style block into `@layer legacy` and appends one unlayered theme, so the theme takes precedence without `!important` and the earlier layers stay in place. The theme uses warm neutrals, a muted grey for secondary text and one orange accent for the brand mark, current navigation item, selected tab, selected rows and primary buttons. Status rows gain a company initial avatar, per-stage colors through `data-stage`, counts inside every lifecycle tab and a Demo data badge when every company is fictional (the visible "(fictional)" suffix is then dropped; aria labels keep the full name). The job-update banner becomes a single status line, the overview numbers are hidden, and the sticky action bar is hidden while its primary action is disabled. Primary navigation still lists only Profile and Status. Historical v81 is unchanged.

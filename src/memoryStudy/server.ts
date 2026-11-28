@@ -89,7 +89,9 @@ export async function serveMemoryPilot(pilot: MemoryPilot, port = 0) {
         const source = url.searchParams.get("source") ?? undefined; const query = url.searchParams.get("query") ?? undefined;
         const found = source || query ? await pilot.history(token, { source, query }) : null;
         if (route === "/api/history") value = found;
-        else html = page("Conversation memory", header(view, base) + `<section><h2>Search archived conversations</h2><form method="get"><label>Exact phrase<input type="text" name="query" value="${escape(query)}"></label><button>Search</button></form><form method="get"><label>Source reference<input type="text" name="source" value="${escape(source)}" placeholder="core://S1/T2"></label><button>Read source</button></form><pre>${escape(found === null ? "Enter a query or source reference." : JSON.stringify(found, null, 2))}</pre></section>`);
+        else html = page("Conversation memory", header(view, base) + `<section><h2>Search archived conversations</h2><form method="get"><label>Exact phrase<input type="text" name="query" value="${escape(query)}"></label><button>Search</button></form><form method="get"><label>Source reference<input type="text" name="source" value="${escape(source)}" placeholder="core://S1/T2"></label><button>Read source</button></form><pre>${escape(found === null ? "Enter a query or source reference." : JSON.stringify(found, null, 2))}</pre></section>` +
+          `<section><h2>How this history works</h2><p>${escape(view.history.search)}</p><p>${escape(view.history.source)}</p></section>` +
+          ("sessionIndex" in view.history && view.history.sessionIndex?.length ? `<section><h2>Earlier sessions</h2>${view.history.sessionIndex.map(entry => `<article><h3>${escape(entry.sessionId)}</h3><p class="message">${escape(entry.summary)}</p><small>${escape(entry.source)}</small></article>`).join("")}</section>` : ""));
       } else if (request.method === "POST") {
         const raw = await body(request);
         if (route === "/api/action") value = await pilot.act(token, JSON.parse(raw));
