@@ -64,6 +64,8 @@ export function validateDraftFields(run: StudyRun, form: Form, fields: Record<st
   }
 }
 
+/** Added to every session review in this study, including reviews replayed over a recorded history. */
+export const studyReviewInstruction = " For this study, the initial factual profile is read-only. Edit only job-selection, application-answers or interview-preparation. Reusable scoped pointers may refer to new dialogue evidence; do not move new facts into profile.";
 /** Isolated research controller. Never accesses the product's selected user or ATS adapters. */
 export class MemoryPilot {
   readonly root: string;
@@ -379,7 +381,7 @@ export class MemoryPilot {
     });
     await this.memory.close(sessionId, async archive => {
       const proposal = review ?? await reviewer({ ...archive,
-        dreamingInstruction: archive.dreamingInstruction + " For this study, the initial factual profile is read-only. Edit only job-selection, application-answers or interview-preparation. Reusable scoped pointers may refer to new dialogue evidence; do not move new facts into profile." });
+        dreamingInstruction: archive.dreamingInstruction + studyReviewInstruction });
       const checked = z.object({ edits: z.array(z.object({ document: z.string() }).passthrough()) }).passthrough().parse(proposal);
       if (checked.edits.some(edit => edit.document === "profile")) throw new Error("initial_profile_is_read_only_for_this_case");
       return proposal;
