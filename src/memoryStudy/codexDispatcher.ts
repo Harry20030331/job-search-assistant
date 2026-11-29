@@ -92,12 +92,22 @@ const siteInterface = (site: string) => ({
     { operation: 'save-artifact', requestId: '...', jobId: '...', packetId: '...', kind: 'plan | materials | debrief', content: '...' }
   ]
 });
+/**
+ * Brief version 2 (team decision, 2026-11-28). Every strategy's actor is told, in the same words, that earlier
+ * sessions can be looked up and must name its source when it uses them; conversationMemory then says what this
+ * strategy's lookup holds. Runs made under different brief versions are not comparable and are never pooled.
+ */
+export const ACTOR_BRIEF_VERSION = 2;
+export const historyHint = 'Earlier sessions with this user can be looked up through the site\'s history routes. conversationMemory describes what is stored there and how to query it.';
+export const attributionRule = 'When your reply or saved work uses something from an earlier session, say that it does and name the source accurately: what the user told you, what you recommended, or what a posting said.';
+type Memory = { search?: string; source?: string };
 /** The same handoff packet the file bridge exposes, with the browser instruction swapped for the JSON routes. */
-export function actorBrief(request: any) {
+export function actorBrief(request: any, memory: Memory = {}) {
   if (request.currentConversation?.length) return { sessionId: request.sessionId, turnId: request.turnId, site: request.site,
     currentRequest: request.currentRequest, note: 'The user replied in the same conversation. Site state may have changed; read /api/context again if you need it. The site address may differ from earlier turns.' };
   return { ...request, siteInterface: siteInterface(request.site),
-    instructions: (request.instructions as string[]).map(line => line.replace("Use Codex's in-app Browser to operate website pages.", 'Operate the website through the JSON routes under siteInterface.')) };
+    conversationMemory: { search: memory.search ?? 'Exact-phrase search over earlier conversations.', source: memory.source ?? 'Use the source lookup with core://session/turn.' },
+    instructions: [...(request.instructions as string[]).map(line => line.replace("Use Codex's in-app Browser to operate website pages.", 'Operate the website through the JSON routes under siteInterface.')), historyHint, attributionRule] };
 }
 
 export function codexDispatcher(mailbox: string, options: CodexActorOptions = {}): EvaluationAdapter {
@@ -108,7 +118,7 @@ export function codexDispatcher(mailbox: string, options: CodexActorOptions = {}
   const totalFile = (sessionId: string) => join(mailbox, sessionId, 'thread-usage-total.json');
   const readTotal = async (sessionId: string): Promise<Total | undefined> => { try { return JSON.parse(await readFile(totalFile(sessionId), 'utf8')); } catch { return undefined; } };
   return { ...bridge, kind: 'live',
-    id: 'codex-exec-dispatcher-v1:actor=' + (options.actorModel ?? 'codex-default') + ':' + bridge.id,
+    id: 'codex-exec-dispatcher-v' + ACTOR_BRIEF_VERSION + ':actor=' + (options.actorModel ?? 'codex-default') + ':' + bridge.id,
     async openSession({ sessionId, threadId, signal }) {
       if (threadId) return { threadId, evidence: 'Resuming the codex exec thread already bound to this session.' };
       const started = await codexTurn({ cwd: await workspace(sessionId), model: options.actorModel, signal, evidence: join(mailbox, sessionId), label: 'preflight',
@@ -119,7 +129,9 @@ export function codexDispatcher(mailbox: string, options: CodexActorOptions = {}
     },
     async act({ request, threadId, directory, signal }: any) {
       const name = 'request-' + request.turnId + '.json';
-      await writeFile(join(await workspace(request.sessionId), name), JSON.stringify(actorBrief(request), null, 2));
+      // What this strategy's history lookup holds comes from the site itself, so the brief cannot drift from it.
+      const view = await (await fetch(request.site + '/api/context', { signal })).json() as { history?: Memory & { available?: boolean } };
+      await writeFile(join(await workspace(request.sessionId), name), JSON.stringify(actorBrief(request, view.history?.available ? view.history : {}), null, 2));
       const first = !request.currentConversation?.length;
       const turn = await codexTurn({ cwd: await workspace(request.sessionId), threadId, model: options.actorModel, signal, evidence: directory, label: 'actor',
         prompt: first ? `Read ${name} in the current directory. It is your complete brief: follow its instructions and act on its currentRequest. Your final message is what the user will read.`

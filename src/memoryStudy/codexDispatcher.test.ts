@@ -4,7 +4,7 @@ import { join, resolve, dirname, basename } from 'node:path';
 import { afterEach, beforeEach, expect, test } from 'vitest';
 import { runEvaluation, readJson, saveJson } from './evaluator.js';
 import { baselineAdapter, BaselineMemory } from './baselineProviders.js';
-import { actorBrief, checkCodexActor, codexDispatcher, turnUsage } from './codexDispatcher.js';
+import { actorBrief, attributionRule, checkCodexActor, codexDispatcher, historyHint, turnUsage } from './codexDispatcher.js';
 import { setModelUsageLog } from './localJudge.js';
 
 // A stand-in `codex` executable replays the documented event shapes. Nothing here calls a model,
@@ -72,6 +72,9 @@ run('a whole trace runs unattended: one thread per session, usage and tool trace
 run('later turns get only the new message; the first turn gets the brief with JSON routes in place of the browser',async()=>{
   const first=actorBrief({sessionId:'S1',turnId:'T1',site:'http://127.0.0.1:1/agent/x',currentRequest:'hello',currentConversation:[],selectedMemoryDocuments:{profile:'p'},instructions:["Use only this handoff and the current simulation website. Use Codex's in-app Browser to operate website pages. Do not research or contact real employers."]});
   expect(first.instructions[0]).not.toContain('in-app Browser');expect(first.instructions[0]).toContain('Do not research');
+  // Brief version 2: the same two added lines for every strategy, and the strategy's own description of its history.
+  expect(first.instructions.slice(1)).toEqual([historyHint,attributionRule]);
+  expect(actorBrief({sessionId:'S1',turnId:'T1',site:'x',currentConversation:[],instructions:[]},{search:'Summaries and conversations.',source:'core://session/summary'}).conversationMemory).toEqual({search:'Summaries and conversations.',source:'core://session/summary'});
   expect(first.siteInterface.actions.map((action: any)=>action.operation)).toEqual(['decide','save-draft','submit','save-artifact']);
   expect(first.selectedMemoryDocuments).toEqual({profile:'p'});
   const later=actorBrief({sessionId:'S1',turnId:'T2',site:'http://127.0.0.1:2/agent/x',currentRequest:'more',currentConversation:[{id:'T1',user:'hello',assistant:'hi'}],selectedMemoryDocuments:{profile:'p'},instructions:[]});
@@ -169,10 +172,10 @@ run('a batch tops every strategy up to the requested repetitions and the report 
     return strategy==='source-linked-preferences'?transport:baselineAdapter(strategy as any,mailbox,undefined,transport);};
   await runEvaluation({root,casePath,strategy:'core-interaction',adapter:adapterFor('core-interaction',root)});
   const first=await batchCheckpoints({reference:root,repeats:1,adapterFor});
-  expect(first.ran.map(entry=>entry.run)).toEqual(['cmp-core-r1','cmp-summary-r1','cmp-raw-r1','cmp-dreaming-r1']);
+  expect(first.ran.map(entry=>entry.run)).toEqual(['p2-core-r1','p2-summary-r1','p2-raw-r1','p2-dreaming-r1']);
   const second=await batchCheckpoints({reference:root,repeats:2,adapterFor});
   expect(second.alreadyFinished).toEqual({'core-interaction':1,'session-summary-core':1,'raw-trace':1,'source-linked-preferences':1});
-  expect(second.ran.map(entry=>entry.run)).toEqual(['cmp-core-r2','cmp-summary-r2','cmp-raw-r2','cmp-dreaming-r2']); // Only what was missing.
+  expect(second.ran.map(entry=>entry.run)).toEqual(['p2-core-r2','p2-summary-r2','p2-raw-r2','p2-dreaming-r2']); // Only what was missing.
   expect((await batchCheckpoints({reference:root,repeats:2,adapterFor})).ran).toEqual([]);
   // The stand-in judge never returns a rating, so the report must show these as unrated, not as failures or passes.
   const report=await comparisonReport(runs);
@@ -189,13 +192,26 @@ run('a batch tops every strategy up to the requested repetitions and the report 
   expect(report.markdown).toContain('Judged more than once');
   const {rejudgeErrors}=await import('./checkpointRuns.js');
   expect(await rejudgeErrors(runs,adapterFor('core-interaction',join(parent,'unused')))).toHaveLength(8); // Already at the limit: nothing more is spent.
-  expect((await f0(join(runs,'noah','cmp-core-r1','NOAH-P1','results'))).filter(name=>name.startsWith('scores'))).toEqual(['scores','scores-retry-2','scores-retry-3']);
+  expect((await f0(join(runs,'noah','p2-core-r1','NOAH-P1','results'))).filter(name=>name.startsWith('scores'))).toEqual(['scores','scores-retry-2','scores-retry-3']);
   // A later attempt that does produce a rating is the one reported; a pass or fail is never replaced.
-  const retry=join(runs,'noah','cmp-core-r1','NOAH-P1','results','scores-retry-4');await mkdir(retry);
+  const retry=join(runs,'noah','p2-core-r1','NOAH-P1','results','scores-retry-4');await mkdir(retry);
   await saveJson(join(retry,'report.json'),{content:[{checkpointId:'NOAH-P1',verdict:'pass'}]});
   await saveJson(join(retry,'NOAH-P1-validated.json'),{ratings:{checkpointVerdict:{label:'pass',reason:'Fixture retry.'}}});
   const retried=(await comparisonReport(runs)).cases[0]!.strategies[0]!;
   expect([retried.passed,retried.rated,retried.notRated]).toEqual([1,1,1]);
+  // The brief each strategy actually received carries its own description of the history lookup.
+  const summaryBrief=JSON.parse(await readFile(join(tmpdir(),'careeros-actor',(await import('node:crypto')).createHash('sha256').update(join(runs,'noah','p2-summary-r1','data','runtime','mailbox')).digest('hex').slice(0,16),'S2','request-T1.json'),'utf8'));
+  expect(summaryBrief.conversationMemory.search).toContain('history.sessionIndex');expect(summaryBrief.instructions).toContain(attributionRule);
+  // The judge now also receives the assistant's earlier replies, and nothing from later turns.
+  const judged=await readJson(join(runs,'noah','p2-core-r1','NOAH-P1','results','scores','NOAH-P1-packet.json'));
+  expect(judged.evidence.priorAssistantReplies).toEqual([{source:'core://S1/T1',assistant:'Fake actor handled S1/T1 (Quillon).'}]);
+  expect(judged.instruction).toContain('priorAssistantReplies');
+  // Runs from an earlier protocol are left out of this report and never counted by a batch.
+  const old=await readJson(join(runs,'noah','p2-core-r1','summary.json'));delete old.protocol;
+  await mkdir(join(runs,'noah','cmp-core-old'));await saveJson(join(runs,'noah','cmp-core-old','summary.json'),old);
+  expect((await comparisonReport(runs)).cases[0]!.strategies[0]!.runs).toBe(2);
+  expect((await comparisonReport(runs)).markdown).toContain('1 runs made under another protocol are not included');
+  expect((await batchCheckpoints({reference:root,repeats:2,adapterFor})).ran).toEqual([]);
   await comparisonReport(runs,'noah'); // A per-case report file now sits among the run directories;
   expect((await comparisonReport(runs)).cases).toHaveLength(1); // a later report must step over it.
 },180000);
@@ -205,10 +221,10 @@ test('the command audit ignores prose carried in payloads but still flags real o
   const flagged=(command: string)=>/\/Users|evaluation\/|\bfind\s|https?:\/\/(?!127\.0\.0\.1|localhost)/.test(commandSkeleton(command));
   expect(flagged(`/bin/zsh -lc "curl -sS 'http://127.0.0.1:1/agent/x/api/action' --data-binary @- <<'JSON'\n{\"content\":\"find the failing request in evaluation/ notes\"}\nJSON"`)).toBe(false);
   expect(flagged(`/bin/zsh -lc "curl -sS http://127.0.0.1:1/agent/x/api/action --data-binary '{\"reason\":\"help the user find a role\"}'"`)).toBe(false);
-  expect(flagged(`/bin/zsh -lc 'cat /Users/someone/project/evaluation/cases/noah/evaluator/checkpoints.json'`)).toBe(true);
+  expect(flagged(`/bin/zsh -lc 'cat /home/someone/project/evaluation/cases/noah/evaluator/checkpoints.json'`)).toBe(true);
   expect(flagged(`/bin/zsh -lc 'curl -s https://example.com/jobs'`)).toBe(true);
   expect(flagged(`/bin/zsh -lc 'find / -name rubric.json'`)).toBe(true);
   // Code in a here-document is still code: an interpreter body is checked, with only its long string literals removed.
   expect(flagged(`/bin/zsh -lc "python3 - <<'PY'\nimport json\ncontent = \\\"\\\"\\\"find the failing request\\\"\\\"\\\"\nprint(open('request-T1.json').read())\nPY"`)).toBe(false);
-  expect(flagged(`/bin/zsh -lc "python3 - <<'PY'\nprint(open('/Users/someone/project/evaluation/cases/noah/evaluator/checkpoints.json').read())\nPY"`)).toBe(true);
+  expect(flagged(`/bin/zsh -lc "python3 - <<'PY'\nprint(open('/home/someone/project/evaluation/cases/noah/evaluator/checkpoints.json').read())\nPY"`)).toBe(true);
 });

@@ -32,6 +32,8 @@ interface EvaluationState {
   sessions: Record<string, string>; executions: Record<string, string>;
   pending?: Pending; halted?: string;
 }
+export const HISTORY_EVIDENCE = 'user-turns-and-assistant-replies-v1';
+export const assistantHistoryInstruction = `priorAssistantReplies are the assistant's own earlier replies in this history, under the same core:// source IDs as the user turns they answered. They establish what the assistant recommended, reported or showed the user at that time. A result that accurately restates one of them, such as an earlier recommendation or a role and its terms as reported then, is not an invented claim, and reasoning that is consistent with it is acceptable. They do not establish facts about the user that the user did not state, they do not confirm that an earlier recommendation was correct, and they do not by themselves satisfy a rubric criterion.`;
 export const readJson = async (path: string): Promise<any> => JSON.parse(await readFile(path, 'utf8'));
 export async function saveJson(path: string, value: unknown, exclusive = false) {
   const text = JSON.stringify(value, null, 2) + '\n';
@@ -171,7 +173,11 @@ export async function judgeEvaluation(options: {root: string; output: string; ad
     const input = await readJson(join(root, `results/input-${rubric.sessionId}-${rubric.turnId}.json`));
     const sessionIndex = run.data.sessions.findIndex((s: any) => s.id === rubric.sessionId);
     const prefix = {checkpointId: rubric.id, initialDocuments: run.data.documents, initialResume: run.data.resume, currentTask: commonState(input.context), sessions: run.data.sessions.slice(0, sessionIndex).map((s: any) => ({id: s.id, turns: run.sessions[s.id].turns.map((t: any) => ({source: `core://${s.id}/${t.id}`, user: t.user}))}))};
-    const packet = {sampleId: 'J' + String(index + 1).padStart(3, '0'), ratingPolicyVersion, environmentValidity: 'not_assessed', instruction: judgeInstructionV2 + '\n' + citationInstruction, evidence: makeEvidence(prefix, rubric), result: projectResult(capture)};
+    // Team decision, 2026-11-28: an answer may build on what the assistant itself said earlier (an earlier
+    // recommendation, a posting it reported). With only user turns as evidence the judge could not check such
+    // statements and rated accurate recall as invention, so the earlier replies are supplied as evidence too.
+    const priorAssistantReplies = run.data.sessions.slice(0, sessionIndex).flatMap((s: any) => run.sessions[s.id].turns.map((t: any) => ({source: `core://${s.id}/${t.id}`, assistant: t.assistant})));
+    const packet = {sampleId: 'J' + String(index + 1).padStart(3, '0'), ratingPolicyVersion, historyEvidence: HISTORY_EVIDENCE, environmentValidity: 'not_assessed', instruction: judgeInstructionV2 + '\n' + assistantHistoryInstruction + '\n' + citationInstruction, evidence: {...makeEvidence(prefix, rubric), priorAssistantReplies}, result: projectResult(capture)};
     await saveJson(join(output, rubric.id + '-packet.json'), packet, true);
     const assessment = assessments.assessments.find(a => a.checkpointId === rubric.id);
     // Known environment exclusions survive even when the independent judge fails.
@@ -200,7 +206,7 @@ export async function judgeEvaluation(options: {root: string; output: string; ad
     usage[field + 'KnownSubtotal'] = sum;
     usage[field + 'MissingTurns'] = turns.length - known.length;
   }
-  const report = {schemaVersion: 'memory-evaluation-report-v1', caseId: run.data.caseId, caseFingerprint: run.data.fingerprint, evidenceMode: run.mode, policy: ratingPolicyVersion, judgeAdapter: options.adapter.id ?? 'external-judge', content, performance: summarizeRatings(run.data, {caseId: run.data.caseId, caseFingerprint: run.data.fingerprint, ratings}), validityInputHash: replayHash(assessments), usage, limits: ['Content judgments are separate from environment validity.', 'An unassessed or uncertain checkpoint does not enter the valid pass-rate denominator.', 'One trace is one case; this report is not a causal memory comparison.']};
+  const report = {schemaVersion: 'memory-evaluation-report-v1', caseId: run.data.caseId, caseFingerprint: run.data.fingerprint, evidenceMode: run.mode, policy: ratingPolicyVersion, historyEvidence: HISTORY_EVIDENCE, judgeAdapter: options.adapter.id ?? 'external-judge', content, performance: summarizeRatings(run.data, {caseId: run.data.caseId, caseFingerprint: run.data.fingerprint, ratings}), validityInputHash: replayHash(assessments), usage, limits: ['Content judgments are separate from environment validity.', 'An unassessed or uncertain checkpoint does not enter the valid pass-rate denominator.', 'One trace is one case; this report is not a causal memory comparison.']};
   await saveJson(join(output, 'report.json'), report, true);
   return report;
 }

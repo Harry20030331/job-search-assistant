@@ -4,7 +4,8 @@ import { z } from 'zod';
 import { atomicWrite } from '../memory/memoryDocuments.js';
 import { SourceLinkedSessionMemory } from '../memory/sessionMemory.js';
 import { BaselineMemory, baselineMemoryProvider, isBaselineStrategy } from './baselineProviders.js';
-import { judgeEvaluation, readJson, runEvaluation, saveJson, type EvaluationAdapter } from './evaluator.js';
+import { HISTORY_EVIDENCE, judgeEvaluation, readJson, runEvaluation, saveJson, type EvaluationAdapter } from './evaluator.js';
+import { ACTOR_BRIEF_VERSION } from './codexDispatcher.js';
 import { memoryDirectory, runtimeFile } from './layout.js';
 import { setModelUsageLog } from './localJudge.js';
 import { referenceMemoryProvider } from './memoryProvider.js';
@@ -18,6 +19,11 @@ import { STRATEGY_ORDER, STRATEGY_SHORT } from './comparisonReport.js';
  * restored to the state it had when that session opened, and only the checkpoint's first message is run.
  * Every strategy therefore sees the same earlier conversation word for word; only its memory differs.
  */
+/**
+ * What a comparison was run under. Protocol 1 (absent from older summaries): original brief, judge sees user turns only.
+ * Protocol 2: brief names the history lookup and requires source attribution; judge also sees earlier assistant replies.
+ */
+export const PROTOCOL = { version: 2, actorBrief: ACTOR_BRIEF_VERSION, judgeHistoryEvidence: HISTORY_EVIDENCE };
 const MEMORY_FILES = ['memory.json', 'profile.md', 'job-selection.md', 'application-answers.md', 'interview-preparation.md'];
 const providerFor = (strategy: string) => isBaselineStrategy(strategy) ? baselineMemoryProvider(strategy)
   : strategy === referenceMemoryProvider.strategy ? referenceMemoryProvider : (() => { throw new Error('memory_strategy_not_implemented:' + strategy); })();
@@ -119,7 +125,7 @@ export async function runCheckpoints(options: { reference: string; strategy: str
     rows.push({ ...row, root: seed.root });
   }
   setModelUsageLog(undefined);
-  const summary = { schemaVersion: 'memory-checkpoint-comparison-v1', caseId: seeded.caseId, strategy: seeded.strategy, reference: resolve(options.reference), rows, skippedCheckpoints: seeded.skipped,
+  const summary = { schemaVersion: 'memory-checkpoint-comparison-v1', protocol: PROTOCOL, caseId: seeded.caseId, strategy: seeded.strategy, reference: resolve(options.reference), rows, skippedCheckpoints: seeded.skipped,
     notes: ['contentVerdict is the judge label for the first result; environment validity is not assessed here.', 'firstTurnUsage counts the actor only. Memory upkeep for the shared history is in memory-build-usage.jsonl.'] };
   await saveJson(join(resolve(options.output), 'summary.json'), summary, true);
   return summary;
@@ -136,13 +142,13 @@ export async function batchCheckpoints(options: { reference: string; repeats: nu
   for (const name of taken) {
     let summary: any;
     try { summary = await readJson(join(parent, name, 'summary.json')); } catch { continue; }
-    if (summary?.schemaVersion === 'memory-checkpoint-comparison-v1' && resolve(summary.reference) === reference && !summary.rows.some((row: any) => row.error) && summary.strategy in finished) finished[summary.strategy]!++;
+    if (summary?.schemaVersion === 'memory-checkpoint-comparison-v1' && (summary.protocol?.version ?? 1) === PROTOCOL.version && resolve(summary.reference) === reference && !summary.rows.some((row: any) => row.error) && summary.strategy in finished) finished[summary.strategy]!++;
   }
   const started = [];
   for (let round = 1; round <= options.repeats; round++) for (const strategy of STRATEGY_ORDER) {
     if (finished[strategy]! >= round) continue;
     let index = 1, name: string;
-    do { name = `cmp-${STRATEGY_SHORT[strategy]}-r${index++}`; } while (taken.has(name));
+    do { name = `p${PROTOCOL.version}-${STRATEGY_SHORT[strategy]}-r${index++}`; } while (taken.has(name));
     taken.add(name);
     const output = join(parent, name);
     options.progress?.({ starting: name, strategy, round });

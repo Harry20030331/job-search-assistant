@@ -232,7 +232,7 @@ export class BaselineMemory {
     if (this.strategy !== 'session-summary-core') return undefined;
     return {
       source: 'Read core://session/summary for a session summary, or core://session/turn for the original exchange.',
-      search: 'Exact-phrase search over session summaries and archived conversations.',
+      search: 'Exact-phrase search over session summaries and archived conversations. One summary per earlier session is listed in /api/context under history.sessionIndex.',
       sessionIndex: (await this.inspect()).sessions.filter(session => session.closed && session.summary)
         .map(session => ({ sessionId: session.id, source: sourceFor(session.id, SUMMARY), summary: session.summary! })) };
   }

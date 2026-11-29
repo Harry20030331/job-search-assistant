@@ -13,7 +13,7 @@ import { loadStudyCase } from '../memoryStudy/caseLoader.js';
 const [command, ...args] = process.argv.slice(2);
 const flags = new Map<string,string>();
 try {
-  const allowed = ['--case','--root','--run-id','--strategy','--adapter','--output','--validity','--checkpoint','--timeout-ms','--judge-model','--judge-output','--actor','--actor-model','--reference','--repeats'];
+  const allowed = ['--case','--root','--run-id','--strategy','--adapter','--output','--validity','--checkpoint','--timeout-ms','--judge-model','--judge-output','--actor','--actor-model','--reference','--repeats','--protocol'];
   for (let i=0; i<args.length; i+=2) {
     if (!allowed.includes(args[i]!) || !args[i+1] || flags.has(args[i]!)) throw new Error('invalid_evaluator_arguments');
     flags.set(args[i]!,args[i+1]!);
@@ -37,7 +37,7 @@ try {
     console.log(JSON.stringify(await rejudgeErrors(join(repo,'evaluation','runs'), fileBridge(join(repo,'evaluation','runs','_judge-mailbox'), flags.get('--judge-model'))),null,2));
   } else if (command === 'report') {
     // Tabulates finished checkpoint comparisons; runs nothing and calls no model.
-    const report = await comparisonReport(join(repo,'evaluation','runs'), flags.get('--case'));
+    const report = await comparisonReport(join(repo,'evaluation','runs'), flags.get('--case'), Number(flags.get('--protocol') ?? 2));
     console.log(report.markdown);
     console.error('written to ' + report.path);
   } else if (['run','resume','judge','checkpoints','batch'].includes(command!)) {
@@ -99,5 +99,5 @@ try {
       }
     }
     }
-  } else throw new Error('usage: memory:eval list | actor-check [--actor-model <id>] | checkpoints --reference <finished-run-dir> --strategy <id> --run-id <new-id> [--actor codex] [--checkpoint <id>] | batch --reference <finished-run-dir> [--repeats 3] [--actor codex] | rejudge | report [--case <id>] | run --case <id> --strategy <id> --root <new-dir> [--actor bridge|codex] [--actor-model <id>] [--adapter module] | resume --root <dir> [--adapter module] | judge --root <dir> --output <new-dir> [--adapter module] [--validity file]');
+  } else throw new Error('usage: memory:eval list | actor-check [--actor-model <id>] | checkpoints --reference <finished-run-dir> --strategy <id> --run-id <new-id> [--actor codex] [--checkpoint <id>] | batch --reference <finished-run-dir> [--repeats 3] [--actor codex] | rejudge | report [--case <id>] [--protocol 1|2] | run --case <id> --strategy <id> --root <new-dir> [--actor bridge|codex] [--actor-model <id>] [--adapter module] | resume --root <dir> [--adapter module] | judge --root <dir> --output <new-dir> [--adapter module] [--validity file]');
 } catch (error) {console.error(error instanceof Error ? error.message : String(error)); process.exitCode=1;}

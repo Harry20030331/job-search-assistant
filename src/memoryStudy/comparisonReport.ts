@@ -38,14 +38,17 @@ type Row = { checkpointId: string; verdict: string; category?: string; reason?: 
   outputTokens: number | null; inputTokens: number | null; commands: number; historyCommands: number; judgeAttempts: number };
 type Run = { run: string; strategy: string; rows: Row[]; buildCalls: number; buildOutputTokens: number; buildInputTokens: number };
 
-export async function caseComparison(caseDirectory: string) {
+export async function caseComparison(caseDirectory: string, protocol: number) {
   const directory = resolve(caseDirectory);
+  let otherProtocols = 0;
   const runs: Run[] = [];
   const audit = { commands: 0, flagged: [] as { run: string; command: string }[] };
   const references = new Set<string>();
   for (const name of (await readdir(directory)).sort()) {
     const summary = await optional(() => readJson(join(directory, name, 'summary.json')));
     if (summary?.schemaVersion !== 'memory-checkpoint-comparison-v1') continue;
+    // Runs made under another protocol answered a different brief or were judged on different evidence.
+    if ((summary.protocol?.version ?? 1) !== protocol) { otherProtocols++; continue; }
     references.add(basename(summary.reference));
     const rows: Row[] = [];
     for (const row of summary.rows as any[]) {
@@ -96,7 +99,7 @@ export async function caseComparison(caseDirectory: string) {
     .sort((a, b) => a.checkpointId.localeCompare(b.checkpointId) || STRATEGY_ORDER.indexOf(a.strategy) - STRATEGY_ORDER.indexOf(b.strategy));
   const categories = Object.fromEntries(checkpoints.map(id => [id, runs.flatMap(run => run.rows).find(row => row.checkpointId === id)?.category ?? '']));
   const rejudged = runs.flatMap(run => run.rows.filter(row => row.judgeAttempts > 1).map(row => ({ run: run.run, checkpointId: row.checkpointId, attempts: row.judgeAttempts, verdict: row.verdict })));
-  return { caseId: basename(directory), references: [...references], checkpoints, categories, strategies, failures, audit, rejudged, runs: runs.map(run => ({ run: run.run, strategy: run.strategy })) };
+  return { caseId: basename(directory), protocol, otherProtocols, references: [...references], checkpoints, categories, strategies, failures, audit, rejudged, runs: runs.map(run => ({ run: run.run, strategy: run.strategy })) };
 }
 type CaseComparison = Awaited<ReturnType<typeof caseComparison>>;
 
@@ -125,11 +128,11 @@ function caseMarkdown(report: CaseComparison) {
 }
 
 /** One section per case, plus a table across cases when there is more than one. */
-export async function comparisonReport(runsDirectory: string, only?: string) {
+export async function comparisonReport(runsDirectory: string, only?: string, protocol = 2) {
   const directory = resolve(runsDirectory);
   const cases: CaseComparison[] = [];
   for (const name of (await readdir(directory, { withFileTypes: true })).filter(entry => entry.isDirectory() && !entry.name.startsWith('_') && (!only || entry.name === only)).map(entry => entry.name).sort()) {
-    const report = await caseComparison(join(directory, name));
+    const report = await caseComparison(join(directory, name), protocol);
     if (report.strategies.length) cases.push(report);
   }
   if (!cases.length) throw new Error('no_finished_checkpoint_comparison_found');
@@ -142,7 +145,10 @@ export async function comparisonReport(runsDirectory: string, only?: string) {
       meanBuildOutputTokensPerRun: mean(entries.flatMap(entry => entry.meanBuildOutputTokensPerRun === null ? [] : [entry.meanBuildOutputTokensPerRun])) };
   });
   const names = strategies.map(strategy => STRATEGY_SHORT[strategy] ?? strategy);
-  const markdown = ['# Memory strategy comparison at checkpoints', '',
+  const set = protocol === 1 ? 'Protocol 1: original actor brief; the judge saw earlier user turns only.'
+    : 'Protocol 2: the actor brief names the history lookup and requires naming the source of reused information; the judge also sees earlier assistant replies.';
+  const excluded = cases.reduce((sum, report) => sum + report.otherProtocols, 0);
+  const markdown = ['# Memory strategy comparison at checkpoints', '', set + (excluded ? ` ${excluded} runs made under another protocol are not included.` : ''), '',
     'Each strategy receives the same recorded earlier sessions and answers only the first message of each checkpoint session. A pass is the judge\'s label for that first result.', '',
     ...(cases.length > 1 ? ['## Across cases', '', `| | ${names.join(' | ')} |`, `|${[' --- ', ...names.map(() => ' --- ')].join('|')}|`,
       ...cases.map(report => `| ${report.caseId} | ${strategies.map(strategy => { const entry = report.strategies.find(value => value.strategy === strategy); return entry ? entry.passed + '/' + entry.rated : 'not run'; }).join(' | ')} |`),
@@ -155,8 +161,9 @@ export async function comparisonReport(runsDirectory: string, only?: string) {
     '- Passes are judge labels on content. Environment validity has not been reviewed, so these are not yet formal pass rates.',
     '- Token counts are the `input_tokens` and `output_tokens` that `codex exec` reports for the checkpoint turn, with the setup turn subtracted. Most input tokens are cache hits.',
     '- Upkeep is the model output spent turning the shared history into each strategy\'s memory (session reviews or summaries). It is paid once per history, not per checkpoint.',
-    '- The actor works the simulated site through its JSON routes, not a browser, and follow-up continuity is not reviewed by a person.', ''].join('\n');
-  const path = join(directory, only ? only : '.', 'comparison-report.md');
+    '- The actor works the simulated site through its JSON routes, not a browser, and follow-up continuity is not reviewed by a person.',
+    '- The shared history was recorded under the original actor brief in every protocol.', ''].join('\n');
+  const path = join(directory, only ? only : '.', protocol === 2 ? 'comparison-report.md' : `comparison-report-protocol-${protocol}.md`);
   await atomicWrite(path, markdown);
   return { path, markdown, cases, overall };
 }
