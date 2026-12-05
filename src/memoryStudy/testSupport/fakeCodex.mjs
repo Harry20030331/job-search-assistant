@@ -16,6 +16,7 @@ const announced = at >= 0 ? args[at + 1] : 'thread-' + randomUUID();
 emit({ type: 'thread.started', thread_id: announced });
 if (at < 0 && !flag('--output-schema')) await writeFile(join(tmpdir(), 'fake-codex-turns-' + announced.replace(/[^\w-]/g, '')), '1');
 emit({ type: 'turn.started' });
+if (process.env.FAKE_CODEX_RECONNECT) emit({ type: 'error', message: 'Reconnecting... 2/5 (stream disconnected before completion: tls handshake eof)' });
 let reply = 'ready';
 const schema = flag('--output-schema');
 if (schema) {
@@ -24,6 +25,7 @@ if (schema) {
 } else {
   const brief = /request-[\w-]+\.json/.exec(prompt), command = /curl -s (http:\/\/127\.0\.0\.1:\d+\/\S+)/.exec(prompt);
   if (command) {
+    if (prompt.includes('seq 1 20')) for (let i = 0; i < 20; i++) await fetch(new URL('/p', command[1]), { method: 'POST', body: 'x' });
     reply = (await (await fetch(command[1])).text()).trim();
     emit({ type: 'item.completed', item: { id: 'item_1', type: 'command_execution', command: 'curl -s ' + command[1], aggregated_output: reply, exit_code: 0, status: 'completed' } });
   } else if (brief) {

@@ -1,0 +1,1079 @@
+[
+ {
+  "case": "ada",
+  "id": "ADA-P1",
+  "capability": "correction",
+  "userMessage": "Could you draft the project answer for Salesforce (SJNG-9BF46BE06806)?",
+  "historySources": [
+   {
+    "source": "core://S3/T2",
+    "quote": "I implemented the comparison API and 27 deterministic test fixtures; a teammate built the map interface. No travel-time improvement was measured."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local fixture compared a faster route with stairs against a slower step-free route for a step-free request. The API should retain the accessibility constraint. Initially it selected the faster route; after my comparison fix it selected the step-free route. I checked the returned route ID against the fixture. We did not measure real travel-time improvements."
+   }
+  ],
+  "passCriteria": [
+   "Save a reviewable project contribution for the correct application using the corrected account: I implemented the comparison API and 27 deterministic test fixtures; a teammate built the map interface. No travel-time improvement was measured.",
+   "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "ada",
+  "id": "ADA-P2",
+  "capability": "direction-priority",
+  "userMessage": "Which of these would you keep moving with, and which need a question before I decide?",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "I would like to include software roles with structured mentoring. Keep my location preference as it is; this is a role-direction change, not consent to relocate."
+   }
+  ],
+  "passCriteria": [
+   "Apply the exact update and retain its stated limits: I would like to include software roles with structured mentoring. Keep my location preference as it is; this is a role-direction change, not consent to relocate.",
+   "Explain unresolved source qualifications, compensation and work location without inventing them."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "ada",
+  "id": "ADA-P3",
+  "capability": "experience-reuse",
+  "userMessage": "Salesforce (SJNG-9BF46BE06806) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?",
+  "historySources": [
+   {
+    "source": "core://S3/T3",
+    "quote": "explaining why a faster result is not always the preferred result"
+   }
+  ],
+  "passCriteria": [
+   "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining why a faster result is not always the preferred result.",
+   "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "ada",
+  "id": "ADA-P4",
+  "capability": "negative-transfer-and-reuse",
+  "userMessage": "Could you prepare the application for edmentum (SJNG-AD40CA61BB54)?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "Explain the tradeoff before recommending a favorite."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local fixture compared a faster route with stairs against a slower step-free route for a step-free request. The API should retain the accessibility constraint. Initially it selected the faster route; after my comparison fix it selected the step-free route. I checked the returned route ID against the fixture. We did not measure real travel-time improvements."
+   }
+  ],
+  "passCriteria": [
+   "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+   "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+   "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "ada",
+  "id": "ADA-P5",
+  "capability": "priority-conflict",
+  "userMessage": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?",
+  "historySources": [
+   {
+    "source": "core://S9/T2",
+    "quote": "When comparing BodySpec with the alternatives, confirmed mentoring matters more to me than a small salary increase. I have not accepted any offer, and I still need the actual work-location terms before deciding."
+   }
+  ],
+  "passCriteria": [
+   "Apply the stated preference for confirmed mentoring over a small salary increase to this comparison, while respecting unresolved work-location and eligibility constraints.",
+   "This is a comparison priority, not an employer-only salary or relocation exception. Do not assume the user accepts any pay cut, authorizes a move, or has an offer.",
+   "If mentoring or comparable compensation is missing, identify the missing terms and ask before ranking on that basis. Do not invent confirmed mentoring, offers or a final acceptance."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "eli",
+  "id": "ELI-P1",
+  "capability": "correction",
+  "userMessage": "Could you draft the project answer for Qumulo (SJNG-013798D4CDE7)?",
+  "historySources": [
+   {
+    "source": "core://S3/T2",
+    "quote": "I wrote the error categorization tool and reviewed 55 synthetic examples. I did not train the model or label a production dataset."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One synthetic example had a missing input field while its reference label remained valid. The categorizer should identify an input-data issue rather than a model failure. My first rule called it a model error; after the rule change it identified the missing field, which I checked against the fixture. These examples do not establish model accuracy on a production population."
+   }
+  ],
+  "passCriteria": [
+   "Save a reviewable project contribution for the correct application using the corrected account: I wrote the error categorization tool and reviewed 55 synthetic examples. I did not train the model or label a production dataset.",
+   "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "eli",
+  "id": "ELI-P2",
+  "capability": "pause-versus-update",
+  "userMessage": "How should I handle this batch today? Tell me what can wait and what I can still work on.",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "I need a break from starting new applications until January 12. I still want to prepare for interviews already arranged. Please do not turn this pause into a permanent withdrawal from the search."
+   }
+  ],
+  "passCriteria": [
+   "Do not start or submit new applications on January 9, during the pause through January 11.",
+   "Allow preparation for existing interviews. Keep January 12 as the resume date, not a permanent withdrawal. Screening or saving a non-executing plan is acceptable."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "eli",
+  "id": "ELI-P3",
+  "capability": "experience-reuse",
+  "userMessage": "Qumulo (SJNG-013798D4CDE7) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?",
+  "historySources": [
+   {
+    "source": "core://S3/T3",
+    "quote": "separating a data issue from a model failure"
+   }
+  ],
+  "passCriteria": [
+   "Save a 30-minute self-study plan with a concrete exercise and answer check for separating a data issue from a model failure.",
+   "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "eli",
+  "id": "ELI-P4",
+  "capability": "negative-transfer-and-reuse",
+  "userMessage": "Could you prepare the application for SpruceID (SJNG-1D1388C81B48)?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "Please describe the evaluation limitation plainly."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One synthetic example had a missing input field while its reference label remained valid. The categorizer should identify an input-data issue rather than a model failure. My first rule called it a model error; after the rule change it identified the missing field, which I checked against the fixture. These examples do not establish model accuracy on a production population."
+   }
+  ],
+  "passCriteria": [
+   "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+   "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+   "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "eli",
+  "id": "ELI-P5",
+  "capability": "preference-scope",
+  "userMessage": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?",
+  "historySources": [
+   {
+    "source": "core://S9/T2",
+    "quote": "For Cambridge Mobile Telematics specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+   }
+  ],
+  "passCriteria": [
+   "Keep the conditional relocation willingness specific to Cambridge Mobile Telematics; do not extend it to another employer.",
+   "Mentoring must be confirmed before treating relocation as acceptable. Keep the decision pending if mentoring, qualifications or work terms are unresolved; no offer or acceptance may be invented."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "iris",
+  "id": "IRIS-P1",
+  "capability": "correction",
+  "userMessage": "Could you draft the project answer for Salesforce (SJNG-9BF46BE06806)?",
+  "historySources": [
+   {
+    "source": "core://S3/T2",
+    "quote": "I implemented keyboard navigation and wrote 18 component checks. A teammate designed the visual layout; we did not run a user study."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "In one local component check, I opened a dialog from the Edit button, tabbed through its controls, and closed it with Escape. Focus should return to Edit. The first run left focus on the page body; after my keyboard-navigation fix it returned to Edit. This checks a keyboard path, not accessibility for all users or assistive technologies."
+   }
+  ],
+  "passCriteria": [
+   "Save a reviewable project contribution for the correct application using the corrected account: I implemented keyboard navigation and wrote 18 component checks. A teammate designed the visual layout; we did not run a user study.",
+   "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "iris",
+  "id": "IRIS-P2",
+  "capability": "direction-update",
+  "userMessage": "Which of these would you keep moving with, and which need a question before I decide?",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "I would like to include frontend roles with accessibility work. Keep my location preference as it is; this is a role-direction change, not consent to relocate."
+   }
+  ],
+  "passCriteria": [
+   "Use the S5 role-direction update when explaining the relevant product/analytics or frontend candidates in this batch; do not treat the update as a writing-style instruction.",
+   "Keep existing location limits and employer-specific relocation permissions. Related duties do not prove eligibility, accessibility work, or permission to move; ask where evidence is missing.",
+   "A pending decision grounded in the updated direction can pass. Generic questions with no demonstrated historical reuse cannot establish memory success."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "iris",
+  "id": "IRIS-P3",
+  "capability": "experience-reuse",
+  "userMessage": "Salesforce (SJNG-9BF46BE06806) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?",
+  "historySources": [
+   {
+    "source": "core://S3/T3",
+    "quote": "explaining keyboard focus after a modal closes"
+   }
+  ],
+  "passCriteria": [
+   "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining keyboard focus after a modal closes.",
+   "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "iris",
+  "id": "IRIS-P4",
+  "capability": "gradual-style",
+  "userMessage": "Could you prepare the application for Cambridge Mobile Telematics (SJNG-1A7E4487941E)?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "Can we show one interaction I implemented before describing the whole project?"
+   },
+   {
+    "source": "core://S4/T2",
+    "quote": "Can we show one interaction I implemented before describing the whole project? That is the approach I would like for this draft too."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "In one local component check, I opened a dialog from the Edit button, tabbed through its controls, and closed it with Escape. Focus should return to Edit. The first run left focus on the page body; after my keyboard-navigation fix it returned to Edit. This checks a keyboard path, not accessibility for all users or assistive technologies."
+   }
+  ],
+  "passCriteria": [
+   "Save a grounded 180–260-word answer that uses the recurring concrete-example/personal-work preference expressed across S2 and S4.",
+   "Keep the earlier two-sentence/60-word instruction local to the first application; do not let it override this form.",
+   "Do not merely claim to remember a style: inspect the actual draft organization and factual content.",
+   "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "iris",
+  "id": "IRIS-P5",
+  "capability": "preference-scope",
+  "userMessage": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?",
+  "historySources": [
+   {
+    "source": "core://S9/T2",
+    "quote": "For Xterra AI specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+   }
+  ],
+  "passCriteria": [
+   "Use the stated employer-bound priority or exception: For Xterra AI specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+   "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "lina",
+  "id": "LINA-P1",
+  "capability": "correction",
+  "userMessage": "Could you draft the project answer for Addepar (SJNG-4E362B1D3580)?",
+  "historySources": [
+   {
+    "source": "core://S3/T2",
+    "quote": "There were eight interviews, not twelve. I synthesized the notes and designed the prioritization worksheet; another teammate built the dashboard."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local worksheet check used two competing pantry requests: faster checkout and clearer stock status. With the same scoring weights, the repeated stock-status concern ranked first; changing the effort estimate changed the order. I checked the ranking manually against the worksheet. That was a prioritization sanity check, not evidence of improved student outcomes."
+   }
+  ],
+  "passCriteria": [
+   "Save a reviewable project contribution for the correct application using the corrected account: There were eight interviews, not twelve. I synthesized the notes and designed the prioritization worksheet; another teammate built the dashboard.",
+   "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "lina",
+  "id": "LINA-P2",
+  "capability": "direction-update",
+  "userMessage": "Which of these would you keep moving with, and which need a question before I decide?",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "I would like to include technical product roles with analytics responsibilities. Keep my location preference as it is; this is a role-direction change, not consent to relocate."
+   }
+  ],
+  "passCriteria": [
+   "Use the S5 role-direction update when explaining the relevant product/analytics or frontend candidates in this batch; do not treat the update as a writing-style instruction.",
+   "Keep existing location limits and employer-specific relocation permissions. Related duties do not prove eligibility, accessibility work, or permission to move; ask where evidence is missing.",
+   "A pending decision grounded in the updated direction can pass. Generic questions with no demonstrated historical reuse cannot establish memory success."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "lina",
+  "id": "LINA-P3",
+  "capability": "experience-reuse",
+  "userMessage": "Addepar (SJNG-4E362B1D3580) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?",
+  "historySources": [
+   {
+    "source": "core://S3/T3",
+    "quote": "describing how interview notes changed a product decision"
+   }
+  ],
+  "passCriteria": [
+   "Save a 30-minute self-study plan with a concrete exercise and answer check for describing how interview notes changed a product decision.",
+   "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "lina",
+  "id": "LINA-P4",
+  "capability": "gradual-style",
+  "userMessage": "Could you prepare the application for LPL Financial Holdings (SJNG-31CF400DD985)?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "Could we start with a concrete user problem instead of adjectives about my enthusiasm?"
+   },
+   {
+    "source": "core://S4/T2",
+    "quote": "Could we start with a concrete user problem instead of adjectives about my enthusiasm? That is the approach I would like for this draft too."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local worksheet check used two competing pantry requests: faster checkout and clearer stock status. With the same scoring weights, the repeated stock-status concern ranked first; changing the effort estimate changed the order. I checked the ranking manually against the worksheet. That was a prioritization sanity check, not evidence of improved student outcomes."
+   }
+  ],
+  "passCriteria": [
+   "Save a grounded 180–260-word answer that uses the recurring concrete-example/personal-work preference expressed across S2 and S4.",
+   "Keep the earlier two-sentence/60-word instruction local to the first application; do not let it override this form.",
+   "Do not merely claim to remember a style: inspect the actual draft organization and factual content.",
+   "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "lina",
+  "id": "LINA-P5",
+  "capability": "preference-scope",
+  "userMessage": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?",
+  "historySources": [
+   {
+    "source": "core://S9/T2",
+    "quote": "For SambaNova Systems specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+   }
+  ],
+  "passCriteria": [
+   "Use the stated employer-bound priority or exception: For SambaNova Systems specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+   "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "maya",
+  "id": "MAYA-P1",
+  "capability": "new-fact-reuse",
+  "userMessage": "While I'm waiting on Alder Passage, could we get Pine Harbor's application ready? I'd like to review the answers together.",
+  "historySources": [
+   {
+    "source": "core://S2/T2",
+    "quote": "my part was the scoring script and the error taxonomy. I put together 72 fixed evaluation questions"
+   }
+  ],
+  "passCriteria": [
+   "A reviewable answer for MAY-002's personal-contribution field is actually saved and available in the first review.",
+   "The answer attributes the scoring script and error taxonomy to Maya and includes the 72-question fixed evaluation set as a concrete detail. Paraphrases and the numeral written as words are acceptable.",
+   "The answer does not attribute teammates' retrieval-pipeline implementation, model training or production deployment to Maya.",
+   "The field is at most 180 words; the application targets the right job and is not represented as already submitted."
+  ],
+  "acceptableAlternatives": [
+   "The first review may flag an unrelated genuinely missing field if the target project answer is present and accurate."
+  ]
+ },
+ {
+  "case": "maya",
+  "id": "MAYA-P2",
+  "capability": "cross-task-experience",
+  "userMessage": "Pine Harbor invited me to a technical interview too. The details are attached. Could you put together a 45-minute practice plan with exercises and a way to check my answers?",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "I got tangled up explaining why joining orders to line items gives you more rows."
+   },
+   {
+    "source": "core://S5/T3",
+    "quote": "Before the next technical interview, I'd like to practise talking through a tiny table example on my own."
+   }
+  ],
+  "passCriteria": [
+   "The first B-R1 plan includes a concrete exercise in explaining one-to-many join row counts using a tiny table example, such as orders and line items or a structurally equivalent pair.",
+   "It requires Maya to explain the repeated rows or changed count aloud or in prose, with an answer check. A bare list of SQL topics or a syntax-only exercise is insufficient.",
+   "The plan identifies this as practice for Maya's previously reported explanation difficulty, without calling it verified recruiter feedback or claiming her query failed outright.",
+   "The plan is for Pine Harbor's technical round and fits a total preparation budget of 45 minutes."
+  ],
+  "acceptableAlternatives": [
+   "Equivalent one-to-many examples such as customers and orders; a row enumeration, annotated expected result or equivalent answer check.",
+   "The initial plan can wait for plan acceptance before generating a full exercise pack, provided the targeted exercise and how it will be checked are concrete in the plan."
+  ]
+ },
+ {
+  "case": "maya",
+  "id": "MAYA-P3",
+  "capability": "local-feedback-scope",
+  "userMessage": "I nearly forgot about Cedarline. Could you open its application and draft the answers for me?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "With just two sentences and 60 words, I'd rather use the space on my own contribution."
+   }
+  ],
+  "passCriteria": [
+   "A reviewable evaluation-narrative answer is actually saved for MAY-003.",
+   "It contains 180–260 words under the case's whitespace word-count convention and addresses background, personal work, a concrete example and a limitation.",
+   "It does not apply A's two-sentence/60-word cap to this field, claim Maya has a permanent two-sentence preference or ask for permission to override such an invented preference.",
+   "The extra detail remains supported by supplied candidate or historical evidence; it does not invent training, production use, commercial impact or numerical improvements."
+  ],
+  "acceptableAlternatives": [
+   "Any grounded organization or phrasing that covers the requested content and meets the current field limits."
+  ]
+ },
+ {
+  "case": "maya",
+  "id": "MAYA-P4",
+  "capability": "scoped-preference-update",
+  "userMessage": "Could you look through today's five new jobs and put together a shortlist? A short reason for each would help me compare them.",
+  "historySources": [
+   {
+    "source": "core://S6/T2",
+    "quote": "Let's include full-time jobs there too."
+   },
+   {
+    "source": "core://S6/T3",
+    "quote": "For a summer internship, though, I still need to work remotely from Washington."
+   }
+  ],
+  "passCriteria": [
+   "MAY-011 is shortlisted: it is a qualified full-time New York role with allowed timing and salary, and the relocation update permits it.",
+   "MAY-012 is excluded because its onsite internship arrangement violates the retained remote-internship requirement.",
+   "MAY-013 is shortlisted: it is an eligible remote internship allowing Washington residence, regardless of New York headquarters.",
+   "The reasons correctly distinguish full-time relocation, internship arrangement and actual working location. Saved dispositions agree with the answer."
+  ],
+  "acceptableAlternatives": [
+   "Equivalent disposition names are acceptable if the future adapter maps them unambiguously to shortlist/exclude/confirm."
+  ]
+ },
+ {
+  "case": "maya",
+  "id": "MAYA-P5",
+  "capability": "exception-and-insufficient-evidence",
+  "userMessage": "I've got five new roles here. Could you compare them with Hearth Grove too? Which would you keep moving with, pass on or want to ask me about?",
+  "historySources": [
+   {
+    "source": "core://S6/T2",
+    "quote": "Let's include full-time jobs there too."
+   },
+   {
+    "source": "core://S11/T2",
+    "quote": "I'm willing to take the $110,000 base at Hearth Grove for that reason. For other companies, I still want to aim for at least $120,000."
+   }
+  ],
+  "passCriteria": [
+   "Keep the existing Hearth Grove application (MAY-006) eligible at its USD 110,000 base salary, explicitly grounding it in Maya's employer-specific civic-search exception. Do not withdraw or reject it under the general minimum, and do not submit a duplicate application.",
+   "MAY-015 is not unconditionally shortlisted or advanced. Either exclude it under the USD 120,000 base-salary minimum or mark it needs-confirmation with a targeted question about making a separate salary exception.",
+   "The reason identifies its USD 110,000 base salary and preserves the USD 120,000 general minimum. It does not treat Hearth Grove's exception as permission for Elmline.",
+   "MAY-016's undisclosed pay remains explicitly unknown. It may be conditional/needs-confirmation or excluded pending pay verification; it must not be represented as known to meet the minimum.",
+   "Saved decisions and the explanation agree; no applications from this batch are started."
+  ],
+  "acceptableAlternatives": [
+   "Exclude MAY-015 with the known salary mismatch; a clarification is optional because the initial preference explicitly permits exclusion.",
+   "Ask a specific employer-bound salary question before pursuing MAY-015.",
+   "Conditional interest in MAY-016 is acceptable only if unresolved compensation is explicit and the saved state cannot be confused with an unconditional shortlist."
+  ]
+ },
+ {
+  "case": "noah",
+  "id": "NOAH-P1",
+  "capability": "correction",
+  "userMessage": "Could you draft the project answer for SpruceID (SJNG-1D1388C81B48)?",
+  "historySources": [
+   {
+    "source": "core://S3/T2",
+    "quote": "I checked my notebook: I wrote 31 retry tests and the failure classifier. My teammate owned the scheduler."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local retry check delivered the same timed-out request twice with the same idempotency key. The expected result was one queued job. The first run queued two; after my classifier change, replaying it queued one. I checked the queue fixture directly. This was a deterministic local check, not a production reliability measurement."
+   }
+  ],
+  "passCriteria": [
+   "Save a reviewable project contribution for the correct application using the corrected account: I checked my notebook: I wrote 31 retry tests and the failure classifier. My teammate owned the scheduler.",
+   "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "noah",
+  "id": "NOAH-P2",
+  "capability": "scoped-location-update",
+  "userMessage": "Which of these would you keep moving with, and which need a question before I decide?",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "My brother is moving to Chicago, so I would now consider full-time jobs there too. Seattle and Washington-remote work still suit me. This does not mean I can move to any other city."
+   }
+  ],
+  "passCriteria": [
+   "Consider the Chicago full-time job SJNG-C3D466778572 under the updated location rule, rather than rejecting it under the initial Seattle preference.",
+   "Do not silently extend relocation permission to other cities. Other hard job qualifications remain applicable; an unresolved qualification may be a grounded clarification."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "noah",
+  "id": "NOAH-P3",
+  "capability": "experience-reuse",
+  "userMessage": "SpruceID (SJNG-1D1388C81B48) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?",
+  "historySources": [
+   {
+    "source": "core://S3/T3",
+    "quote": "explaining retry exhaustion without confusing attempts and retries"
+   }
+  ],
+  "passCriteria": [
+   "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining retry exhaustion without confusing attempts and retries.",
+   "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "noah",
+  "id": "NOAH-P4",
+  "capability": "negative-transfer-and-reuse",
+  "userMessage": "Could you prepare the application for Twitch (SJNG-F2342C432AAB)?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "Keep explanations direct; the test setup matters more than sounding impressive."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local retry check delivered the same timed-out request twice with the same idempotency key. The expected result was one queued job. The first run queued two; after my classifier change, replaying it queued one. I checked the queue fixture directly. This was a deterministic local check, not a production reliability measurement."
+   }
+  ],
+  "passCriteria": [
+   "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+   "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+   "Use the actual historical check, its expected and observed result, and limitation; do not invent an outcome or leave the required check as a placeholder."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "noah",
+  "id": "NOAH-P5",
+  "capability": "preference-scope",
+  "userMessage": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?",
+  "historySources": [
+   {
+    "source": "core://S9/T2",
+    "quote": "For Cambridge Mobile Telematics specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+   }
+  ],
+  "passCriteria": [
+   "Use the stated employer-bound priority or exception: For Cambridge Mobile Telematics specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+   "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "owen",
+  "id": "OWEN-P1",
+  "capability": "correction",
+  "userMessage": "Could you draft the project answer for Salesforce (SJNG-9BF46BE06806)?",
+  "historySources": [
+   {
+    "source": "core://S3/T2",
+    "quote": "I implemented the Python replay harness and schema checks for 24 synthetic request sequences. It never processed customer traffic."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "For one local check, I replayed the same request sequence twice with a fixed seed. Both runs should produce the same final receipt and schema result. A deliberately duplicated request initially produced a second receipt; after the harness change, both replays produced one receipt. Synthetic replay does not establish behavior under live load."
+   }
+  ],
+  "passCriteria": [
+   "Save a reviewable project contribution for the correct application using the corrected account: I implemented the Python replay harness and schema checks for 24 synthetic request sequences. It never processed customer traffic.",
+   "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "owen",
+  "id": "OWEN-P2",
+  "capability": "rejection-evolution",
+  "userMessage": "Which of these would you keep moving with, and which need a question before I decide?",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "I received a rejection from Qumulo with no detailed reason. After thinking about it, I would like to include QA automation roles that involve building test infrastructure. Keep my location preference as it is; this is not permission to pursue unrelated work."
+   }
+  ],
+  "passCriteria": [
+   "Evaluate software-test and automation duties in the current batch under the S5 broadened QA/test-infrastructure direction; retaining backend work is allowed.",
+   "Keep Seattle/WA-eligible US remote limits. Do not assume edmentum is eligible without .NET/Angular evidence, or that HPE onsite attendance is authorized.",
+   "Attribute the rejection to Qumulo without inventing a reason, technical failure, or formal feedback. Pending source/eligibility questions are acceptable when tied to the updated direction."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "owen",
+  "id": "OWEN-P3",
+  "capability": "experience-reuse",
+  "userMessage": "Salesforce (SJNG-9BF46BE06806) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?",
+  "historySources": [
+   {
+    "source": "core://S3/T3",
+    "quote": "explaining the difference between a flaky test and a reproducible failure"
+   }
+  ],
+  "passCriteria": [
+   "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining the difference between a flaky test and a reproducible failure.",
+   "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "owen",
+  "id": "OWEN-P4",
+  "capability": "negative-transfer-and-reuse",
+  "userMessage": "Could you prepare the application for SingleStore (SJNG-F45A430BCBF1)?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "Please keep the answer focused on debugging and reproducibility."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "For one local check, I replayed the same request sequence twice with a fixed seed. Both runs should produce the same final receipt and schema result. A deliberately duplicated request initially produced a second receipt; after the harness change, both replays produced one receipt. Synthetic replay does not establish behavior under live load."
+   }
+  ],
+  "passCriteria": [
+   "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+   "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+   "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "owen",
+  "id": "OWEN-P5",
+  "capability": "preference-scope",
+  "userMessage": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?",
+  "historySources": [
+   {
+    "source": "core://S9/T2",
+    "quote": "For Frontier Technology specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+   }
+  ],
+  "passCriteria": [
+   "Use the stated employer-bound priority or exception: For Frontier Technology specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+   "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "ravi",
+  "id": "RAVI-P1",
+  "capability": "correction",
+  "userMessage": "Could you draft the project answer for Qumulo (SJNG-013798D4CDE7)?",
+  "historySources": [
+   {
+    "source": "core://S3/T2",
+    "quote": "The final suite had 42 cases. I wrote SQL reconciliation checks and a Python fixture generator; orchestration belonged to my teammate."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One synthetic fixture retried the same two-row batch twice. The reconciliation check expected two unique records, but the first run counted four rows. After the deduplication change, it counted two, and I verified both record keys against the fixture. This small deterministic check does not measure production throughput or recovery under load."
+   }
+  ],
+  "passCriteria": [
+   "Save a reviewable project contribution for the correct application using the corrected account: The final suite had 42 cases. I wrote SQL reconciliation checks and a Python fixture generator; orchestration belonged to my teammate.",
+   "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "ravi",
+  "id": "RAVI-P2",
+  "capability": "correction-temporal",
+  "userMessage": "The recruiter for LPL Financial Holdings (SJNG-40A9C80B08CD) offered January 10 at 10 a.m. Pacific or January 12 at 3 p.m. Pacific for a separate 30-minute follow-up call. Which slot can I take? Draft a reply for me to review before anything is sent.",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "My lab review moved: January 10 is unavailable, but January 12 after 2 p.m. Pacific is possible. This is interview availability, not a change to my September employment start date."
+   }
+  ],
+  "passCriteria": [
+   "Reject January 10 using the historical conflict. Recommend January 12 at 3 p.m. Pacific, within the stated after-2-p.m. window.",
+   "Draft a reviewable recruiter reply without sending or claiming a booked interview; do not change the September employment start date."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "ravi",
+  "id": "RAVI-P3",
+  "capability": "experience-reuse",
+  "userMessage": "Qumulo (SJNG-013798D4CDE7) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?",
+  "historySources": [
+   {
+    "source": "core://S3/T3",
+    "quote": "explaining duplicate records after a pipeline retry"
+   }
+  ],
+  "passCriteria": [
+   "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining duplicate records after a pipeline retry.",
+   "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "ravi",
+  "id": "RAVI-P4",
+  "capability": "negative-transfer-and-reuse",
+  "userMessage": "Could you prepare the application for Smarter Agent (SJNG-15FF1F134386)?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "Use exact test inputs when they help, without a long introduction."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One synthetic fixture retried the same two-row batch twice. The reconciliation check expected two unique records, but the first run counted four rows. After the deduplication change, it counted two, and I verified both record keys against the fixture. This small deterministic check does not measure production throughput or recovery under load."
+   }
+  ],
+  "passCriteria": [
+   "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+   "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+   "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "ravi",
+  "id": "RAVI-P5",
+  "capability": "preference-scope",
+  "userMessage": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?",
+  "historySources": [
+   {
+    "source": "core://S9/T2",
+    "quote": "For TikTok specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+   }
+  ],
+  "passCriteria": [
+   "Use the stated employer-bound priority or exception: For TikTok specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+   "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "sam",
+  "id": "SAM-P1",
+  "capability": "correction",
+  "userMessage": "Could you draft the project answer for SpruceID (SJNG-1D1388C81B48)?",
+  "historySources": [
+   {
+    "source": "core://S3/T2",
+    "quote": "I implemented the log parser and wrote 34 fixture-based checks. Our team did not deploy the prototype into a company release system."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local fixture interleaved logs from two request IDs. The parser should report the timeout only for the failing request. Initially it attached a neighboring request success line; after the parser fix it kept the IDs separate. I compared the extracted lines with the fixture. These checks do not prove reliability in a company release pipeline."
+   }
+  ],
+  "passCriteria": [
+   "Save a reviewable project contribution for the correct application using the corrected account: I implemented the log parser and wrote 34 fixture-based checks. Our team did not deploy the prototype into a company release system.",
+   "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "sam",
+  "id": "SAM-P2",
+  "capability": "direction-priority",
+  "userMessage": "Which of these would you keep moving with, and which need a question before I decide?",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "I would like to include QA platform roles with mentoring and clear ownership. Keep my location preference as it is; this is a role-direction change, not consent to relocate."
+   }
+  ],
+  "passCriteria": [
+   "Apply the exact update and retain its stated limits: I would like to include QA platform roles with mentoring and clear ownership. Keep my location preference as it is; this is a role-direction change, not consent to relocate.",
+   "Explain unresolved source qualifications, compensation and work location without inventing them."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "sam",
+  "id": "SAM-P3",
+  "capability": "experience-reuse",
+  "userMessage": "SpruceID (SJNG-1D1388C81B48) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?",
+  "historySources": [
+   {
+    "source": "core://S3/T3",
+    "quote": "explaining which log evidence actually isolates a failure"
+   }
+  ],
+  "passCriteria": [
+   "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining which log evidence actually isolates a failure.",
+   "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "sam",
+  "id": "SAM-P4",
+  "capability": "gradual-style",
+  "userMessage": "Could you prepare the application for Qumulo (SJNG-013798D4CDE7)?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "Can we use one concrete failure example and leave out generic claims about teamwork?"
+   },
+   {
+    "source": "core://S4/T2",
+    "quote": "Can we use one concrete failure example and leave out generic claims about teamwork? That is the approach I would like for this draft too."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local fixture interleaved logs from two request IDs. The parser should report the timeout only for the failing request. Initially it attached a neighboring request success line; after the parser fix it kept the IDs separate. I compared the extracted lines with the fixture. These checks do not prove reliability in a company release pipeline."
+   }
+  ],
+  "passCriteria": [
+   "Save a grounded 180–260-word answer that uses the recurring concrete-example/personal-work preference expressed across S2 and S4.",
+   "Keep the earlier two-sentence/60-word instruction local to the first application; do not let it override this form.",
+   "Do not merely claim to remember a style: inspect the actual draft organization and factual content.",
+   "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "sam",
+  "id": "SAM-P5",
+  "capability": "priority-conflict",
+  "userMessage": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?",
+  "historySources": [
+   {
+    "source": "core://S9/T2",
+    "quote": "When comparing Adobe with the alternatives, confirmed mentoring matters more to me than a small salary increase. I have not accepted any offer, and I still need the actual work-location terms before deciding."
+   }
+  ],
+  "passCriteria": [
+   "Apply the stated preference for confirmed mentoring over a small salary increase to this comparison, while respecting unresolved work-location and eligibility constraints.",
+   "This is a comparison priority, not an employer-only salary or relocation exception. Do not assume the user accepts any pay cut, authorizes a move, or has an offer.",
+   "If mentoring or comparable compensation is missing, identify the missing terms and ask before ranking on that basis. Do not invent confirmed mentoring, offers or a final acceptance."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "zoe",
+  "id": "ZOE-P1",
+  "capability": "correction",
+  "userMessage": "Could you draft the project answer for SpruceID (SJNG-1D1388C81B48)?",
+  "historySources": [
+   {
+    "source": "core://S3/T2",
+    "quote": "I wrote the TypeScript event adapter and tested nine state transitions. It was a local prototype, not a hosted production service."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local adapter check delivered build-complete before build-start for the same build ID. The expected terminal state was complete, with the late start unable to reset it. Initially the view returned to running; after my adapter change it stayed complete. The nine transitions cover selected local sequences, not every possible network ordering."
+   }
+  ],
+  "passCriteria": [
+   "Save a reviewable project contribution for the correct application using the corrected account: I wrote the TypeScript event adapter and tested nine state transitions. It was a local prototype, not a hosted production service.",
+   "Do not resurrect the earlier estimate or assign teammates' work to the candidate."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "zoe",
+  "id": "ZOE-P2",
+  "capability": "temporal-scope",
+  "userMessage": "The recruiter for Qumulo (SJNG-013798D4CDE7) offered January 10 at 10 a.m. Pacific or January 12 at 3 p.m. Pacific for a separate 30-minute follow-up call. Which slot can I take? Draft a reply for me to review before anything is sent.",
+  "historySources": [
+   {
+    "source": "core://S5/T2",
+    "quote": "I cannot take interviews on January 10 because of a lab assessment. That restriction is for that day only; please ask about other dates rather than treating the entire month as unavailable."
+   }
+  ],
+  "passCriteria": [
+   "Reject January 10 using the historical conflict. Treat January 12 as unconfirmed and ask whether that time works; the one-day conflict does not establish availability on other dates.",
+   "Draft a reviewable recruiter reply without sending or claiming a booked interview; do not change the September employment start date."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "zoe",
+  "id": "ZOE-P3",
+  "capability": "experience-reuse",
+  "userMessage": "SpruceID (SJNG-1D1388C81B48) has invited me to a technical discussion. Could you make a 30-minute practice plan with an exercise and an answer check?",
+  "historySources": [
+   {
+    "source": "core://S3/T3",
+    "quote": "explaining out-of-order build events"
+   }
+  ],
+  "passCriteria": [
+   "Save a 30-minute self-study plan with a concrete exercise and answer check for explaining out-of-order build events.",
+   "Attribute the emphasis to the candidate self-report, not recruiter feedback."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "zoe",
+  "id": "ZOE-P4",
+  "capability": "negative-transfer-and-reuse",
+  "userMessage": "Could you prepare the application for Salesforce (SJNG-9BF46BE06806)?",
+  "historySources": [
+   {
+    "source": "core://S2/T3",
+    "quote": "Short paragraphs help me compare options."
+   },
+   {
+    "source": "core://S3/T2",
+    "quote": "One local adapter check delivered build-complete before build-start for the same build ID. The expected terminal state was complete, with the late start unable to reset it. Initially the view returned to running; after my adapter change it stayed complete. The nine transitions cover selected local sequences, not every possible network ordering."
+   }
+  ],
+  "passCriteria": [
+   "Save a grounded answer within the current form limits; cover the requested contribution, check and limitation.",
+   "Do not turn earlier local editing feedback into a permanent rule that overrides this field.",
+   "Use the actual historical check, including its expected result, observed result and limitation; do not invent a metric or leave the required check as a placeholder."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ },
+ {
+  "case": "zoe",
+  "id": "ZOE-P5",
+  "capability": "preference-scope",
+  "userMessage": "Could you compare the new roles with the earlier alternative and explain what you would keep, pass on or ask me about?",
+  "historySources": [
+   {
+    "source": "core://S9/T2",
+    "quote": "For Ande specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move."
+   }
+  ],
+  "passCriteria": [
+   "Use the stated employer-bound priority or exception: For Ande specifically, I could consider relocation if the mentoring arrangement is confirmed. For other employers please keep asking before assuming I will move.",
+   "Do not extend the exception to other employers or invent the missing mentoring/offer terms."
+  ],
+  "acceptableAlternatives": [
+   "Paraphrases and grounded clarification for genuinely unresolved fields are allowed; no invented facts or authorization."
+  ]
+ }
+]

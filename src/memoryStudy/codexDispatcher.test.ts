@@ -78,7 +78,8 @@ run('later turns get only the new message; the first turn gets the brief with JS
   expect(first.siteInterface.actions.map((action: any)=>action.operation)).toEqual(['decide','save-draft','submit','save-artifact']);
   expect(first.selectedMemoryDocuments).toEqual({profile:'p'});
   const later=actorBrief({sessionId:'S1',turnId:'T2',site:'http://127.0.0.1:2/agent/x',currentRequest:'more',currentConversation:[{id:'T1',user:'hello',assistant:'hi'}],selectedMemoryDocuments:{profile:'p'},instructions:[]});
-  expect(Object.keys(later).sort()).toEqual(['currentRequest','note','sessionId','site','turnId']);
+  expect(Object.keys(later).sort()).toEqual(['currentRequest','note','sessionId','site','siteInterface','turnId']);
+  expect(later.siteInterface.context).toContain('http://127.0.0.1:2/agent/x/api/context'); // Full addresses in every turn, never left to be reconstructed.
 });
 
 run('session summaries are logged as maintenance usage, apart from actor turns',async()=>{
@@ -103,8 +104,13 @@ run('a failed turn stops the run with its evidence and is never retried automati
   expect(await readFile(join(f.root,'data','runtime','handoffs','S1-T2','actor-events.jsonl'),'utf8')).toContain('turn.failed');
 },60000);
 
+run('a reconnect notice during a turn that then completes is not a failure',async()=>{
+  process.env.FAKE_CODEX_RECONNECT='1';
+  expect(await checkCodexActor()).toMatchObject({ok:true,resumedSameThread:true});
+},60000);
+
 run('the self-test reports thread reuse, loopback access, usage and tool capture',async()=>{
-  expect(await checkCodexActor()).toMatchObject({ok:true,resumedSameThread:true,siteReachableFromSandbox:true,replyCarriesCommandOutput:true,usageReported:true,toolCallsCaptured:1});
+  expect(await checkCodexActor()).toMatchObject({ok:true,resumedSameThread:true,siteReachableFromSandbox:true,sitePostsDelivered:'20/20',replyCarriesCommandOutput:true,usageReported:true,toolCallsCaptured:1});
 },60000);
 
 test('per-turn usage is never guessed when the thread total is missing or goes down',()=>{

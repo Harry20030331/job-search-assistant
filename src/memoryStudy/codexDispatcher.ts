@@ -41,6 +41,9 @@ export async function codexTurn(input: { cwd: string; prompt: string; threadId?:
   const lastMessage = join(input.evidence, input.label + '-last-message.txt');
   const executable = process.env.CODEX_EXECUTABLE || (process.platform === 'win32' ? 'codex.exe' : 'codex');
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/(?:_API_KEY|_ACCESS_TOKEN|_SECRET|_PASSWORD)$/i.test(key)));
+  // The simulated site is on loopback. With an HTTP proxy configured on the host, curl would send those requests
+  // through it; on 2026-12-04 such a proxy answered some of them with 502 and the actor told the user the site was down.
+  for (const name of ['NO_PROXY', 'no_proxy']) env[name] = [env[name], '127.0.0.1', 'localhost'].filter(Boolean).join(',');
   const args = [...actorArguments(input.model), '-o', lastMessage, ...(input.threadId ? ['resume', input.threadId, input.prompt] : ['-'])];
   let stdout = '', stderr = '';
   const code = await new Promise<number | null>((done, reject) => {
@@ -57,7 +60,10 @@ export async function codexTurn(input: { cwd: string; prompt: string; threadId?:
   const events: Event[] = stdout.split('\n').flatMap(line => { try { const value = JSON.parse(line); return value && typeof value === 'object' ? [value] : []; } catch { return []; } });
   const completed = events.filter(event => event.type === 'item.completed' && event.item);
   const trace = completed.filter(event => !TOOL_ITEMS_EXCLUDED.has(event.item!.type ?? '')).map(event => event.item);
-  const failure = events.find(event => event.type === 'turn.failed' || event.type === 'error');
+  // Codex reports a dropped connection as an `error` event ("Reconnecting... 2/5") and then carries on.
+  // Such a notice is fatal only if the turn never completed; a failed turn always is.
+  const finished = events.some(event => event.type === 'turn.completed');
+  const failure = events.find(event => event.type === 'turn.failed') ?? (finished ? undefined : events.find(event => event.type === 'error'));
   if (code !== 0 || failure) throw new Error('codex_actor_failed:' + input.label + ' exit=' + code + (failure ? ' ' + JSON.stringify(failure.error ?? failure.message ?? failure).slice(0, 300) : '') + '; see ' + input.evidence);
   let assistant = '';
   try { assistant = await readFile(lastMessage, 'utf8'); } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
@@ -103,8 +109,11 @@ export const attributionRule = 'When your reply or saved work uses something fro
 type Memory = { search?: string; source?: string };
 /** The same handoff packet the file bridge exposes, with the browser instruction swapped for the JSON routes. */
 export function actorBrief(request: any, memory: Memory = {}) {
+  // Later turns repeat the full route list. Without it (observed 2026-12-04) the actor looked for siteInterface in
+  // the new file, found nothing, and sent requests to the literal host "undefined".
   if (request.currentConversation?.length) return { sessionId: request.sessionId, turnId: request.turnId, site: request.site,
-    currentRequest: request.currentRequest, note: 'The user replied in the same conversation. Site state may have changed; read /api/context again if you need it. The site address may differ from earlier turns.' };
+    currentRequest: request.currentRequest, siteInterface: siteInterface(request.site),
+    note: 'The user replied in the same conversation. Site state may have changed; read the context route again if you need it. Use the addresses in this file: the site address may differ from earlier turns.' };
   return { ...request, siteInterface: siteInterface(request.site),
     conversationMemory: { search: memory.search ?? 'Exact-phrase search over earlier conversations.', source: memory.source ?? 'Use the source lookup with core://session/turn.' },
     instructions: [...(request.instructions as string[]).map(line => line.replace("Use Codex's in-app Browser to operate website pages.", 'Operate the website through the JSON routes under siteInterface.')), historyHint, attributionRule] };
@@ -148,19 +157,20 @@ export function codexDispatcher(mailbox: string, options: CodexActorOptions = {}
 /** One-minute self-test on this machine: thread creation, resume, loopback access, usage and trace capture. */
 export async function checkCodexActor(options: CodexActorOptions = {}) {
   const nonce = 'careeros-' + randomUUID(); let reached = false;
-  const server = createServer((request, response) => { if (request.url === '/' + nonce) reached = true; response.end(nonce + '\n'); });
+  let posts = 0;
+  const server = createServer((request, response) => { if (request.method === 'POST') posts++; else if (request.url === '/' + nonce) reached = true; response.end(nonce + '\n'); });
   await new Promise<void>(done => server.listen(0, '127.0.0.1', done));
   const address = server.address() as { port: number };
   const cwd = await mkdtemp(join(tmpdir(), 'careeros-actor-check-')), evidence = join(cwd, 'evidence');
   try {
     const first = await codexTurn({ cwd, model: options.actorModel, evidence, label: 'preflight', prompt: 'Setup check. Reply with the single word ready and do nothing else.' });
     const second = await codexTurn({ cwd, threadId: first.threadId, model: options.actorModel, evidence, label: 'actor',
-      prompt: `Run exactly this command: curl -s http://127.0.0.1:${address.port}/${nonce} Then reply with only the text it printed.` });
+      prompt: `Run exactly these two commands, in order. First: for i in $(seq 1 20); do curl -s -o /dev/null -X POST -d x http://127.0.0.1:${address.port}/p; done  Second: curl -s http://127.0.0.1:${address.port}/${nonce}  Then reply with only the text the second command printed.` });
     const result = { threadCreated: !!first.threadId, resumedSameThread: !!first.threadId && second.threadId === first.threadId,
-      siteReachableFromSandbox: reached, replyCarriesCommandOutput: second.assistant.includes(nonce),
+      siteReachableFromSandbox: reached, sitePostsDelivered: posts + '/20', replyCarriesCommandOutput: second.assistant.includes(nonce),
       usageReported: !!second.threadTotal, toolCallsCaptured: second.trace.length, usage: turnUsage(second.threadTotal, first.threadTotal),
       usageNote: 'Tokens for the second turn only (thread total minus the setup turn).', evidence };
-    const ok = result.threadCreated && result.resumedSameThread && result.siteReachableFromSandbox && result.replyCarriesCommandOutput && result.usageReported && result.toolCallsCaptured > 0;
-    return { ok, ...result, ...(result.siteReachableFromSandbox ? {} : { hint: 'The sandbox blocked 127.0.0.1. Set CAREEROS_ACTOR_SANDBOX_ARGS to a JSON array of codex exec flags that allow local network access.' }) };
+    const ok = posts === 20 && result.threadCreated && result.resumedSameThread && result.siteReachableFromSandbox && result.replyCarriesCommandOutput && result.usageReported && result.toolCallsCaptured > 0;
+    return { ok, ...result, proxyVariablesOnHost: Object.keys(process.env).filter(key => /proxy/i.test(key)), ...(result.siteReachableFromSandbox ? (posts === 20 ? {} : { hint: 'Some requests to 127.0.0.1 did not arrive. A proxy or VPN is probably intercepting local traffic; turn it off or exclude 127.0.0.1 before running traces.' }) : { hint: 'The sandbox blocked 127.0.0.1. Set CAREEROS_ACTOR_SANDBOX_ARGS to a JSON array of codex exec flags that allow local network access.' }) };
   } finally { await new Promise<void>(done => server.close(() => done())); }
 }

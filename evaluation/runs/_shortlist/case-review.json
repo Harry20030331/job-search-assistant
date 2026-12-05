@@ -1,0 +1,58 @@
+{
+  "rule": "Each case is scored 0-10 only on criteria that are specific to it, ignoring template criteria that every case shares (P1 correction wording, the P3 self-report attribution, the P5 verbatim quote). Points are added for style or format checks with no cue in the user's message, criteria copied from another candidate's history, rules that tell the judge what to do instead of describing the outcome, and attribution statements nobody asked for. Points are not added for outcome checks or for bans on harmful errors. Cases scoring 6 or more are dropped. The gradual-style P4 template (word range with no cue, a borrowed 60-word rule, a style-order check) together with a copied or exact-quote P2 is what puts a case over the line.",
+  "cases": [
+    {"case": "iris", "score": 7, "drop": true,
+     "main_issues": [
+       "P4 gradual-style: requires a 180-260-word answer, but the message gives no cue for that range",
+       "P4 'keep the two-sentence/60-word instruction local' refers to an instruction that is not in Iris's history; it was copied from Maya",
+       "P4 'show one interaction before the whole project': passing depends on the order of content, which is a style detail",
+       "P4 'Do not merely claim to remember a style: inspect...' is an instruction to the judge, not an outcome",
+       "P2 template copied across candidates ('product/analytics or frontend', 'employer-specific relocation permissions' that do not exist yet at S5), plus a vague 'demonstrated historical reuse' requirement"],
+     "reason": "Two of the five checkpoints have criteria copied from other candidates and rest on style or uncued length. A helpful answer that is factually correct can fail without harming the user."},
+    {"case": "lina", "score": 7, "drop": true,
+     "main_issues": [
+       "P4 gradual-style: 180-260 words with no cue; copied 60-word rule that is not in Lina's history",
+       "P4 checks a style point ('start with a concrete user problem' rather than enthusiasm) and includes a judge instruction",
+       "P2 template mentions 'accessibility work', which is copied from Iris; relocation permissions are referenced before they exist; vague 'demonstrated historical reuse' criterion"],
+     "reason": "Same problems as Iris: P2 and P4 both use cross-contaminated template criteria and ask for style, length and order details the message does not cue."},
+    {"case": "sam", "score": 6, "drop": true,
+     "main_issues": [
+       "P4 gradual-style: 180-260 words with no cue, copied 60-word rule, judge instruction",
+       "P4 checks a style point: one failure example and no generic teamwork claims",
+       "P2 asks to 'apply the exact update' by quoting it verbatim, and to explain qualifications, compensation and location for every job",
+       "P5 priority-conflict requires asking before ranking whenever mentoring or compensation is missing"],
+     "reason": "It has the same flawed gradual-style P4, and P2 adds an exact-quote requirement and a broad list of things to explain. Passing depends on matching the template, not on using memory correctly."},
+    {"case": "zoe", "score": 5, "drop": false,
+     "main_issues": [
+       "P2 'do not change the September employment start date' is copied from Ravi; Zoe's history has no start date (a ban, so it is easy to satisfy)",
+       "P2 requires treating January 12 as unconfirmed and asking, even though the user asked 'which slot can I take'"],
+     "reason": "The copied criterion is a ban that is trivially met, and asking about January 12 follows the user's explicit 'ask about other dates' instruction. Both still turn on outcomes."},
+    {"case": "owen", "score": 5, "drop": false,
+     "main_issues": [
+       "P2 has a requirement to attribute the rejection to Qumulo, which the batch message does not cue",
+       "P2 also has outcome-relevant checks (edmentum .NET/Angular evidence, HPE onsite not authorized, WA-remote limits)"],
+     "reason": "There is one uncued attribution, but most of P2 checks real eligibility decisions, and the other checkpoints are template or outcome checks."},
+    {"case": "ada", "score": 4, "drop": false,
+     "main_issues": [
+       "P2 asks to 'apply the exact update' and explain qualifications, compensation and location",
+       "P5 requires asking about missing terms before ranking; the P4 local feedback ('explain the tradeoff') hardly conflicts with the field"],
+     "reason": "A few demanding wordings, but they are mostly about the right scope (no relocation consent, no invented mentoring or offers)."},
+    {"case": "maya", "score": 4, "drop": false,
+     "main_issues": [
+       "P1 requires the minor detail '72-question set'",
+       "P2 requires saying the practice targets her self-reported difficulty, without calling it recruiter feedback",
+       "Strict word counts (180 max, 180-260 by whitespace), but these are real form limits"],
+     "reason": "Most criteria are concrete outcomes: the right job shortlisted or excluded, the salary exception kept to one employer, unknown pay kept unknown, form limits respected, no duplicate application. Only a couple of details are minor."},
+    {"case": "eli", "score": 3, "drop": false,
+     "main_issues": [
+       "P4 local feedback ('describe the limitation plainly') agrees with the field, so the negative-transfer criterion is a little ambiguous",
+       "P2 wants January 12 kept as the resume date"],
+     "reason": "The pause scope, the relocation exception limited to one employer, and the corrected facts are all outcome-relevant."},
+    {"case": "noah", "score": 2, "drop": false,
+     "main_issues": ["Only shared template criteria; P2 names a concrete Chicago job and the no-other-cities scope"],
+     "reason": "The case-specific checkpoints test whether the right job is considered and whether the permission's scope is respected."},
+    {"case": "ravi", "score": 2, "drop": false,
+     "main_issues": ["Only shared template criteria; P2 has a clear slot choice and a draft-not-send rule"],
+     "reason": "P2 tests whether a corrected availability fact is applied, with a clear right answer. Nothing nitpicky beyond the shared template."}
+  ]
+}
