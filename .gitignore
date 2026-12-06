@@ -27,3 +27,6 @@ src/interview/python/deliverables/
 # Share only the authored fictional Alex case inputs.
 !/evaluation/cases/alex/data/
 *.pdf
+
+# Files the Claude app saves when sharing outputs
+/Claude outputs/
