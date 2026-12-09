@@ -54,5 +54,3 @@ At each checkpoint, four memory strategies use the same conversation history. A 
 ## Results
 
 ![Checkpoint pass rate and mean actor input tokens per checkpoint turn for Core, Summary, Raw Trace, and Dreaming. Memory maintenance is excluded from the token counts.](docs/benchmark-results.png)
-
-[Evaluation protocol and full-run commands](evaluation/README.md) · [Results and case selection](evaluation/runs/report-shortlist.md) · [Failure analysis](evaluation/case-analysis/README.md) · [Repository structure](docs/structure.md)
