@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const forbidden = [ /\/Users\/[^/\s]+\//, /[A-Z0-9._%+-]+@(?:gmail|stanford|outlook)\.(?:com|edu)/i, /10\.30\.\d+\.\d+/, /BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY/, /(?:sk-proj-|ghp_)[A-Za-z0-9_-]{20,}/ ];
 const reviewedImages = new Map([
-  ['docs/careeros-cover.png', 'bccd94f75733bae67594574cc08bf350c250d2ea4daeb662e620bb94fc634d6a'],
+  ['docs/careeros-cover.png', '8fe7974bbf386a2f3b6d43241b2522dc750410e4cbebdc7c075cb252b57dc9f0'],
   ['docs/eval-workflow-v2.png', '32ac7361a8196e884c3ff8f162059ef12c92593b392012f41d8271d44c452f4b'],
   ['docs/benchmark-results.png', 'd05348850dfc280fc6e2a2c96ec3133fa8119a9398e06316746fcd9d93c583b7'],
   ['docs/dreaming-review.png', '9be87ebc60ec40d6ed06a871ed7a39959017f28ccc149379b3905d3efe9dd0b5'],

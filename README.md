@@ -2,7 +2,7 @@
 
 CareerOS is a local job-search assistant for screening roles, preparing applications, and practicing interviews. Inspired by OpenAI’s [Dreaming](https://openai.com/index/chatgpt-memory-dreaming/), our long-term memory system reviews each session so your updated preferences guide the agent’s next action.
 
-[![Watch the CareerOS product demo](docs/careeros-cover.png)](https://youtu.be/TwRHm9o_rm4)
+[![Play the CareerOS product demo on YouTube](docs/careeros-cover.png)](https://youtu.be/TwRHm9o_rm4)
 
 ## Run the system
 
