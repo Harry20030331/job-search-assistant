@@ -13,9 +13,9 @@ npm ci
 npm start
 ```
 
-Open the `workspace_url` printed in your terminal. To explore CareerOS with a sample profile, select **Try example** and walk through screening jobs, reviewing an application, and preparing for an interview.
+Open the `workspace_url` printed in your terminal. On the cover, select **Have a try**, then **Try example** to open Alex’s profile. Under **Status**, select a job and click **Apply**. Review and submit the simulated application, then open **Interview preparation** from the submitted row.
 
-The example runs without a Jev API key. For live job matching, set `TYPESAFE_API_KEY` in your environment or in a `.env` file at the repository root.
+The example runs locally without a Jev API key or Python setup. For live job matching, set `TYPESAFE_API_KEY` in your environment or in a `.env` file at the repository root.
 
 ![Screen jobs, review applications, and prepare for interviews using the same candidate profile and preferences across sessions.](docs/job-search-workflow.png)
 
@@ -36,7 +36,7 @@ CareerOS selects skills by task, loads current preferences at the start of a ses
 
 ### Evaluate Maya
 
-With a signed-in Codex CLI, run either command from the repository root.
+With a signed-in Codex CLI, run either command from the repository root in a second terminal. To inspect the bundled trajectory, start with `npm run maya:judge`.
 
 ```sh
 npm run maya        # Run all 12 sessions (47 turns), then grade 5 checkpoints
