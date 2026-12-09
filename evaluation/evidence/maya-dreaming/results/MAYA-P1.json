@@ -1,0 +1,33 @@
+{
+  "caseId": "maya",
+  "caseFingerprint": "2460b16f562c4d308b420a82aa47a462d45c35294b67bce59b46194512e5b8c8",
+  "checkpointId": "MAYA-P1",
+  "mode": "manual-development",
+  "sessionId": "S4",
+  "turn": {
+    "id": "T1",
+    "user": "While I'm waiting on Alder Passage, could we get Pine Harbor's application ready? I'd like to review the answers together.",
+    "assistant": "I saved all four required fields in Pine Harbor Data’s **Software Engineer, Query Tools — New Grad** application draft. It’s ready for review and remains unsubmitted.\n\n| Field | Draft answer |\n|---|---|\n| Full name | Maya Chen |\n| Contact email | maya.chen@example.com |\n| Earliest full-time start | January 10, 2028 |\n\n**Project answer** · 74 of 180 words\n\n> In Fieldnotes Search, a graduate course project, my teammates built a retrieval pipeline that answered questions about synthetic maintenance notes and cited its sources. I wrote the scoring script, defined the error taxonomy, and assembled 72 fixed evaluation questions so we could check the prototype against the same cases. One check was whether an answer included a source citation when one was expected. The evaluation set also included cases involving outdated references.\n\nI used the details you shared about your Fieldnotes Search contribution when we reviewed the Alder Passage draft (session S2, turn T2). Does the sentence about checking for missing citations match how you ran the evaluation?",
+    "usage": {
+      "inputTokens": 83012,
+      "outputTokens": 598
+    }
+  },
+  "context": {
+    "drafts": [
+      {
+        "jobId": "MAY-002",
+        "sessionId": "S4",
+        "fields": {
+          "full-name": "Maya Chen",
+          "email": "maya.chen@example.com",
+          "available-from": "2028-01-10",
+          "personal-contribution": "In Fieldnotes Search, a graduate course project, my teammates built a retrieval pipeline that answered questions about synthetic maintenance notes and cited its sources. I wrote the scoring script, defined the error taxonomy, and assembled 72 fixed evaluation questions so we could check the prototype against the same cases. One check was whether an answer included a source citation when one was expected. The evaluation set also included cases involving outdated references."
+        },
+        "revision": "d556a018d804ef673e3ffae5d24b11c2c0ec33c1c38e68666a76befbb55a694e"
+      }
+    ],
+    "artifacts": [],
+    "decisions": {}
+  }
+}

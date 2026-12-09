@@ -2,7 +2,7 @@
 
 2026-11-14. This is a local research simulator and manual session controller for the [Maya authoring case](../evaluation/cases/maya/scenario.md). It reuses `SourceLinkedSessionMemory`; it does not change native CareerOS schemas, production Matching, employer execution, interview storage or the fixed product UI.
 
-See the [actual development replay findings](memory-replay-progress.md) for the completed draft-2 recovery trajectory, draft-3 script repairs and remaining release gates.
+See the [actual development replay findings](memory-study/memory-replay-progress.md) for the completed draft-2 recovery trajectory, draft-3 script repairs and remaining release gates.
 
 ## What runs now
 
@@ -147,9 +147,9 @@ The capture is **not a complete Raw-trace implementation**: it lacks failed tool
 
 ## Independent review export
 
-For a first-turn website diagnostic with the same public checkpoint state and no historical conversations, use [checkpoint controls](memory-checkpoint-controls.md). The `init-checkpoint` command creates a new control directory; existing reference runs are unchanged.
+For a first-turn website diagnostic with the same public checkpoint state and no historical conversations, use [checkpoint controls](memory-study/memory-checkpoint-controls.md). The `init-checkpoint` command creates a new control directory; existing reference runs are unchanged.
 
-After export, use the [evaluation review input preparation](memory-evaluation-review.md#reusable-preparation-command) to create separate grounded-review and neutral no-history text packets. Preparation performs no model calls and does not execute a browser baseline.
+After export, use the [evaluation review input preparation](memory-study/memory-evaluation-review.md#reusable-preparation-command) to create separate grounded-review and neutral no-history text packets. Preparation performs no model calls and does not execute a browser baseline.
 
 ```powershell
 npm run memory:pilot -- export-judge --root "$pilotRoot" --output <absolute-new-review-directory>

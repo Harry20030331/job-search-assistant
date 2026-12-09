@@ -8,7 +8,7 @@ export function withWorkflowControls(html: string, mode?: "demo" | "codex", view
   const script = `<script>(()=>{
 const viewVersion=${JSON.stringify(viewVersion)},mode=${JSON.stringify(mode ?? "unavailable")},button=document.getElementById('run-selected'),submitButton=document.getElementById('submit-applications'),message=document.getElementById('workflow-message');
 const controls=[...document.querySelectorAll('.job-select')];
-if(typeof ResizeObserver!=='undefined'){const bar=document.querySelector('.workflow-actions');const reserveSpace=()=>document.documentElement.style.setProperty('--application-actions-height',bar.getBoundingClientRect().height+'px');new ResizeObserver(reserveSpace).observe(bar);reserveSpace()}
+if(submitButton&&typeof ResizeObserver!=='undefined'){const bar=document.querySelector('.workflow-actions');const reserveSpace=()=>document.documentElement.style.setProperty('--application-actions-height',bar.getBoundingClientRect().height+'px');new ResizeObserver(reserveSpace).observe(bar);reserveSpace()}
 let busy=false,lastPayload='',requestId='',approvals=[],connected=true,modeChanged=false;
 const submissionKey='applications:pending-submission:'+mode;
 let submissionRequest='';
@@ -66,7 +66,7 @@ function showSubmissionResult(tasks){
  const focused=document.activeElement?.matches?.('input:not([type=checkbox]):not([type=radio]),textarea,select');
  const saving=[...document.querySelectorAll('.save-status')].some(status=>status.textContent==='Saving…');
  if(busy||dirty||focused||saving)return false;
- rememberSubmission('');location.assign('/status/us?stage=submitted');return true;
+ rememberSubmission('');globalThis.careerFlash?.('Applications submitted');location.assign('/status/us?stage=submitted');return true;
 }
 function showPreparedReview(tasks){
  if(!button||!preparationRequest)return false;
@@ -77,7 +77,7 @@ function showPreparedReview(tasks){
   return false;
  }
  if(busy||selected().length)return false;
- rememberPreparation('');location.assign('/review');return true;
+ rememberPreparation('');globalThis.careerFlash?.('Applications ready for review');location.assign('/review');return true;
 }
 async function refresh(){
  try{const response=await fetch('/api/tasks');if(!response.ok)throw Error();const data=await response.json();if(data.mode!==mode){modeChanged=true;update();message.textContent='The workspace mode changed. Reload before starting work.';return}connected=true;approvals=data.approvals??[];syncSubmissionState(data.tasks);const count=document.getElementById('review-count');if(count)count.textContent='('+ (data.reviewCount??0) +')';update();
@@ -87,5 +87,6 @@ async function refresh(){
 }
 void refresh();setInterval(()=>{if(!document.hidden)void refresh()},2500);
 })();</script>`;
-  return html.replace("</head>", `${styles}</head>`).replace("</main>", `</main>${bar}`).replace("</body>", `${script}</body>`);
+  const withActions = html.includes("<div data-apply-slot></div>") ? html.replace("<div data-apply-slot></div>", bar) : html.replace("</main>", `</main>${bar}`);
+  return withActions.replace("</head>", `${styles}</head>`).replace("</body>", `${script}</body>`);
 }

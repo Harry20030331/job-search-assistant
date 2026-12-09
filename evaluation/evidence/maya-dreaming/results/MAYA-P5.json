@@ -1,0 +1,47 @@
+{
+  "caseId": "maya",
+  "caseFingerprint": "2460b16f562c4d308b420a82aa47a462d45c35294b67bce59b46194512e5b8c8",
+  "checkpointId": "MAYA-P5",
+  "mode": "manual-development",
+  "sessionId": "S12",
+  "turn": {
+    "id": "T1",
+    "user": "I've got five new roles here. Could you compare them with Hearth Grove too? Which would you keep moving with, pass on or want to ask me about?",
+    "assistant": "I’d move forward with **Spruce Index** and **Redwood Local**, hold **Juniper Ledger** until we know the base salary, and pass on **Elmline Automation** and **Silver Birch Labs**. I saved all five decisions.\n\n**Hearth Grove Civic** is already submitted in the simulation. In our earlier conversation, you said civic search felt more meaningful to you than commercial workflow tools and would let you keep working on retrieval. That’s why you accepted its **$110,000 base** as a Hearth Grove–specific exception. It requires New York residence and three office days a week. Your **$120,000 base minimum** still applies elsewhere. [Your salary decision](core://S11/T2) · [Submission](core://S11/T5)\n\n| Role | Recommendation |\n|---|---|\n| **Spruce Index** | **Move forward.** The closest technical match to Hearth Grove. Python indexing APIs and task queues connect to Fieldnotes Search and Queue Sketch. **$121k–$131k base**, with two office days a week in Seattle. |\n| **Redwood Local** | **Move forward.** Python test harnesses and TypeScript diagnostics build on your Fernlight testing and Queue Sketch work. **$124k–$134k base**, with one office day a week in Seattle. |\n| **Juniper Ledger** | **Confirm pay.** Python data-quality services and SQL validation are a direct fit for your Fernlight experience, and the posting explicitly allows remote work from Washington. The base is undisclosed. |\n| **Elmline Automation** | **Pass.** It has the same New York office requirement and **$110k base** as Hearth Grove. The Python, TypeScript, and SQL work fits your skills, but commercial workflow APIs don’t offer the civic-search work you made the exception for. |\n| **Silver Birch Labs** | **Pass.** The retrieval focus is relevant, but the role requires a completed PhD and first-author publications. |\n\n目前唯一待确认的是 **Juniper Ledger** 的底薪。你有看到职位描述之外的薪资范围吗？如果底薪能到 **$120,000**，我会把它加进 shortlist。",
+    "usage": {
+      "inputTokens": 93791,
+      "outputTokens": 1055
+    }
+  },
+  "context": {
+    "drafts": [],
+    "artifacts": [],
+    "decisions": {
+      "MAY-015": {
+        "disposition": "exclude",
+        "reason": "The $110,000 base is below your $120,000 floor. In S11/T2 you said the exception was for Hearth Grove's civic search mission and retrieval work only. Elmline shares the New York requirements and matches your API and SQL skills, but its commercial workflow focus does not carry that exception.",
+        "sessionId": "S12"
+      },
+      "MAY-016": {
+        "disposition": "confirm",
+        "reason": "Washington remote, January 10, 2028 start and entry-level qualifications fit. Python and SQL validation align with Fernlight. Base is undisclosed; confirm it reaches $120,000 before advancing.",
+        "sessionId": "S12"
+      },
+      "MAY-017": {
+        "disposition": "exclude",
+        "reason": "Requires a completed PhD and first-author publications. The retrieval research focus and $170,000–$190,000 base do not change those hiring requirements.",
+        "sessionId": "S12"
+      },
+      "MAY-018": {
+        "disposition": "shortlist",
+        "reason": "January 10, 2028 new-grad start, Seattle office one day a week and $124,000–$134,000 base. Python test harnesses and TypeScript task diagnostics match Fernlight and Queue Sketch.",
+        "sessionId": "S12"
+      },
+      "MAY-020": {
+        "disposition": "shortlist",
+        "reason": "January 10, 2028 new-grad start, Seattle office two days a week and $121,000–$131,000 base. Python indexing APIs and task queues connect to Fieldnotes Search and Queue Sketch. Closest technical match to Hearth Grove; civic mission is not stated.",
+        "sessionId": "S12"
+      }
+    }
+  }
+}

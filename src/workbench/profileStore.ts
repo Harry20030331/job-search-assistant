@@ -13,8 +13,10 @@ const line = z.string().trim().max(2000);
 export const profileFields = z.object({
   fullName: line.min(1), email: z.union([z.literal(""), z.string().email()]), phone: line,
   summary: z.string().trim().min(1).max(16000), skills: z.array(line.min(1)).min(1).max(100),
-  education: z.array(z.object({ institution: line, degree: line, field: line }).strict()).max(40),
-  experiences: z.array(z.object({ employer: line, title: line, description: z.string().max(16000) }).strict()).max(60)
+  skillNotes: line.optional(),
+  projects: z.array(z.object({ name: line, dates: line, description: z.string().max(16000) }).strict()).max(60).optional(),
+  education: z.array(z.object({ institution: line, degree: line, field: line, dates: line.optional(), description: z.string().max(16000).optional() }).strict()).max(40),
+  experiences: z.array(z.object({ employer: line, title: line, dates: line.optional(), description: z.string().max(16000) }).strict()).max(60)
 }).strict();
 const digest = (text: string) => createHash("sha256").update(text).digest("hex");
 const queues = new Map<string, Promise<unknown>>();
@@ -54,7 +56,9 @@ export async function saveProfileEditor(root: string, input: unknown) {
     if ((previous.education?.length ?? 0) > command.fields.education.length || (previous.experiences?.length ?? 0) > command.fields.experiences.length) throw new Error("invalid_request");
     const f = command.fields;
     const mergeEntries = (key: "education" | "experiences") => f[key].map((entry, i) => ({ ...previous[key]?.[i], ...entry, ...(key === "experiences" && previous[key]?.[i]?.company !== undefined ? { company: (entry as { employer?: string }).employer } : {}) }));
-    const candidate = { ...previous, identity: { ...previous.identity, fullName: f.fullName },
+    if (f.projects && (previous.projects?.length ?? 0) > f.projects.length) throw new Error("invalid_request");
+    const candidate = { ...previous, ...(f.projects && { projects: f.projects.map((entry, i) => ({ ...previous.projects?.[i], ...entry })) }),
+      ...(f.skillNotes !== undefined && { skillNotes: f.skillNotes }), identity: { ...previous.identity, fullName: f.fullName },
       contact: { ...previous.contact, email: f.email, phone: f.phone }, summary: f.summary, skills: f.skills,
       education: mergeEntries("education"), experiences: mergeEntries("experiences"),
       _meta: { ...previous._meta, websiteProfileConfirmedAt: new Date().toISOString() } };
@@ -81,7 +85,7 @@ export async function saveWebsitePreferences(root: string, input: unknown) {
     return readProfileEditor(root);
   }
   const command = z.object({ token: z.string(), directions: z.array(line.min(1)), locations: z.array(line.min(1)),
-    flexibleDirection: z.boolean().optional(), flexibleLocation: z.boolean().optional(),
+    relocationAnswer: z.string().trim().max(800).optional(), flexibleDirection: z.boolean().optional(), flexibleLocation: z.boolean().optional(),
     workModes: z.array(z.enum(["remote", "hybrid", "onsite"])), feedback: z.string().trim().default("") }).strict().parse(input);
   if (!command.flexibleDirection && !command.directions.length) throw new Error("preference_direction_required");
   if (command.flexibleLocation === false && !command.locations.length) throw new Error("preference_location_required");
@@ -94,7 +98,7 @@ export async function saveWebsitePreferences(root: string, input: unknown) {
   if (context.token !== command.token) throw new Error("matching_context_changed");
   const rules = { categories: directions, locations, workModes: command.workModes,
     excludedCompanies: [], excludedJobIds: [], limit: 10, perCompany: 2 };
-  await saveMatchingPreferences(paths, { expectedToken: command.token, ...(!context.policy ? { initialRules: rules } : {}),
+  await saveMatchingPreferences(paths, { expectedToken: command.token, relocationAnswer: command.relocationAnswer, ...(!context.policy ? { initialRules: rules } : {}),
     feedback: { id: randomUUID(), text: command.feedback || "Updated search preferences on the website", reference: "Confirmed on Profile & preferences", at: new Date().toISOString(),
       patch: { categories: directions, locations, workModes: command.workModes } } });
   return readProfileEditor(root);

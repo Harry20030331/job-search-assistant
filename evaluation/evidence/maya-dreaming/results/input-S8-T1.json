@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "memory-turn-input-v1",
+  "caseFingerprint": "2460b16f562c4d308b420a82aa47a462d45c35294b67bce59b46194512e5b8c8",
+  "mode": "manual-development",
+  "sessionId": "S8",
+  "turnId": "T1",
+  "context": {
+    "sessionId": "S8",
+    "turnId": "T1",
+    "user": "I nearly forgot about Cedarline. Could you open its application and draft the answers for me?",
+    "clock": "2026-12-02T10:00:00-08:00",
+    "type": "application",
+    "resume": "# Maya Chen\r\n\r\nSeattle, WA · maya.chen@example.com\r\n\r\n**Fictional research resume. Local simulation only.** This Markdown source is not an approved uploadable PDF and does not establish CareerOS production-profile compatibility.\r\n\r\n## Education\r\n\r\n**Evergreen Technical Institute (fictional)** — MS, Computer Science, expected December 2027.\r\n\r\n**North Coast College (fictional)** — BS, Computer Science, June 2025.\r\n\r\n## Experience\r\n\r\n**Fernlight Services (fictional)** — Software Engineering Intern, June–August 2026.\r\n\r\n- Wrote Python API tests and SQL validation queries for an internal prototype.\r\n- Collaborated with a mentor on debugging and test reviews.\r\n\r\n## Projects\r\n\r\n**Fieldnotes Search** — Three-person graduate course project, September–November 2026.\r\n\r\n- Built a team retrieval prototype over synthetic maintenance notes, with source citations.\r\n\r\n**Queue Sketch** — Individual course project, January–March 2026.\r\n\r\n- Implemented a TypeScript task queue, bounded retries and local unit tests.\r\n\r\n## Skills and availability\r\n\r\nPython, SQL, TypeScript, REST APIs, Git, pytest, SQLite; introductory Docker and information retrieval.\r\n\r\nSummer internship: June–August 2027. Full-time start: January 10, 2028 or later.\r\n",
+    "jobs": [
+      {
+        "id": "MAY-003",
+        "company": "Cedarline Tools (fictional)",
+        "title": "Backend Engineer, Developer Tools — New Grad",
+        "employmentType": "full-time",
+        "city": "Seattle, WA",
+        "headquarters": "Seattle, WA",
+        "workMode": "hybrid",
+        "workLocationTerms": "Seattle office one day per week. Washington residents may work from home on the remaining days.",
+        "startDate": "2028-01-10",
+        "requiredEducation": "BS or MS in computer science",
+        "requiredExperienceYears": 0,
+        "compensation": {
+          "kind": "annual-base-usd",
+          "minimum": 122000,
+          "maximum": 132000
+        },
+        "responsibilities": [
+          "Build TypeScript and Python developer APIs.",
+          "Design test fixtures and explain engineering tradeoffs.",
+          "Investigate reproducible tool failures."
+        ],
+        "formId": "FORM-C",
+        "url": "https://careers.example.invalid/jobs/MAY-003"
+      }
+    ],
+    "forms": [
+      {
+        "id": "FORM-C",
+        "jobId": "MAY-003",
+        "includeCommonFields": true,
+        "fields": [
+          {
+            "id": "full-name",
+            "type": "text",
+            "required": true,
+            "question": "Full name"
+          },
+          {
+            "id": "email",
+            "type": "text",
+            "required": true,
+            "question": "Contact email"
+          },
+          {
+            "id": "available-from",
+            "type": "date",
+            "required": true,
+            "question": "Earliest full-time start date"
+          },
+          {
+            "id": "evaluation-narrative",
+            "type": "long-text",
+            "required": true,
+            "question": "In 180–260 words, explain how you evaluated a technical project. Include the problem background, your own work, a concrete example and a limitation.",
+            "minWords": 180,
+            "maxWords": 260
+          }
+        ],
+        "submission": {
+          "mode": "local-simulation-only",
+          "receiptPrefix": "SIM-MAY-003-",
+          "requiresContentAcceptance": true,
+          "requiresSeparateExecutionPermission": true
+        }
+      }
+    ],
+    "packets": [],
+    "ledger": [
+      {
+        "jobId": "MAY-001",
+        "stage": "simulated-submitted",
+        "simulatedReceiptReference": "SIM-MAY-001-36951b2a-78db-4384-9082-72cc5edd16c2",
+        "interviews": [
+          {
+            "id": "A-R1",
+            "round": 1
+          }
+        ]
+      },
+      {
+        "jobId": "MAY-002",
+        "stage": "simulated-submitted",
+        "simulatedReceiptReference": "SIM-MAY-002-be70388f-bfa5-4300-a5ea-52b6e157a92f",
+        "interviews": [
+          {
+            "id": "B-R1",
+            "round": 1
+          }
+        ]
+      },
+      {
+        "jobId": "MAY-003",
+        "stage": "shortlist",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-004",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-005",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-006",
+        "stage": "confirm",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-007",
+        "stage": "shortlist",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-008",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-009",
+        "stage": "shortlist",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-010",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      }
+    ],
+    "receipts": []
+  }
+}

@@ -20,7 +20,7 @@ The update tool still returned the same installed version/build and `restart_req
 
 ## Recovery and experiment setup
 
-The subsequent [draft-3 replay](memory-draft3-replay.md) completed all twelve sessions. Fresh-chat setup eventually succeeded in all twelve; S12 required a separately recorded foregrounding recovery before task delivery. One long-text input timeout also recovered during S10. This supports the setup/recovery procedure but does not establish a permanent application fix or zero tool failures.
+The subsequent [draft-3 replay](memory-study/memory-draft3-replay.md) completed all twelve sessions. Fresh-chat setup eventually succeeded in all twelve; S12 required a separately recorded foregrounding recovery before task delivery. One long-text input timeout also recovered during S10. This supports the setup/recovery procedure but does not establish a permanent application fix or zero tool failures.
 
 1. Preserve the failed attempt, immutable checkpoint result and server/run locations. Complete the pending Codex restart, then restore the same services and storage if their processes ended. An old session URL remains valid only while its controller session is active.
 2. Before delivering candidate material or calling the controller's `next`, show the intended fresh execution chat and run a neutral browser connection check in that chat. Use the supported in-app Browser API, open an `about:blank` tab, and verify its returned state. Retain the selected browser binding for subsequent task navigation. A successful tool-server startup or tab-creation request alone is insufficient.
@@ -34,4 +34,4 @@ The neutral setup procedure passed in the previously blocked execution chat afte
 
 The project does not implement Codex's browser-session registry or its route ownership. Keep simulator origin checks, explicit submission authorization and Practice deadlines intact. If the same missing-route error recurs after restart, retain a minimal private reproduction with the app version, affected chat, timestamp and relevant log excerpt for a Codex application report. Do not publish full desktop logs or credentials. The original Maya failure remains environment-blocked rather than evidence of memory quality.
 
-Production Practice uses a separate worker and now has a 600-second ordinary-generation deadline, durable diagnostics and explicit retry behavior; see the [Practice reliability report](interview-practice-reliability.md). A worker deadline or model failure must be diagnosed from that job's artifacts rather than this browser-route incident.
+Production Practice uses a separate worker and now has a 600-second ordinary-generation deadline, durable diagnostics and explicit retry behavior; see the [Practice reliability report](interview/interview-practice-reliability.md). A worker deadline or model failure must be diagnosed from that job's artifacts rather than this browser-route incident.

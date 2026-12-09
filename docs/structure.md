@@ -1,29 +1,29 @@
-# Structure and ownership
-
-Skills describe work; data holds inputs and progress; source code validates updates and renders the versioned interface.
+# Repository structure
 
 ```text
 CareerOS/
-  data/                              Confirmed personal workspace; never case seeds
-    profile/                         Candidate and three preference files
-    sessions/                        One conversation per JSON
-    opportunities/                   Jobs, progress and drafts
-    runtime/                         Queues, bindings and runner state
-  skills/matching/                   Intake, discovery and feedback
-  skills/submission/                 Application preparation and review
-  skills/interview/                  Interview preparation
-  src/                               Website, memory, storage and evaluator code
+  src/                         Product and evaluation code
+    cli/                       npm command entry points
+    workbench/                 Launch, onboarding and Profile
+    matching/                  Job discovery and ranking
+    review/                    Application status and review
+    interview/                 Interview preparation and practice
+    memory/                    Session history and preferences
+    memoryStudy/               Case runner, checkpoints and judging
+  skills/                      Agent workflows for matching, submission and interviews
+  examples/                    Fictional product inputs and saved application states
   evaluation/
-    cases/<case-id>/data/            Authored fictional initial data
-    runs/<case-id>/<run-id>/data/    Isolated working data
-    runs/<case-id>/<run-id>/results/ Captures, evidence and scores
-    job-pool/                        Shared pinned listings and provenance
-    tools/                           Dataset and grading helpers
-  docs/workflow-contract.md          Review and submission rules
-  docs/erica-evaluation-handoff.md   Chinese evaluation handoff
+    cases/                     Case scripts, initial data and checkpoint rubrics
+    job-pool/                  Pinned listings and source provenance
+    evidence/                  Saved trajectories, including maya-dreaming/
+    runs/                      Benchmark reports and locally generated run outputs
+    case-analysis/             Failure analysis and figures
+    tools/                     Dataset validation, judge calibration and scoring helpers
+  docs/                        Product guides, diagrams and research notes
+  scripts/                     Setup, verification and batch evaluation
 ```
 
-2026-11-22 layout maintenance: evaluation seeds now use data/profile/ and data/opportunities/. New research runs put controller/method state under data/runtime/, conversation exports under data/sessions/, and grading under results/. Legacy flat controller files remain readable. Historical evidence was relocated with per-file hash checks; original source snapshots and fingerprints were not rewritten. See the [Chinese handoff](erica-evaluation-handoff.md) for transport and migration exceptions. Root personal data/ is created only after profile confirmation.
+The [project README](../README.md) covers startup and the two Maya commands. The [evaluation guide](../evaluation/README.md) explains the outputs and the full benchmark.
 
 ## Single-user workspace
 
@@ -67,15 +67,15 @@ A flat private runtime has `data/opportunities.json`, `data/drafts/<job-id>.json
 
 Opportunity availability and application stage are distinct. Closing a posting does not erase submission evidence. Stable IDs bind records; visible row numbers are temporary. Drafts hydrate role headers from opportunities. An identity/CV/URL change invalidates old bindings. Domain interfaces use file locks, atomic writes and expected revisions.
 
-Interview reads the shared opportunity and resolved candidate profile through `src/interview/handoff.ts`; it does not create another authoritative job list. Business nodes live under its Python `interview/` package; old `evaluation.*` imports remain compatible. For ordinary work select `data/interviews/<opaque-key>/<new-run-id>/` or the equivalent inside an external candidate workspace through explicit output flags. Experiments retain separate ignored `runs/`. Account inbox/learning state and Google credentials retain their existing account-specific ignored locations; this is not an automatic migration. See [Interview storage](interview-storage.md) for authoritative locations and [Interview](interview.md) for commands.
+Interview reads the shared opportunity and resolved candidate profile through `src/interview/handoff.ts`; it does not create another authoritative job list. Business nodes live under its Python `interview/` package; old `evaluation.*` imports remain compatible. For ordinary work select `data/interviews/<opaque-key>/<new-run-id>/` or the equivalent inside an external candidate workspace through explicit output flags. Experiments retain separate ignored `runs/`. Account inbox/learning state and Google credentials retain their existing account-specific ignored locations; this is not an automatic migration. See [Interview storage](interview/interview-storage.md) for authoritative locations and [Interview](interview.md) for commands.
 
-The [interview workbench](interview-workbench.md) uses the same Review server's `/interviews` route and a candidate-bound `interviews/registry.json` containing IDs/revisions/provenance and run pointers. It reads preparation/debrief state through a bounded Python export. Shared lifecycle changes use the existing domain API before staging. Canonical profile/opportunity schemas and application approval behavior retain their existing contracts; shared navigation and direct-question views follow the versioned UI contract.
+The [interview workbench](interview/interview-workbench.md) uses the same Review server's `/interviews` route and a candidate-bound `interviews/registry.json` containing IDs/revisions/provenance and run pointers. It reads preparation/debrief state through a bounded Python export. Shared lifecycle changes use the existing domain API before staging. Canonical profile/opportunity schemas and application approval behavior retain their existing contracts; shared navigation and direct-question views follow the versioned UI contract.
 
 The source workflow's private archive and runtime are excluded. Inert regional and credential helper code remains for compatibility and test coverage, with no configured accounts, private data or active commands. It is not needed to start the workbench. Tests may use synthetic legacy storage to validate recovery; normal startup uses opportunities and per-job drafts.
 
 See [commands](commands.md), [candidate inputs](candidate-inputs.md), [UI contract](ui-contract.md), and [workflow contract](workflow-contract.md).
 
-The website loads the repository’s `data/` on startup. Older installations can resume their previously selected profile through their saved pointer. The website example copies the authored Alex case into a temporary isolated workspace and runs the same Status, Review and Profile interfaces. Closing its launch service removes that temporary copy.
+The website loads the repository’s `data/` on startup. Older installations can resume their previously selected profile through their saved pointer. Try example builds a temporary workspace from the [Alex product walkthrough](../src/workbench/walkthroughCase.ts), including the approved sample resume and five saved roles. The [research cases](../evaluation/cases/) supply the separate memory evaluator. Closing its launch service removes that temporary copy.
 
 ## Example and local workspace
 
@@ -87,15 +87,4 @@ The loader validates a staged copy before switching. It preserves previous data 
 
 For the older application and interview integration fixtures, select a saved checkpoint with `example:shortlist` or `example:review` while the service is stopped.
 
-The full directory tree and startup/loading commands are maintained in the repository README. The candidate bundle is copied as a unit; its README is documentation, not runtime input. Progress is loaded from the selected example when provided, otherwise starts empty, and then accumulates around that candidate. Working data is not a log of the examples directory. Deliberately improving the shareable fictional baseline is a separate reviewed change.
-
 Snapshot loading preserves only the host-local chat routing file across resets; old task and approval history remains in the backup. A running website runner is rejected before loading. Shared checkpoints are never updated by ordinary runtime edits.
-
-
-Maintenance — 2026-11-03: Working primary navigation is Profile / Status. Review and interview routes remain contextual Status tasks with return links; the Google connection route is presented as Settings under Profile. No storage ownership or directory layout changed.
-
-Maintenance — 2026-11-04: `src/memory/` owns the opt-in [session-memory research interface](session-memory.md). The isolated research root is independent of the selected user workspace; the product adapter uses the same source-link convention.
-
-Maintenance — 2026-11-14: `src/memoryStudy/` owns the isolated [Maya development simulator and manual controller](memory-pilot.md), with authored cases under `evaluation/cases/`. It uses `src/memory/` without modifying that shared interface. Controller/evaluator files are not served by its agent-facing HTTP routes; host filesystem isolation and native product input adapters remain separate integration work.
-
-Maintenance — 2026-11-14: `src/memoryStudy/replay.ts` defines current-turn execution handoffs and host-only candidate reference-prefix exports. The pilot captures immutable public before/after states and verbatim final replies for every turn. These are development collection interfaces, not a complete raw-tool recorder, independent execution sandbox or benchmark freeze.

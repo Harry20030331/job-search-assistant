@@ -1,11 +1,13 @@
 import { applyTheme } from "../workbench/theme.js";
 import { dataForTracker, filesInData } from "../storage/userWorkspace.js";
 import { loadCandidateProfile } from "../profile.js";
+import { seedExampleResumeBindings } from "../workbench/exampleResumeBindings.js";
 import { startDemoInterviewPreparation } from "../interview/demoPreparation.js";
 import { matchingContext } from "../matching/matching.js";
-import { serveWorkspaceFont } from "../workbench/assets.js";
+import { walkthroughProfile, walkthroughReview } from "../workbench/walkthroughView.js";
+import { serveWalkthroughAsset, serveWelcomeAsset, serveWorkspaceFont } from "../workbench/assets.js";
 import { SearchRefreshService, type SearchRefreshOptions } from "../workbench/searchRefresh.js";
-import { withSearchRefresh } from "../workbench/searchRefreshView.js";
+import { exampleRefreshMessage, withSearchRefresh } from "../workbench/searchRefreshView.js";
 import { interviewRequestHistory, requestInterviewWork, withInterviewRequests } from "../workbench/interviewRequests.js";
 import { readProfileEditor, saveProfileEditor, saveWebsitePreferences, saveWebsiteResume } from "../workbench/profileStore.js";
 import { renderProfilePage } from "../workbench/profileView.js";
@@ -29,7 +31,7 @@ import { readJobLibrary } from "../jobs/jobLibrary.js";
 import { renderReviewPage, renderUsStatusPage } from "./reviewViews.js";
 import { buildStatusView } from "./statusView.js";
 import { basename, dirname, join } from "node:path";
-import { readInterviewBoard } from "../interview/workbench.js";
+import { linkDemoInterview, readInterviewBoard } from "../interview/workbench.js";
 import { renderInterviewPage } from "../interview/interviewView.js";
 import { page, escapeText, renderAccountPage } from "../workbench/views.js";
 import { GoogleBridge, googleRoutes } from "../interview/googleBridge.js";
@@ -53,6 +55,8 @@ export interface ReviewServerOptions {
   workspaceRoot?: string;
   repositoryRoot?: string;
   welcomeUrl?: string;
+  /** The local five-role visitor walkthrough created by Try example. */
+  walkthrough?: boolean;
   searchRefresh?: SearchRefreshOptions;
 }
 
@@ -314,6 +318,8 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
         const body = `<main id="workspace-main" tabindex="-1"><nav class="task-context"><a href="/status/us">← Back to Status</a></nav><h1>${escapeText(job.title)}</h1><p>${escapeText(job.company)} · ${escapeText(job.location)}</p><section class="editor"><h2>Role overview</h2><p>${escapeText(job.note)}</p></section><p class="meta">Fictional role for the local demo.</p><a href="/status/us">View application progress →</a></main>`;
         send(response, 200, page(job.title, "status", body), "text/html; charset=utf-8"); return;
       }
+      if ((options.walkthrough || ["/assets/walkthrough-common.js", "/assets/walkthrough-profile.js", "/assets/walkthrough.css"].includes(url.pathname)) && request.method === "GET" && await serveWalkthroughAsset(url.pathname, response)) return;
+      if (request.method === "GET" && url.pathname === "/assets/careeros-mark.svg") { await serveWelcomeAsset(url.pathname, response); return; }
       if (request.method === "GET" && url.pathname === "/assets/InterVariable.woff2") { await serveWorkspaceFont(response); return; }
       if (request.method === "GET" && ["/", "/profile", "/status", "/status/us", "/review", "/interviews"].includes(url.pathname)) void refresh?.check("opened");
       if (request.method === "GET" && url.pathname === "/assets/interview-actions.js") {
@@ -325,7 +331,7 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
         assertBrowserMutationAuthority(request, address.port);
         const items = await readInterviewBoard(interviewPaths);
         send(response, 200, JSON.stringify({ csrf: interviewCsrf, notifications: await pendingNotices(interviewPaths, "website", items),
-          rounds: items.map(item => ({ id: item.entry.interviewId, revision: item.entry.revision, cancelled: item.entry.state === "cancelled",
+          rounds: items.map(item => ({ company: item.company, id: item.entry.interviewId, revision: item.entry.revision, cancelled: item.entry.state === "cancelled",
             current: item.snapshot?.freshness === "current", proposalId: item.snapshot?.proposal?.proposal_id,
             proposalStatus: item.snapshot?.proposal?.status, materialReady: Boolean(item.snapshot?.materials), generation: item.snapshot?.generation ?? null })) }), "application/json; charset=utf-8");
         return;
@@ -360,7 +366,10 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
         send(response, 200, JSON.stringify(await latestSearchStatus(workspaceRoot)), "application/json; charset=utf-8"); return;
       }
       if (request.method === "GET" && url.pathname === "/profile") {
-        send(response, 200, withSearchRefresh(renderProfilePage(await readProfileEditor(workspaceRoot))), "text/html; charset=utf-8"); return;
+        const data = await readProfileEditor(workspaceRoot);
+        const profile = options.walkthrough ? walkthroughProfile(data)
+          : withSearchRefresh(url.searchParams.has("settings") ? renderProfilePage(data) : walkthroughProfile(data, true));
+        send(response, 200, profile, "text/html; charset=utf-8"); return;
       }
       if (request.method === "GET" && url.pathname === "/settings/accounts") {
         send(response, 200, renderAccountPage(), "text/html; charset=utf-8"); return;
@@ -372,6 +381,15 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
         const applicationId = url.searchParams.get("application");
         const items = (await readInterviewBoard(interviewPaths)).filter(item => !applicationId || item.entry.applicationId === applicationId);
         const selectedInterviewId = url.searchParams.get("interview") ?? (applicationId ? items[0]?.entry.interviewId : undefined);
+        if (options.walkthrough) {
+          const profile = await loadCandidateProfile(interviewPaths.profilePath);
+          const name = String((profile.identity as { fullName?: string })?.fullName ?? "");
+          const projects = Array.isArray(profile.projects) ? profile.projects.flatMap(project =>
+            typeof project?.name === "string" && project.name.trim() ? [project.name] : []) : [];
+          send(response, 200, renderInterviewPage(items, selectedInterviewId, url.searchParams.get("view") ?? "preparation",
+            url.searchParams.get("filter") ?? "all", [], { name, projects }), "text/html; charset=utf-8");
+          return;
+        }
         const generatingPlanIds = (await interviewRequestHistory(workspaceRoot)).filter(request => request.action === "preparation" && ["delivered", "running"].includes(request.state)).map(request => request.interviewId);
         send(response, 200, withInterviewRequests(renderInterviewPage(items, selectedInterviewId,
           url.searchParams.get("view") ?? "overview", url.searchParams.get("filter") ?? "all", generatingPlanIds), (await readApplicationTracker(options.trackerPath)).applications.filter(item => !applicationId || item.applicationId === applicationId), selectedInterviewId ?? ""), "text/html; charset=utf-8");
@@ -379,6 +397,15 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
       }
       if (request.method === "GET" && url.pathname === "/review") {
         const view = await workflow();
+        if (options.walkthrough) {
+          const candidate = await loadCandidateProfile(interviewPaths.profilePath);
+          const projects = Array.isArray(candidate.projects) ? candidate.projects : [];
+          const project = projects.find(p => typeof p?.name === "string" && /replayable|failure analysis|recovery/i.test(String(p.description)));
+          const preparing = view.tasks.filter(task => task.action === "prepare" && ["queued", "running"].includes(task.state)).length;
+          const drafts = view.review.applications.filter(item => view.states.get(item.applicationId) === "in_review");
+          send(response, 200, walkthroughReview(drafts, preparing, project?.name), "text/html; charset=utf-8");
+          return;
+        }
         send(response, 200, await decorate(renderReviewPage(view.review, url.searchParams.get("application") ?? undefined, [], view.states, view.status.flatMap(item => item.applicationId ? [item.applicationId] : [])), view.version), "text/html; charset=utf-8");
         return;
       }
@@ -389,7 +416,7 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
       if (request.method === "GET" && url.pathname === "/status/us") {
         try {
           const view = await workflow();
-          send(response, 200, await decorate(refresh ? withSearchRefresh(renderUsStatusPage(view.status)) : renderUsStatusPage(view.status), view.version), "text/html; charset=utf-8");
+          send(response, 200, await decorate(refresh ? withSearchRefresh(renderUsStatusPage(view.status, false, undefined, options.walkthrough), options.walkthrough) : renderUsStatusPage(view.status), view.version), "text/html; charset=utf-8");
         } catch {
           send(response, 500, JSON.stringify({ ok: false, error: "request_failed" }), "application/json; charset=utf-8");
         }
@@ -404,6 +431,10 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
         if (!address || typeof address === "string") throw new Error("request_failed");
         assertBrowserMutationAuthority(request, address.port);
       }
+      if (options.walkthrough && request.method === "POST" && url.pathname === "/api/search") {
+        send(response, 409, JSON.stringify({ error: "example_fixed_shortlist", message: exampleRefreshMessage }), "application/json");
+        return;
+      }
       if (request.method === "POST" && url.pathname === "/api/interview/requests") {
         const result = await requestInterviewWork(workspaceRoot, options.repositoryRoot ?? workspaceRoot, await readJson(request, true), options.tasks?.mode ?? "codex");
         send(response, 200, JSON.stringify(result), "application/json; charset=utf-8"); return;
@@ -414,6 +445,7 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
           : url.pathname === "/api/preferences" ? await saveWebsitePreferences(workspaceRoot, body)
           : url.pathname === "/api/resumes" ? await saveWebsiteResume(workspaceRoot, body)
           : await requestWebsiteSearch(workspaceRoot, options.repositoryRoot ?? workspaceRoot, body, options.searchRefresh);
+        if (options.walkthrough) await seedExampleResumeBindings(workspaceRoot);
         send(response, 200, JSON.stringify(result), "application/json; charset=utf-8"); return;
       }
       if (request.method === "GET" && url.pathname === "/api/tasks") {
@@ -449,7 +481,9 @@ export async function startReviewServer(options: ReviewServerOptions): Promise<R
       if (request.method === "POST" && url.pathname === "/api/demo/interviews") {
         if (options.tasks?.mode !== "demo") throw new Error("demo_interview_unavailable");
         const body = await readJson(request, true);
-        const result = await startDemoInterviewPreparation(interviewPaths, workspaceRoot, options.repositoryRoot ?? workspaceRoot, body);
+        const result = options.walkthrough
+          ? await linkDemoInterview(interviewPaths, body)
+          : await startDemoInterviewPreparation(interviewPaths, workspaceRoot, options.repositoryRoot ?? workspaceRoot, body);
         send(response, 200, JSON.stringify(result), "application/json; charset=utf-8"); return;
       }
       if (request.method === "POST" && url.pathname === "/api/review/reopen") {

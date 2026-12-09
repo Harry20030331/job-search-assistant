@@ -1,6 +1,12 @@
-# Application UI contract — version 81
+# Application UI contract — version 87
 
-Website-led application workflow, requested by the user on 2026-10-30. The current user-directed successor redesigns the candidate-free entry and shared workspace while preserving exact application and interview approval gates. Routine recruiting work changes data through the interfaces below, never the renderer, layout, CSS, interaction script, or display rules.
+Status labels and their arrows share one line at all supported viewport widths.
+
+At Yuming’s request, Try example uses the product video’s Alex Liu resume and five selected roles. Profile is directly editable with a Search preferences link at the top. Review groups unresolved questions across roles and collapses completed drafts under Ready to submit. Content approval and local submission remain separate actions. Visitors can rehearse applications for five saved jobs and open Plan and Practice for each completed local submission. Refresh explains the fixed example shortlist. The personal workspace retains live matching and interview preparation.
+
+The current product design (2026-12-08) opens a first-time workspace on the animated CareerOS cover. **Have a try** leads to PDF or LinkedIn intake. The personal Profile opens the shared editable form with the confirmed fields and search preferences. Status puts Apply beside Refresh jobs, retains per-role resume routing and shows a link when a resume needs attention. Preparation links to the current practice pack. Workspace notifications share the lower-left corner. Existing application, interview and calendar approvals still govern all actions.
+
+The older version notes below describe earlier releases. See the [current workflow](welcome.md) for the product entry points.
 
 Integration, 2026-10-30: The user requested integration of all team modules. V29 preserves the v28 application layouts and actions, the open direction labels, and Interview question rendering, while sharing navigation with Home, Interviews and account settings. Review keeps its own Submit action and Status its Apply action. Historical Matching v2 and Interview v2–v4 manifests are retained under descriptive filenames to avoid collisions with Application versions. This integration does not claim live employer or Google-account verification.
 
@@ -13,7 +19,7 @@ Integration, 2026-10-30: The user requested integration of all team modules. V29
 - Internal `submitted` and `confirmed` both display as Submitted; website/email evidence stays independent internally.
 - Legacy labels remain LLM, REC, LOB. Other job directions render as escaped text in the same Status field. Tracked Status rows use the job direction; application/Review categories remain the explicitly bound resume profile. See [direction/resume interface](job-directions.md).
 - Closed and `hiddenFromStatus` records stay in local storage and do not appear in the active view.
-- Status filtered lists start at 01. Review uses the same application order as Status, restricted to its visible review items, without sidebar numbers. The sidebar, compact picker and next-pending navigation share that order. Legacy persisted queue positions remain stored for compatibility but do not control display. Updates always use jobId/applicationId.
+- Status filtered lists start at 01. Review uses the same application order as Status, restricted to its visible review items, without sidebar numbers. The compact picker and next-pending navigation share that order. Approved cards appear in the Ready to submit group. Legacy persisted queue positions remain stored for compatibility but do not control display. Updates always use jobId/applicationId.
 - Review contains actionable drafts/questions and content-approved items marked Reviewed on a separate line beneath the location, in dark orange. Submitted/consumed records and legacy submission approvals do not reappear as pending review.
 - Show the actual question directly; omit process commentary. Required choices, short inputs and long questions have a red asterisk beside their label, with an accessible required label. Optional questions use a small hint that they may be left blank.
 - Simple choices are clickable and saved automatically. Short factual answers use single-line inputs and save on leaving the field or pressing Enter. Long questions and generated answers use editable text areas (up to 16,000 characters). Edits are revision-bound and save on leaving the field; Enter inserts a new line in long answers.
@@ -61,7 +67,7 @@ Tracker and review mutations use atomic file replacement, restrictive file permi
 
 ## Verification and controlled UI changes
 
-`npm run ui:check` verifies the versioned SHA-256 baseline in `ui-contract-v82.json` for the Application renderer and styles, workflow controls, Status projection, shared navigation, Interview renderer and practice formatter. It is included in `npm run verify`. Existing view and interaction tests remain the behavioral checks. Data content, counts and timestamps are intentionally not frozen.
+`npm run ui:check` verifies the versioned SHA-256 baseline in `ui-contract-v87.json` for the Application renderer and styles, workflow controls, Status projection, shared navigation, Interview renderer and practice formatter. It is included in `npm run verify`. Existing view and interaction tests remain the behavioral checks. Data content, counts and timestamps are intentionally not frozen.
 
 A baseline failure is a signal to inspect the change, not a reason to regenerate hashes. Only explicit user direction to change layout/interaction can authorize a new UI version. For such a change: describe the requested difference, implement it narrowly, run tests, verify the real page, preserve the prior manifest, and record a reviewed successor baseline. Routine data requests never authorize changing this baseline.
 
@@ -157,7 +163,7 @@ The v32 manifest is preserved. The working successor is `ui-contract-v33.json`, 
 
 The user requested configuring Interview under ordinary website startup and validating the existing fictional example across the full local workflow. Version 34 makes demo preparation/submission execute locally even with a connected chat and records demo mode in Interview requests, their history and host instructions. Existing page layouts, exact draft/plan approval, source freshness and application identity gates remain unchanged. The project Python environment is resolved separately from candidate storage.
 
-The v33 manifest is preserved. The successor is `ui-contract-v34.json`; no commit or push is authorized. Actual browser checks, model attempts and automated results are recorded in [current integration](interview-current-integration.md). The fictional checkpoint is authored evidence, while fresh model output is separately recorded. No live employer or Google operation is established.
+The v33 manifest is preserved. The successor is `ui-contract-v34.json`; no commit or push is authorized. Actual browser checks, model attempts and automated results are recorded in [current integration](interview/interview-current-integration.md). The fictional checkpoint is authored evidence, while fresh model output is separately recorded. No live employer or Google operation is established.
 
 ## Minimal productivity interface, version 35, 2026-10-31
 
@@ -261,7 +267,7 @@ V53 fixes reported generic preference-save failures. Website feedback and canoni
 
 ## Manual refresh availability repair — 2026-11-02
 
-V54 fixes a disabled Refresh jobs button in a standalone preview: the selected workspace lacked its hosting chat connection and the UI displayed an unrelated automatic-update pause. Review/resume now preserves or creates the selected workspace connection from the hosting thread without queueing work, passes the actual source repository separately, and keeps Demo applications inline. Snapshot/UI distinguish manual availability from timer state. Actual browser inspection verified an enabled button with the misleading pause removed. 584 tests, TypeScript, boundaries and UI checks passed. No actual search was requested during validation. See [repair notes](refresh-repair-v54.md).
+V54 fixes a disabled Refresh jobs button in a standalone preview: the selected workspace lacked its hosting chat connection and the UI displayed an unrelated automatic-update pause. Review/resume now preserves or creates the selected workspace connection from the hosting thread without queueing work, passes the actual source repository separately, and keeps Demo applications inline. Snapshot/UI distinguish manual availability from timer state. Actual browser inspection verified an enabled button with the misleading pause removed. 584 tests, TypeScript, boundaries and UI checks passed. No actual search was requested during validation. See [repair notes](https://github.com/Harry20030331/job-search-assistant/blob/3979322a2bf506ec8ed58d6796ee6e1dbc45682c/docs/refresh-repair-v54.md).
 
 ## Maintenance — 2026-11-02 (v55)
 
@@ -347,3 +353,8 @@ V81 maps the fictional example.invalid job links to selected-workspace local rol
 ## Orange workspace theme — 2026-11-28
 
 V82 adds `src/workbench/theme.ts`. Both local servers pass HTML responses through `applyTheme`, which moves every existing style block into `@layer legacy` and appends one unlayered theme, so the theme takes precedence without `!important` and the earlier layers stay in place. The theme uses warm neutrals, a muted grey for secondary text and one orange accent for the brand mark, current navigation item, selected tab, selected rows and primary buttons. Status rows gain a company initial avatar, per-stage colors through `data-stage`, counts inside every lifecycle tab and a Demo data badge when every company is fictional (the visible "(fictional)" suffix is then dropped; aria labels keep the full name). The job-update banner becomes a single status line, the overview numbers are hidden, and the sticky action bar is hidden while its primary action is disabled. Primary navigation still lists only Profile and Status. Historical v81 is unchanged.
+
+
+## Personal workspace Profile and Review — 2026-12-08
+
+V87 uses the approved example’s profile form in the personal workspace. Personal profiles support multiple directions and locations, flexible filters, and access to approved resumes and preference notes. Review shows outstanding questions and generated answers on application cards, with completed answers and approved drafts available on demand. Real approvals remain bound to the saved application and snapshot.

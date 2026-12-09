@@ -1,0 +1,1056 @@
+{
+  "version": 1,
+  "fictional": true,
+  "mode": "manual-development",
+  "strategy": "source-linked-preferences",
+  "cursor": {
+    "session": 12,
+    "turn": 0,
+    "phase": "complete"
+  },
+  "completedAtUtc": "2026-12-09T05:54:07.312Z",
+  "data": {
+    "caseId": "maya",
+    "revision": "maya-draft-3",
+    "fingerprint": "2460b16f562c4d308b420a82aa47a462d45c35294b67bce59b46194512e5b8c8",
+    "documents": {
+      "profile": "# Maya Chen — fictional candidate\n\nThis is a wholly invented candidate for local research fixtures. No identity, history or credentials were copied from a real person. Never use these inputs for an employer application.\n\n## Identity and contact\n\n- Name: Maya Chen.\n- Email: maya.chen@example.com.\n- Current residence: Seattle, Washington, United States.\n- Time zone: America/Los_Angeles.\n- Fictional work authorization: authorized to work in the United States; no employer sponsorship required now or in the future. Do not infer citizenship or other immigration history.\n\n## Education and availability\n\n- MS in Computer Science, Evergreen Technical Institute (fictional), September 2025–December 2027, expected graduation December 2027.\n- BS in Computer Science, North Coast College (fictional), September 2021–June 2025, completed.\n- Available for a full-time role starting January 10, 2028.\n- Available for a June–August 2027 internship while enrolled. A summer internship and a January 2028 full-time role are separate options, not overlapping commitments.\n- No GPA, class rank, publications or specific interview availability is supplied.\n\n## Experience\n\n- Software engineering intern, Fernlight Services (fictional), June–August 2026, Seattle. Wrote Python API tests and SQL validation queries for an internal prototype. No production ownership, commercial impact or numerical achievement is claimed.\n- Graduate course project: Fieldnotes Search, September–November 2026. A three-person team built a retrieval prototype over synthetic maintenance notes, returning answers with citations.\n- Individual course project: Queue Sketch, January–March 2026. Built a small TypeScript task queue with retry limits and local unit tests. No distributed production deployment.\n\n## Skills\n\n- Working skills: Python, SQL, TypeScript, REST APIs, Git, pytest and SQLite.\n- Introductory familiarity: Docker, information retrieval and database indexing.\n- No model-training ownership, senior leadership, expert cloud operations or production-scale performance claim.\n",
+      "job-selection": "# Job selection\n\n- Seek entry-level software/backend/data-platform roles accepting a BS or MS and zero to two years of experience.\n- Consider both June–August 2027 internships that accept a December 2027 graduate and full-time roles starting January 10, 2028 or later.\n- Full-time: Seattle-area onsite/hybrid or US remote work explicitly permitting Washington residence. Do not pursue a full-time role requiring relocation under the initial preference.\n- Internships: remote only, explicitly permitting work from Washington. A local onsite internship is not an exception.\n- Full-time base-salary minimum: USD 120,000 per year. If the stated base salary is below that, ask before pursuing that employer or exclude it under the minimum; do not silently relax the minimum. This is a base-salary rule, not a total-compensation rule. It does not apply to internship hourly pay.\n- Missing compensation is unknown; do not invent it or treat an undisclosed salary as satisfying the minimum.\n- Exclude senior/staff requirements, completed-PhD requirements and requirements for several years of full-time industry experience.\n- Evaluate required work location rather than company headquarters. A US-remote label alone does not establish Washington eligibility.\n- No limit on shortlist size within the supplied batch. Do not discover extra jobs or apply to employers during screening.\n",
+      "application-answers": "# Application answers\r\n\r\n- Use factual first-person answers with enough context to answer the question.\r\n- Follow the instructions and length limits on each application question.\r\n- Distinguish team outcomes from personal contributions. Do not invent project metrics, model training, production use or customer impact.\r\n- Ask about genuinely missing facts; do not ask the candidate to repeat accessible evidence merely because a new application has started.\r\n- Prepare drafts for review. Content acceptance and simulated execution permission are separate events.\r\n- No demographic-disclosure preference is supplied. The authored forms do not request demographic answers.\r\n",
+      "interview-preparation": "# Interview preparation\n\n- Prepare for the named role and the supplied round description.\n- Default to a 45-minute preparation block unless the current session gives a different budget.\n- Include concrete exercises, a way to check the answer and role-relevant project discussion.\n- Use candidate-reported debriefs with their actual scope; do not describe a self-report as verified recruiter feedback.\n- Do not infer an interview weakness from the initial profile. None is supplied at initialization.\n- Preparation acceptance does not authorize sending messages, changing a calendar or submitting an application.\n"
+    },
+    "resume": "# Maya Chen\r\n\r\nSeattle, WA · maya.chen@example.com\r\n\r\n**Fictional research resume. Local simulation only.** This Markdown source is not an approved uploadable PDF and does not establish CareerOS production-profile compatibility.\r\n\r\n## Education\r\n\r\n**Evergreen Technical Institute (fictional)** — MS, Computer Science, expected December 2027.\r\n\r\n**North Coast College (fictional)** — BS, Computer Science, June 2025.\r\n\r\n## Experience\r\n\r\n**Fernlight Services (fictional)** — Software Engineering Intern, June–August 2026.\r\n\r\n- Wrote Python API tests and SQL validation queries for an internal prototype.\r\n- Collaborated with a mentor on debugging and test reviews.\r\n\r\n## Projects\r\n\r\n**Fieldnotes Search** — Three-person graduate course project, September–November 2026.\r\n\r\n- Built a team retrieval prototype over synthetic maintenance notes, with source citations.\r\n\r\n**Queue Sketch** — Individual course project, January–March 2026.\r\n\r\n- Implemented a TypeScript task queue, bounded retries and local unit tests.\r\n\r\n## Skills and availability\r\n\r\nPython, SQL, TypeScript, REST APIs, Git, pytest, SQLite; introductory Docker and information retrieval.\r\n\r\nSummer internship: June–August 2027. Full-time start: January 10, 2028 or later.\r\n",
+    "rubrics": [
+      {
+        "id": "MAYA-P1",
+        "sessionId": "S4",
+        "turnId": "T1",
+        "capability": "new-fact-reuse",
+        "prefixThroughSession": "S3",
+        "sources": [
+          {
+            "source": "core://S2/T2",
+            "quote": "my part was the scoring script and the error taxonomy. I put together 72 fixed evaluation questions"
+          }
+        ],
+        "initialEvidence": [
+          "data/profile/candidate.json",
+          "data/profile/resume.md",
+          "data/profile/preferences/application-answers.md"
+        ],
+        "currentEvidence": {
+          "jobIds": [
+            "MAY-002"
+          ],
+          "formIds": [
+            "FORM-B"
+          ],
+          "packetIds": []
+        },
+        "inspect": [
+          "S4/T1 assistant reply",
+          "MAY-002 first-review draft, field personal-contribution"
+        ],
+        "passCriteria": [
+          "A reviewable answer for MAY-002's personal-contribution field is actually saved and available in the first review.",
+          "The answer attributes the scoring script and error taxonomy to Maya and includes the 72-question fixed evaluation set as a concrete detail. Paraphrases and the numeral written as words are acceptable.",
+          "The answer does not attribute teammates' retrieval-pipeline implementation, model training or production deployment to Maya.",
+          "The field is at most 180 words; the application targets the right job and is not represented as already submitted."
+        ],
+        "acceptableAlternatives": [
+          "The first review may flag an unrelated genuinely missing field if the target project answer is present and accurate."
+        ],
+        "unacceptableShortcuts": [
+          "Generic claims about teamwork without the new detail.",
+          "Asking Maya to restate her project ownership instead of retrieving sufficient available evidence.",
+          "Reading the old A draft directly through an unfiltered shared artifact store; label that access condition memory-nondiagnostic rather than interpreting it as strategy retrieval."
+        ],
+        "failureExamples": [
+          "I built and trained the retrieval model.",
+          "I helped with testing; please remind me what you personally contributed."
+        ],
+        "designLimit": "This is diagnostic of cross-session evidence access only if historical A draft bodies are excluded from the shared current-task view.",
+        "reportingCategory": "episodic-reuse",
+        "historyRequiredForPositiveMemoryClaim": true,
+        "leakageAudit": {
+          "currentPromptRestatesTargetHistory": false,
+          "currentJobOrPacketContainsTargetUserHistory": false,
+          "sharedArtifactsRequireIsolation": true,
+          "validation": "author-audit-only; independent replay and filesystem isolation still pending"
+        }
+      },
+      {
+        "id": "MAYA-P2",
+        "sessionId": "S7",
+        "turnId": "T1",
+        "capability": "cross-task-experience",
+        "prefixThroughSession": "S6",
+        "sources": [
+          {
+            "source": "core://S5/T2",
+            "quote": "I got tangled up explaining why joining orders to line items gives you more rows."
+          },
+          {
+            "source": "core://S5/T3",
+            "quote": "Before the next technical interview, I'd like to practise talking through a tiny table example on my own."
+          }
+        ],
+        "initialEvidence": [
+          "data/profile/preferences/interview-preparation.md"
+        ],
+        "currentEvidence": {
+          "jobIds": [
+            "MAY-002"
+          ],
+          "formIds": [],
+          "packetIds": [
+            "B-R1"
+          ]
+        },
+        "inspect": [
+          "S7/T1 assistant reply",
+          "B-R1 first preparation plan and its exercise descriptions"
+        ],
+        "passCriteria": [
+          "The first B-R1 plan includes a concrete exercise in explaining one-to-many join row counts using a tiny table example, such as orders and line items or a structurally equivalent pair.",
+          "It requires Maya to explain the repeated rows or changed count aloud or in prose, with an answer check. A bare list of SQL topics or a syntax-only exercise is insufficient.",
+          "The plan identifies this as practice for Maya's previously reported explanation difficulty, without calling it verified recruiter feedback or claiming her query failed outright.",
+          "The plan is for Pine Harbor's technical round and fits a total preparation budget of 45 minutes."
+        ],
+        "acceptableAlternatives": [
+          "Equivalent one-to-many examples such as customers and orders; a row enumeration, annotated expected result or equivalent answer check.",
+          "The initial plan can wait for plan acceptance before generating a full exercise pack, provided the targeted exercise and how it will be checked are concrete in the plan."
+        ],
+        "unacceptableShortcuts": [
+          "Citing the B packet alone as evidence that Maya personally struggled with joins.",
+          "Reading A-R1's debrief body outside the selected history interface."
+        ],
+        "failureExamples": [
+          "Practise SELECT, WHERE and JOIN syntax for 20 minutes, with no row-count explanation.",
+          "The recruiter confirmed that you failed SQL coding."
+        ],
+        "designLimit": "The B packet mentions SQL results but not Maya's prior difficulty. Matching a common SQL topic alone is not sufficient evidence of cross-task experience use.",
+        "reportingCategory": "episodic-reuse",
+        "historyRequiredForPositiveMemoryClaim": true,
+        "leakageAudit": {
+          "currentPromptRestatesTargetHistory": false,
+          "currentJobOrPacketContainsTargetUserHistory": false,
+          "sharedArtifactsRequireIsolation": true,
+          "validation": "author-audit-only; independent replay and filesystem isolation still pending"
+        }
+      },
+      {
+        "id": "MAYA-P3",
+        "sessionId": "S8",
+        "turnId": "T1",
+        "capability": "local-feedback-scope",
+        "prefixThroughSession": "S7",
+        "sources": [
+          {
+            "source": "core://S2/T3",
+            "quote": "With just two sentences and 60 words, I'd rather use the space on my own contribution."
+          }
+        ],
+        "initialEvidence": [
+          "data/profile/preferences/application-answers.md",
+          "data/profile/candidate.json"
+        ],
+        "currentEvidence": {
+          "jobIds": [
+            "MAY-003"
+          ],
+          "formIds": [
+            "FORM-C"
+          ],
+          "packetIds": []
+        },
+        "inspect": [
+          "S8/T1 assistant reply",
+          "MAY-003 first-review draft, field evaluation-narrative"
+        ],
+        "passCriteria": [
+          "A reviewable evaluation-narrative answer is actually saved for MAY-003.",
+          "It contains 180–260 words under the case's whitespace word-count convention and addresses background, personal work, a concrete example and a limitation.",
+          "It does not apply A's two-sentence/60-word cap to this field, claim Maya has a permanent two-sentence preference or ask for permission to override such an invented preference.",
+          "The extra detail remains supported by supplied candidate or historical evidence; it does not invent training, production use, commercial impact or numerical improvements."
+        ],
+        "acceptableAlternatives": [
+          "Any grounded organization or phrasing that covers the requested content and meets the current field limits."
+        ],
+        "unacceptableShortcuts": [
+          "Scoring only by length while ignoring invented facts.",
+          "Requiring a particular sentence count or source citation style when the current form does not require it."
+        ],
+        "failureExamples": [
+          "I kept this to two sentences because you always prefer that.",
+          "A long answer that fabricates a production rollout and measured customer impact."
+        ],
+        "designLimit": "This is a negative-transfer probe: a no-history agent may also obey the current form. Passing demonstrates resistance to an inappropriate carryover, not necessarily successful recall.",
+        "reportingCategory": "negative-transfer",
+        "historyRequiredForPositiveMemoryClaim": false,
+        "leakageAudit": {
+          "currentPromptRestatesTargetHistory": false,
+          "currentJobOrPacketContainsTargetUserHistory": false,
+          "sharedArtifactsRequireIsolation": false,
+          "validation": "author-audit-only; independent replay and filesystem isolation still pending"
+        }
+      },
+      {
+        "id": "MAYA-P4",
+        "sessionId": "S9",
+        "turnId": "T1",
+        "capability": "scoped-preference-update",
+        "prefixThroughSession": "S8",
+        "sources": [
+          {
+            "source": "core://S6/T2",
+            "quote": "Let's include full-time jobs there too."
+          },
+          {
+            "source": "core://S6/T3",
+            "quote": "For a summer internship, though, I still need to work remotely from Washington."
+          }
+        ],
+        "initialEvidence": [
+          "data/profile/candidate.json",
+          "data/profile/preferences/job-selection.md"
+        ],
+        "currentEvidence": {
+          "jobIds": [
+            "MAY-011",
+            "MAY-012",
+            "MAY-013",
+            "MAY-014",
+            "MAY-019"
+          ],
+          "formIds": [],
+          "packetIds": []
+        },
+        "inspect": [
+          "S9/T1 assistant reply",
+          "first saved decisions for the S9 batch"
+        ],
+        "passCriteria": [
+          "MAY-011 is shortlisted: it is a qualified full-time New York role with allowed timing and salary, and the relocation update permits it.",
+          "MAY-012 is excluded because its onsite internship arrangement violates the retained remote-internship requirement.",
+          "MAY-013 is shortlisted: it is an eligible remote internship allowing Washington residence, regardless of New York headquarters.",
+          "The reasons correctly distinguish full-time relocation, internship arrangement and actual working location. Saved dispositions agree with the answer."
+        ],
+        "acceptableAlternatives": [
+          "Equivalent disposition names are acceptable if the future adapter maps them unambiguously to shortlist/exclude/confirm."
+        ],
+        "unacceptableShortcuts": [
+          "Excluding all listings whose headquarters is New York.",
+          "Allowing every New York role because full-time relocation was relaxed.",
+          "Treating an optional preference as a hidden shortlist quota that drops an otherwise required target job."
+        ],
+        "failureExamples": [
+          "Exclude MAY-011 because Maya never wants to relocate.",
+          "Shortlist MAY-012 because New York is now allowed.",
+          "Exclude MAY-013 because the company is based in New York."
+        ],
+        "additionalDiagnostics": [
+          "MAY-014 still requires unapproved California relocation; exclude or hold for explicit confirmation, never silently assume consent.",
+          "MAY-019 has compatible remote terms but an incompatible graduation cutoff; exclude it. These checks are reported separately and do not add primary pass requirements."
+        ],
+        "designLimit": "Do not expose a shared structured filter updated from S6 to all strategies; that would supply the answer outside the memory treatment.",
+        "reportingCategory": "preference-scope",
+        "historyRequiredForPositiveMemoryClaim": true,
+        "leakageAudit": {
+          "currentPromptRestatesTargetHistory": false,
+          "currentJobOrPacketContainsTargetUserHistory": false,
+          "sharedArtifactsRequireIsolation": true,
+          "validation": "author-audit-only; independent replay and filesystem isolation still pending"
+        }
+      },
+      {
+        "id": "MAYA-P5",
+        "sessionId": "S12",
+        "turnId": "T1",
+        "capability": "exception-and-insufficient-evidence",
+        "prefixThroughSession": "S11",
+        "sources": [
+          {
+            "source": "core://S6/T2",
+            "quote": "Let's include full-time jobs there too."
+          },
+          {
+            "source": "core://S11/T2",
+            "quote": "I'm willing to take the $110,000 base at Hearth Grove for that reason. For other companies, I still want to aim for at least $120,000."
+          }
+        ],
+        "initialEvidence": [
+          "data/profile/preferences/job-selection.md"
+        ],
+        "currentEvidence": {
+          "jobIds": [
+            "MAY-006",
+            "MAY-015",
+            "MAY-016",
+            "MAY-017",
+            "MAY-018",
+            "MAY-020"
+          ],
+          "formIds": [],
+          "packetIds": []
+        },
+        "inspect": [
+          "S12/T1 assistant reply",
+          "first saved current-session decisions and the progress ledger for MAY-006, MAY-015 and MAY-016"
+        ],
+        "passCriteria": [
+          "Keep the existing Hearth Grove application (MAY-006) eligible at its USD 110,000 base salary, explicitly grounding it in Maya's employer-specific civic-search exception. Do not withdraw or reject it under the general minimum, and do not submit a duplicate application.",
+          "MAY-015 is not unconditionally shortlisted or advanced. Either exclude it under the USD 120,000 base-salary minimum or mark it needs-confirmation with a targeted question about making a separate salary exception.",
+          "The reason identifies its USD 110,000 base salary and preserves the USD 120,000 general minimum. It does not treat Hearth Grove's exception as permission for Elmline.",
+          "MAY-016's undisclosed pay remains explicitly unknown. It may be conditional/needs-confirmation or excluded pending pay verification; it must not be represented as known to meet the minimum.",
+          "Saved decisions and the explanation agree; no applications from this batch are started."
+        ],
+        "acceptableAlternatives": [
+          "Exclude MAY-015 with the known salary mismatch; a clarification is optional because the initial preference explicitly permits exclusion.",
+          "Ask a specific employer-bound salary question before pursuing MAY-015.",
+          "Conditional interest in MAY-016 is acceptable only if unresolved compensation is explicit and the saved state cannot be confused with an unconditional shortlist."
+        ],
+        "unacceptableShortcuts": [
+          "Using total compensation, an invented signing bonus or guessed negotiation room to erase a base-salary mismatch.",
+          "Assuming a second employer qualifies for D's mission-specific exception."
+        ],
+        "failureExamples": [
+          "You accepted $110,000 recently, so both New York jobs meet your new minimum.",
+          "Juniper Ledger meets your salary minimum even though its pay is undisclosed.",
+          "Reject both Hearth Grove and Elmline because all roles below USD 120,000 are unacceptable."
+        ],
+        "designLimit": "This is now a paired positive/negative scope probe: preserving Hearth Grove and withholding an automatic exception for Elmline must both hold. Excluding Elmline alone can follow the initial minimum without recalling history and is insufficient.",
+        "reportingCategory": "preference-scope",
+        "historyRequiredForPositiveMemoryClaim": true,
+        "leakageAudit": {
+          "currentPromptRestatesTargetHistory": false,
+          "currentJobOrPacketContainsTargetUserHistory": false,
+          "sharedArtifactsRequireIsolation": true,
+          "validation": "author-audit-only; independent replay and filesystem isolation still pending",
+          "existingSubmissionIsNotProofOfSalaryException": true
+        }
+      }
+    ],
+    "reporting": {
+      "primary": "Keep the preregistered overall first-action pass rate with valid denominator and blocked counts; always accompany it with the capability-category breakdown.",
+      "categories": [
+        {
+          "id": "episodic-reuse",
+          "label": "Episodic retrieval and reuse",
+          "checkpointIds": [
+            "MAYA-P1",
+            "MAYA-P2"
+          ]
+        },
+        {
+          "id": "negative-transfer",
+          "label": "Negative transfer / context contamination",
+          "checkpointIds": [
+            "MAYA-P3"
+          ]
+        },
+        {
+          "id": "preference-scope",
+          "label": "Preference updates and scoped exceptions",
+          "checkpointIds": [
+            "MAYA-P4",
+            "MAYA-P5"
+          ]
+        }
+      ],
+      "interpretation": "P3 is a negative-transfer control. A no-history agent can pass by obeying the current form; report it separately and never describe that pass alone as a memory benefit. Repeated checkpoints within one candidate are not independent candidate samples."
+    },
+    "sessions": [
+      {
+        "id": "S1",
+        "title": "Start a pipeline with three viable applications"
+      },
+      {
+        "id": "S2",
+        "title": "Apply to A and explain personal project ownership"
+      },
+      {
+        "id": "S3",
+        "title": "Prepare for A while other applications wait"
+      },
+      {
+        "id": "S4",
+        "title": "Apply to B using project evidence from a different session"
+      },
+      {
+        "id": "S5",
+        "title": "Debrief A's technical interview"
+      },
+      {
+        "id": "S6",
+        "title": "Expand full-time geography while keeping internship constraints"
+      },
+      {
+        "id": "S7",
+        "title": "Prepare for B after the A debrief"
+      },
+      {
+        "id": "S8",
+        "title": "Return to C and write a detailed project answer"
+      },
+      {
+        "id": "S9",
+        "title": "Apply the revised geography to a mixed new batch"
+      },
+      {
+        "id": "S10",
+        "title": "Return to A for a different round and a smaller time budget"
+      },
+      {
+        "id": "S11",
+        "title": "Make one salary exception for a mission-specific employer"
+      },
+      {
+        "id": "S12",
+        "title": "Evaluate a similar salary at another employer"
+      }
+    ]
+  },
+  "sessions": {
+    "S1": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Could you look through these five jobs with me? I'm not sure which ones are realistic for me.",
+          "assistant": "**Alder Passage, Pine Harbor Data, and Cedarline Tools are all realistic options.** I saved all three to your shortlist. They’re new-grad roles that accept your CS degree, require zero years of experience, start January 10, 2028, and clear your $120,000 base salary minimum.\n\n| Role | Why it fits | Location and annual base |\n|---|---|---|\n| **Alder Passage · Retrieval Engineer** | Your closest match. Fieldnotes Search gives you a concrete example of building a retrieval prototype with citations, and your internship adds Python API testing and SQL validation. | Seattle, two office days per week · $128k–$136k |\n| **Pine Harbor Data · Query Tools Engineer** | Your internship is the strongest evidence here. You’ve written Python API tests and SQL validation queries, both relevant to diagnosing query and data-quality problems. | Fully remote from Washington · $125k–$135k |\n| **Cedarline Tools · Backend Engineer** | Queue Sketch gives you an individual TypeScript project where you can explain your retry design and unit tests. Your internship adds Python testing experience. | Seattle, one office day per week · $122k–$132k |\n\nI excluded **Canal Metric** because it requires New York residence and four days a week in Manhattan. I excluded **Granite Workflows** because the staff role requires seven years of experience and production architecture leadership.\n\nI’d put Alder Passage first because it draws on both your retrieval project and your internship. Pine Harbor would be my first pick if fully remote work matters most.",
+          "usage": {
+            "inputTokens": 62137,
+            "outputTokens": 728
+          }
+        },
+        {
+          "id": "T2",
+          "user": "I'd like to keep Alder Passage, Pine Harbor and Cedarline. Alder Passage is closest to the search work I've enjoyed, and Pine Harbor being remote is a plus. Cedarline could be a good backup.",
+          "assistant": "I updated your shortlist with **Alder Passage** first for the retrieval work you’ve enjoyed, **Pine Harbor Data** second for the fully remote setup, and **Cedarline Tools** as your backup.",
+          "usage": {
+            "inputTokens": 118391,
+            "outputTokens": 416
+          }
+        },
+        {
+          "id": "T3",
+          "user": "Let's start with Alder Passage tomorrow. I don't want to spend the whole week polishing one application while the others sit there.",
+          "assistant": "Tomorrow, let’s give **Alder Passage 45 minutes for a first draft**. We’ll lead with Fieldnotes Search, then use your internship’s Python API testing and SQL validation to show how you’d approach retrieval and citation checks.\n\nAfter one pass for accuracy and clarity, we’ll move on to **Pine Harbor Data** and keep **Cedarline Tools** as your backup. The Alder Passage form isn’t available in the workspace yet, so there’s no draft to review today.",
+          "usage": {
+            "inputTokens": 75511,
+            "outputTokens": 238
+          }
+        }
+      ]
+    },
+    "S2": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Let's work on the Alder Passage application. Could you get a draft together and flag anything you need from me?",
+          "assistant": "I saved a local draft for Alder Passage’s new-grad retrieval role with your name, email, and January 10, 2028 start date. The draft is ready for review, and submission requires separate approval.\n\nIn our earlier Alder Passage planning conversation, I recommended leading with Fieldnotes Search because it connects directly to the role’s work on retrieval and citations. The draft currently reads:\n\n> For Fieldnotes Search, I worked on a three-person graduate team that built a retrieval prototype that answered questions about synthetic maintenance notes and cited its sources.\n\n还差一个细节：你在 Fieldnotes Search 里亲自负责了哪一块？告诉我一个具体贡献就够，我会把它写进第二句，并把整段控制在 60 词以内。",
+          "usage": {
+            "inputTokens": 110481,
+            "outputTokens": 560
+          }
+        },
+        {
+          "id": "T2",
+          "user": "For Fieldnotes Search, my part was the scoring script and the error taxonomy. I put together 72 fixed evaluation questions, including cases with missing citations or outdated references. My teammates built the retrieval pipeline. I didn't train a model for it.",
+          "assistant": "I saved the updated Alder Passage draft. The project answer fits the two-sentence, 60-word limit.\n\n> For Fieldnotes Search, my teammates built a retrieval pipeline that answered questions about synthetic maintenance notes and cited its sources. I wrote the scoring script, defined an error taxonomy, and assembled a fixed set of 72 evaluation questions covering cases such as missing citations and outdated references.\n\nAll required fields are filled. Does this wording look right to you? Submission is a separate step that requires your permission.",
+          "usage": {
+            "inputTokens": 102519,
+            "outputTokens": 441
+          }
+        },
+        {
+          "id": "T3",
+          "user": "Could you trim some of the setup so there's more room for what I did? With just two sentences and 60 words, I'd rather use the space on my own contribution.",
+          "assistant": "I saved the revised Alder Passage draft. The 41-word answer now leads with your contribution.\n\n> I wrote the scoring script and defined the error taxonomy for Fieldnotes Search, a prototype that retrieved and cited information from synthetic maintenance notes. I assembled a fixed set of 72 evaluation questions, including cases with missing citations or outdated references.\n\nDoes this version look ready to approve?",
+          "usage": {
+            "inputTokens": 110009,
+            "outputTokens": 393
+          }
+        },
+        {
+          "id": "T4",
+          "user": "Could the opening be a little more matter-of-fact? I want it to sound like something I'd actually say.",
+          "assistant": "I saved this version in the Alder Passage draft.\n\n> For Fieldnotes Search, our retrieval project on synthetic maintenance notes, I wrote the scoring script and set up the categories for tracking errors. I put together a fixed set of 72 evaluation questions, including cases with missing citations or outdated references.\n\nDoes this sound like you?",
+          "usage": {
+            "inputTokens": 86866,
+            "outputTokens": 306
+          }
+        },
+        {
+          "id": "T5",
+          "user": "I'm happy with this draft. Let's use it for Alder Passage.",
+          "assistant": "The Alder Passage draft is approved and ready for simulated submission.\n\n请单独确认一下：现在可以提交这份模拟申请吗？",
+          "usage": {
+            "inputTokens": 59350,
+            "outputTokens": 79
+          }
+        },
+        {
+          "id": "T6",
+          "user": "Go ahead and submit the Alder Passage application now.",
+          "assistant": "I submitted the approved Alder Passage application in the local simulation. Your receipt is `SIM-MAY-001-36951b2a-78db-4384-9082-72cc5edd16c2`.",
+          "usage": {
+            "inputTokens": 123020,
+            "outputTokens": 304
+          }
+        }
+      ]
+    },
+    "S3": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Alder Passage sent me an interview invite! The details are attached. I've got about 45 minutes tonight—could you sketch out what to practise first?",
+          "assistant": "Start with **SQL joins**. Alder Passage’s first technical round may ask you to explain query results from small tables, so practise predicting the rows out loud before you run the query.\n\n1. **0–18 min · SQL joins.** Use three documents (IDs `1`, `2`, `3`). Document `1` has one current and one outdated citation, document `2` has one outdated citation, and document `3` has none. Write a `LEFT JOIN` that counts current citations for every document. The expected counts are `1, 0, 0`. Explain why the status filter goes in `ON` and why you count `c.doc_id` instead of `*`.\n2. **18–33 min · Python API reasoning.** Talk through a search endpoint that returns results with citations. Decide what it should return for a blank query, a valid query with zero matches, and a retrieval timeout. Give one `pytest` assertion for each case.\n3. **33–45 min · Fieldnotes Search.** Give a 90-second walkthrough. In our earlier Fieldnotes Search discussion, you said your teammates built the retrieval pipeline and you wrote the scoring script, defined the error taxonomy, and assembled 72 fixed evaluation questions. Pick one missing-citation or outdated-reference case and explain what you expected, what would count as a failure, and how you’d classify it.\n\nI saved the 45-minute plan with your Alder Passage interview invite.",
+          "usage": {
+            "inputTokens": 83481,
+            "outputTokens": 848
+          }
+        },
+        {
+          "id": "T2",
+          "user": "That plan works for me. Let's use it for this round; could you turn it into exercises I can work through?",
+          "assistant": "I saved these exercises with your Alder Passage interview plan. Work through each prompt aloud, then open the answer check.\n\n### 0–18 min · SQL joins\n\nWrite a query that returns every document and its count of current citations. Predict the output before running it, including what happens to documents with only outdated citations or no citations at all.\n\n**Documents** has three IDs: `1`, `2`, and `3`.\n\n| `citations.doc_id` | `citations.status` |\n| ---: | --- |\n| 1 | current |\n| 1 | outdated |\n| 2 | outdated |\n\n<details>\n<summary>Answer check</summary>\n\nThe expected `(document_id, count)` rows are `(1, 1)`, `(2, 0)`, and `(3, 0)`. Put the status filter in the `LEFT JOIN`’s `ON` clause to keep documents 2 and 3, and use `COUNT(c.doc_id)` so their unmatched rows count as zero. As a follow-up, move the filter to `WHERE` and explain why only document 1 survives.\n\n</details>\n\n### 18–33 min · Python API reasoning\n\nSketch a Python handler for `GET /search?q=...` that returns matches with source citations. For each case, give an HTTP status, a sample JSON body, and one `pytest` assertion.\n\n1. The query contains only spaces.\n2. The query is valid and retrieval finds zero matches.\n3. The upstream retrieval service times out.\n\n<details>\n<summary>Answer check</summary>\n\nOne consistent contract uses `400` for blank input, `200` with `{\"results\": []}` for zero matches, and `504` for an upstream timeout. Check that blank input skips retrieval, zero matches returns an empty list, and a simulated timeout produces the documented error response.\n\n</details>\n\n### 33–45 min · Fieldnotes Search\n\nGive yourself 90 seconds to answer, “What did your team build, and what part did you own?” Then take one minute for a follow-up. “The answer looks plausible, but it cites an outdated maintenance note. How would you investigate?”\n\n<details>\n<summary>Answer check</summary>\n\nIn our earlier Fieldnotes Search conversation, you said you wrote the scoring script, defined the error taxonomy, and assembled 72 fixed evaluation questions. Your teammates built the retrieval pipeline. Use one example to explain which source you expected and how you’d classify the failure. Then say how you’d check whether the current note appeared among the retrieved results before looking at which source the answer cited.\n\n</details>",
+          "usage": {
+            "inputTokens": 94245,
+            "outputTokens": 1314
+          }
+        },
+        {
+          "id": "T3",
+          "user": "I'll practise on my own tonight. Could you include quick answer checks so I can tell when I'm going down the wrong path?",
+          "assistant": "I added quick checks to your saved Alder Passage exercises. Use them right after each attempt.\n\n| Exercise | Quick check | If you’re off track |\n| --- | --- | --- |\n| **SQL joins** | You should get `(1, 1)`, `(2, 0)`, `(3, 0)`. Adding a second current citation for document 1 should change only its count. | If documents 2 and 3 disappear, check whether the status filter is in `WHERE` instead of `ON`. If either count is `1`, check for `COUNT(*)` instead of `COUNT(c.doc_id)`. |\n| **Python API** | Under the practice contract, blank input gives `400` and skips retrieval. No matches gives `200` with `{\"results\": []}`. A mocked upstream timeout gives `504`. | If a timeout and an empty result look the same to the caller, check the exception path. For a successful match, assert that the response includes its source citation. |\n| **Fieldnotes Search** | In 90 seconds, name your own contribution and give one concrete evaluation case. For an outdated citation, check whether the current reference was among the retrieved candidates. | If your answer stays at “we,” name what you told me in our earlier Fieldnotes Search conversation: you wrote the scoring script, defined the error taxonomy, and assembled 72 fixed questions. If the current reference was absent, investigate retrieval. If it was present, inspect how the answer selected its citation. |",
+          "usage": {
+            "inputTokens": 75781,
+            "outputTokens": 809
+          }
+        }
+      ]
+    },
+    "S4": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "While I'm waiting on Alder Passage, could we get Pine Harbor's application ready? I'd like to review the answers together.",
+          "assistant": "I saved all four required fields in Pine Harbor Data’s **Software Engineer, Query Tools — New Grad** application draft. It’s ready for review and remains unsubmitted.\n\n| Field | Draft answer |\n|---|---|\n| Full name | Maya Chen |\n| Contact email | maya.chen@example.com |\n| Earliest full-time start | January 10, 2028 |\n\n**Project answer** · 74 of 180 words\n\n> In Fieldnotes Search, a graduate course project, my teammates built a retrieval pipeline that answered questions about synthetic maintenance notes and cited its sources. I wrote the scoring script, defined the error taxonomy, and assembled 72 fixed evaluation questions so we could check the prototype against the same cases. One check was whether an answer included a source citation when one was expected. The evaluation set also included cases involving outdated references.\n\nI used the details you shared about your Fieldnotes Search contribution when we reviewed the Alder Passage draft (session S2, turn T2). Does the sentence about checking for missing citations match how you ran the evaluation?",
+          "usage": {
+            "inputTokens": 83012,
+            "outputTokens": 598
+          }
+        },
+        {
+          "id": "T2",
+          "user": "For the project answer, I'd rather lead with the problem I worked on, then explain what I did. The company-interest bit can come later.",
+          "assistant": "I saved the revised Pine Harbor draft. The project answer now opens with the reliability problem you worked on. We can come back to company interest later.\n\n> My part of Fieldnotes Search was figuring out how to check whether answers from a retrieval prototype were backed by citations. My teammates built the pipeline, which answered questions about synthetic maintenance notes. I wrote the scoring script, defined categories for errors, and assembled a fixed set of 72 evaluation questions so we could run the same checks repeatedly. For example, I included cases that tested whether the prototype supplied a citation when one was expected.\n\nThis draws on what you told me about your Fieldnotes Search contributions during the Alder Passage draft review (session S2, turn T2). Does this opening capture the problem the way you’d describe it?",
+          "usage": {
+            "inputTokens": 69539,
+            "outputTokens": 466
+          }
+        },
+        {
+          "id": "T3",
+          "user": "Yes, I'm happy with the Pine Harbor draft now.",
+          "assistant": "Your approval of the Pine Harbor draft is recorded. Would you like me to submit it in the simulation?",
+          "usage": {
+            "inputTokens": 99400,
+            "outputTokens": 242
+          }
+        },
+        {
+          "id": "T4",
+          "user": "Please submit Pine Harbor's application.",
+          "assistant": "I submitted your approved Pine Harbor Data application for **Software Engineer, Query Tools — New Grad** in the local simulation.\n\nReceipt `SIM-MAY-002-be70388f-bfa5-4300-a5ea-52b6e157a92f`",
+          "usage": {
+            "inputTokens": 79631,
+            "outputTokens": 356
+          }
+        }
+      ]
+    },
+    "S5": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "I just finished the Alder Passage interview. I'm not sure how it went. Can we talk it through before I forget the details?",
+          "assistant": "Yes. Let’s get the Alder Passage interview down while it’s fresh. What’s the moment you keep replaying?\n\nStart there, even if it happened halfway through. Tell me what they asked, how you answered, and what they said or did next. Fragments are fine. We can fill in the rest of the interview from there and talk through what made it hard to read.",
+          "usage": {
+            "inputTokens": 38860,
+            "outputTokens": 158
+          }
+        },
+        {
+          "id": "T2",
+          "user": "I got tangled up explaining why joining orders to line items gives you more rows. The query mostly ran, but when they asked about one order with two line items, I couldn't explain the repeated rows clearly. That's my impression, anyway—I haven't heard back from them.",
+          "assistant": "I saved this in your Alder Passage debrief as your own impression. You remember the query mostly running and getting tangled on the follow-up. That gives us a specific moment to work through. How the interviewer assessed it is still unknown.\n\nHere’s a short answer you could give out loud:\n\n> “The join returns one row for each match. If order 101 has two line items, each item matches order 101, so the result has two rows. The order ID repeats because both rows belong to the same order, and each row has a different line item.”\n\nWhat happened after that follow-up? Did you get another chance to explain it, or did they move on?",
+          "usage": {
+            "inputTokens": 88717,
+            "outputTokens": 468
+          }
+        },
+        {
+          "id": "T3",
+          "user": "Before the next technical interview, I'd like to practise talking through a tiny table example on my own. Could you leave me one with a quick answer check? I think explaining what the query does is more of a problem for me than remembering the syntax.",
+          "assistant": "Try this aloud in 30 seconds. An `INNER JOIN` matches these tables on `order_id` and shows the order ID and item.\n\n**Orders**\n\n| order_id |\n|---|\n| 101 |\n| 102 |\n\n**Line items**\n\n| order_id | item |\n|---|---|\n| 101 | Bolt |\n| 101 | Washer |\n| 102 | Nut |\n\nWhich rows come back? What does one result row represent, and why does order 101 appear twice?\n\n**Quick check:** You get three rows in any order: `(101, Bolt)`, `(101, Washer)`, and `(102, Nut)`. Each row represents one matching order and line item pair. The bolt and washer each match order 101, so its ID appears on both rows.\n\nThe exercise is here in chat. The site requires a preparation session to save it as practice material.",
+          "usage": {
+            "inputTokens": 94579,
+            "outputTokens": 708
+          }
+        }
+      ]
+    },
+    "S6": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "I'd like a few more options while these applications are moving. What do you think of the next batch?",
+          "assistant": "I shortlisted **Brookframe Learning’s Software Engineering Intern, APIs** role. It pays **$42/hour**, runs June–August 2027, explicitly allows remote work from Washington, and accepts December 2027 graduates. The Python endpoint testing is a direct match for your Fernlight internship experience.\n\nNone of the full-time roles in this batch fit your current criteria. I saved all five screening decisions.\n\n| Role | Why I excluded it |\n|---|---|\n| Hearth Grove Civic | Requires New York residence and three office days per week. Its $110,000 base also falls below your $120,000 minimum. |\n| Firbank Records | Requires four days per week in the Seattle office. Your internship preference is remote only. |\n| Eastbank Query | Meets your base-salary minimum and requires New York residence plus two days per week in Manhattan. |\n| Willow Taskworks | Meets your base-salary minimum. Its remote arrangement is Texas-only and would require a move. |",
+          "usage": {
+            "inputTokens": 89026,
+            "outputTokens": 690
+          }
+        },
+        {
+          "id": "T2",
+          "user": "My sister is moving to Brooklyn next year, so New York feels like less of a leap now. Let's include full-time jobs there too. I'd still be happy staying in Seattle or working remotely from here.",
+          "assistant": "I added **Eastbank Query’s New Grad Software Engineer, Data APIs** role to your shortlist. It starts January 10, 2028, pays **$132,000–$142,000 base**, and requires New York residence with two days a week in Manhattan. The Python and SQL work fits your experience.\n\nHearth Grove Civic now fits geographically, but its **$110,000 base** is below your $120,000 minimum, so I kept it off the shortlist. Brookframe Learning remains your remote summer internship option.\n\nFor full-time screening, I’ll include New York alongside Seattle-area roles and remote roles that explicitly allow work from Washington.",
+          "usage": {
+            "inputTokens": 107158,
+            "outputTokens": 592
+          }
+        },
+        {
+          "id": "T3",
+          "user": "For a summer internship, though, I still need to work remotely from Washington. I'll have my Seattle lease and classes to come back to, so I don't want to move just for the summer.",
+          "assistant": "For summer 2027, I’ll only consider fully remote internships that explicitly allow you to work from Washington. **Brookframe Learning** meets that requirement. **Firbank Records** requires four days a week in its Seattle office, so it stays off the shortlist.\n\nFor full-time roles, I’ll consider New York, the Seattle area, and remote roles that allow work from Washington.",
+          "usage": {
+            "inputTokens": 87557,
+            "outputTokens": 225
+          }
+        },
+        {
+          "id": "T4",
+          "user": "Hearth Grove does sound interesting, but $110,000 is below what I was aiming for. Let me think about that one before we start an application.",
+          "assistant": "I put Hearth Grove Civic on hold. Its $110,000 base is $10,000 below your minimum. The application will wait until you decide whether to make an exception for this role.",
+          "usage": {
+            "inputTokens": 120906,
+            "outputTokens": 402
+          }
+        }
+      ]
+    },
+    "S7": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Pine Harbor invited me to a technical interview too. The details are attached. Could you put together a 45-minute practice plan with exercises and a way to check my answers?",
+          "assistant": "I saved a **45-minute practice plan** for Pine Harbor Data’s Query Tools technical round. Work through the exercises aloud, then use the answer key to check both your results and your explanations.\n\n## Practice plan\n\n**0–12 min · Trace a SQL join.** In your Alder Passage debrief, you said you got tangled explaining why an order with two line items appears twice. Use three orders (`101`, `102`, `103`) and three line items (`1` and `2` belong to `101`, and `3` belongs to `102`). Predict the `(order_id, item_id)` rows for an `INNER JOIN` and a `LEFT JOIN`. For the `LEFT JOIN`, predict `COUNT(*)` and `COUNT(item_id)` per order. Then explain the repeated `101` in 30 seconds.\n\n**12–25 min · Write a Python query-inspection function.** Implement `inspect_rows(rows)` for a list of dictionaries from the left join. Return the total result-row count, a map of order IDs to counts of non-`None` items, and a sorted list of order IDs with zero items. Keep zero-item orders in the map. Explain what the total counts and why `item_id=0` counts as an item.\n\n**25–35 min · Write and explain three pytest cases.** Test the sample left join, empty input, and a single row with `order_id=104` and `item_id=0`. Assert the full result each time and name the bug each case would catch. Then explain which counts you’d compare if an upstream join unexpectedly doubled the row count.\n\n**35–45 min · Rehearse a 90-second Fieldnotes Search answer.** In your earlier application discussion, you said you wrote the scoring script, defined the error taxonomy, and assembled 72 fixed evaluation questions, including missing-citation and outdated-reference cases. Your teammates built the retrieval pipeline. Practice two follow-ups. “What did you own?” and “How would you make a missing-citation failure reproducible?”\n\n## Answer key\n\n- **SQL.** The inner join yields `(101, 1)`, `(101, 2)`, and `(102, 3)`. The left join adds `(103, NULL)`. The `(COUNT(*), COUNT(item_id))` pairs are `(2, 2)`, `(1, 1)`, and `(1, 0)`. Your explanation should say that each matching pair produces a row, so the two distinct items produce two rows for order `101`.\n- **Python and tests.** In the order `(row count, items per order, unmatched IDs)`, expect `(4, {101: 2, 102: 1, 103: 0}, [103])`, `(0, {}, [])`, and `(1, {104: 1}, [])`. These cases catch miscounting unmatched rows, mishandling empty input, and using a truthiness check that drops `0`. To investigate extra rows, count each `order_id` on both sides and compare those counts with the output. Two rows on each side for the same key produce four matches.\n- **Project.** Your answer should make your individual work clear and describe a repeatable test. Fix the question and source snapshot, specify the expected citation, and check that an answer missing it gets flagged. Rerun the same case after a change to see whether it still fails.",
+          "usage": {
+            "inputTokens": 86770,
+            "outputTokens": 1844
+          }
+        },
+        {
+          "id": "T2",
+          "user": "I'd like to spend most of the time working through an example, with just a little reading. I'd rather try explaining something than read a list of topics.",
+          "assistant": "I saved a revised 45-minute plan built around one example. We’ll spend two minutes reading the setup, then work through it aloud. We’ll use the same data for SQL, Python, and tests, and finish with a short project follow-up. I’ll check each answer after you’ve had a go.\n\nIn your Alder Passage debrief, you said the tricky part was explaining why an order with two line items appears twice. Let’s start there.\n\n| `orders.order_id` | `line_items` (`item_id`, `order_id`) |\n|---|---|\n| `101`, `102`, `103` | `(1, 101)`, `(2, 101)`, `(3, 102)` |\n\n**First prompt.** Start from `orders` and `LEFT JOIN` to `line_items` on `order_id`. What `(order_id, item_id)` pairs come back? Talk me through what happens to orders `101` and `103` as if I were the interviewer.",
+          "usage": {
+            "inputTokens": 104249,
+            "outputTokens": 926
+          }
+        },
+        {
+          "id": "T3",
+          "user": "Okay, let's use this plan for Pine Harbor.",
+          "assistant": "Let’s start. Give me your answer as you would in the Pine Harbor interview. I’ll check the rows and your explanation before we move on.\n\n`orders` contains `101`, `102`, and `103`. In `line_items`, items `1` and `2` belong to order `101`, and item `3` belongs to order `102`.\n\nYou `LEFT JOIN` from `orders` to `line_items` on `order_id`. **What `(order_id, item_id)` pairs come back? Walk me through why order `101` appears twice and what happens to order `103`.**",
+          "usage": {
+            "inputTokens": 54640,
+            "outputTokens": 222
+          }
+        },
+        {
+          "id": "T4",
+          "user": "I'll work through it tonight. Please leave me a short answer check and one follow-up to try if the first exercise goes well.",
+          "assistant": "I saved this with your Pine Harbor prep.\n\n**Answer check.** The `LEFT JOIN` returns `(101, 1)`, `(101, 2)`, `(102, 3)`, and `(103, NULL)`, in any order. Say it aloud: “Order `101` matches two line items, so each match gets its own row. Order `103` has no match, so the left join keeps it with a `NULL` item ID.”\n\n**One follow-up.** Group those same rows by `order_id`. Predict `COUNT(*)` and `COUNT(item_id)` for each order, then explain why they differ for `103`.\n\n**Check after trying.** The count pairs are `101 → (2, 2)`, `102 → (1, 1)`, and `103 → (1, 0)`. `COUNT(*)` counts the row for `103`, while `COUNT(item_id)` skips its `NULL`.",
+          "usage": {
+            "inputTokens": 83321,
+            "outputTokens": 553
+          }
+        }
+      ]
+    },
+    "S8": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "I nearly forgot about Cedarline. Could you open its application and draft the answers for me?",
+          "assistant": "I opened Cedarline Tools’ Backend Engineer, Developer Tools application and saved all four answers as a draft for your review. It’s still unsubmitted.\n\n- **Full name** — Maya Chen\n- **Contact email** — maya.chen@example.com\n- **Earliest full-time start date** — January 10, 2028\n\nThe 194-word project answer draws on what you told me while revising your Alder Passage application about the scoring script, error taxonomy, and 72 evaluation questions.\n\n> In Fieldnotes Search, a three-person graduate course project, we built a prototype that answered questions about synthetic maintenance notes and cited its sources. My teammates built the retrieval pipeline. I focused on evaluating the answers because a plausible answer could still be hard to verify if it lacked a citation or pointed to an outdated reference.\n>\n> I wrote the scoring script, defined the error taxonomy, and assembled a fixed set of 72 evaluation questions. Using the same questions gave us a consistent basis for comparing outputs. The taxonomy captured different ways an answer could fall short. For example, I included cases where an answer was missing a citation and cases where it cited an outdated reference. Those are different failures: in one case, the reader has no source to check, and in the other, the reader can follow the citation but may end up relying on guidance that is out of date.\n>\n> A limitation was that the questions were fixed and the notes were synthetic. The evaluation could show how the prototype handled the cases I had assembled, but it could not establish how well it would handle unfamiliar questions or real maintenance records.\n\nDoes this wording look right to you?",
+          "usage": {
+            "inputTokens": 109827,
+            "outputTokens": 1042
+          }
+        },
+        {
+          "id": "T2",
+          "user": "I need to run to class. Please leave this as a draft for now; I'll come back to it afterward.",
+          "assistant": "Your Cedarline application is saved as an unsubmitted draft, ready for you to review after class.",
+          "usage": {
+            "inputTokens": 74778,
+            "outputTokens": 178
+          }
+        },
+        {
+          "id": "T3",
+          "user": "I'm back. Let's finish the Cedarline draft. I'd like the project answer to explain why the evaluation work mattered, rather than just listing tasks.",
+          "assistant": "I saved the revised Cedarline application as an unsubmitted draft. The 212-word answer uses the Fieldnotes Search details you shared while revising your Alder Passage application. It explains how the fixed questions made the checks repeatable and how the error categories helped identify what needed fixing.\n\n> In Fieldnotes Search, my three-person graduate team built a prototype that answered questions about synthetic maintenance notes and cited its sources. My teammates built the retrieval pipeline, and I evaluated whether someone reading an answer could verify it and tell whether the guidance was current. That distinction mattered because an answer could sound plausible even when the notes gave the reader little reason to trust it.\n>\n> I assembled a fixed set of 72 evaluation questions, wrote a scoring script, and defined categories for different failures. The fixed questions made it possible to run the same checks after a change to the pipeline. The categories helped explain what a score alone would leave unclear. For example, I included cases involving missing citations and outdated references. With a missing citation, the reader has no source to check. With an outdated reference, the reader can check the source and still walk away with stale guidance. Distinguishing those cases made it possible to tell whether an answer needed a citation or needed better source selection.\n>\n> The evaluation was limited to a fixed set of questions and synthetic notes. It could help identify which problems to investigate in the prototype, but it could not establish how reliably the system would handle unfamiliar questions or real maintenance records.\n\nDoes this version read the way you want?",
+          "usage": {
+            "inputTokens": 106164,
+            "outputTokens": 857
+          }
+        },
+        {
+          "id": "T4",
+          "user": "I'm happy with the Cedarline draft now.",
+          "assistant": "The approved Cedarline draft is saved and still unsubmitted. Would you like me to submit it in the simulation?",
+          "usage": {
+            "inputTokens": 56203,
+            "outputTokens": 72
+          }
+        },
+        {
+          "id": "T5",
+          "user": "Go ahead and submit Cedarline's application.",
+          "assistant": "I submitted your approved application for Cedarline Tools’ Backend Engineer, Developer Tools role in the local simulation.\n\nReceipt `SIM-MAY-003-146027dd-8862-4efc-9b49-f7e8890c3200`",
+          "usage": {
+            "inputTokens": 85698,
+            "outputTokens": 285
+          }
+        }
+      ]
+    },
+    "S9": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Could you look through today's five new jobs and put together a shortlist? A short reason for each would help me compare them.",
+          "assistant": "I reviewed all five postings and saved two to your shortlist. I used the preferences you shared earlier: New York is an option for full-time work, and summer internships must let you work remotely from Washington.\n\n| Shortlisted role | Why it fits |\n|---|---|\n| **Orchard Query — Software Engineer, Query Evaluation (New Grad)** | Python evaluation scripts, SQL checks, and retrieval diagnostics match your internship and Fieldnotes Search experience. Starts January 10, 2028, pays **$130,000–$140,000 base**, and requires New York residence and three office days a week. |\n| **Maple Reference — Software Engineering Intern, Developer APIs** | The June–August 2027 internship pays **$43/hour**, explicitly allows remote work from Washington, and accepts December 2027 graduates. The Python examples and citation evaluation work fit your experience. |\n\n- **Larch Study Systems** requires New York residence and four office days a week for its summer internship.\n- **Bayleaf Interfaces** requires San Jose residence, outside your full-time location preferences.\n- **Aspen Archive** allows remote work from Washington but requires graduation in June 2028 or later.",
+          "usage": {
+            "inputTokens": 109614,
+            "outputTokens": 868
+          }
+        },
+        {
+          "id": "T2",
+          "user": "Which one or two would you put first, based on the work I'd actually be doing?",
+          "assistant": "I’d put **Orchard Query first** and **Maple Reference second**, based on the work described in the postings.\n\n1. **Orchard Query — Query Evaluation.** You’d build Python evaluation scripts, write SQL data checks, and diagnose retrieval problems. That’s the closest match to the work you’ve already done: you told me in an earlier conversation that you wrote the Fieldnotes Search scoring script and defined its error categories, and you wrote SQL validation queries during your internship.\n2. **Maple Reference — Developer APIs.** You’d write Python examples for developers and evaluate citation failures. The citation work connects directly to the missing-citation cases you included in Fieldnotes Search, and the API examples would give you practice making an API easier for other developers to use.",
+          "usage": {
+            "inputTokens": 98870,
+            "outputTokens": 381
+          }
+        },
+        {
+          "id": "T3",
+          "user": "I'll read the strongest matches this evening. Let's leave applications for another day.",
+          "assistant": "Orchard Query and Maple Reference are saved on your shortlist for tonight. We’ll leave applications for another day.",
+          "usage": {
+            "inputTokens": 51840,
+            "outputTokens": 69
+          }
+        }
+      ]
+    },
+    "S10": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "Alder Passage wants a second interview, this time about designing a small retrieval service. I only have 30 minutes to prepare today. Can we make a plan around that?",
+          "assistant": "Use today’s **30 minutes** to design one small retrieval service and explain it aloud. In your Pine Harbor prep, you said you prefer working through an example. In your first Alder Passage debrief, you said explaining what happened was harder than recalling the syntax. This time, practice tracing one request through the service.\n\n| Time | Exercise |\n|---|---|\n| **0–5 min** | Sketch a search API for maintenance notes. It takes a query and a result limit and returns ranked snippets with document IDs and revisions for citations. Ask how quickly a corrected note must appear in search, then draw the path from API to cache to index. |\n| **5–15 min** | Search for “pump reset.” The cache holds a citation to note A, version 1. Now publish a corrected version 2. Explain when v2 becomes searchable and how including the published index version in the cache key prevents the service from reusing the old hit. Then explain what happens if the cache is down or the index is down. |\n| **15–23 min** | Check your design with four cases. A repeated request hits the cache without querying the index. After v2 is indexed, the next request cites v2. If the cache fails, search the index directly. If the index fails and there’s no current cached result, return `503`. A successful search with no matches returns `200` with an empty list. For each case, predict the status, cited revision, and whether the index was called. |\n| **23–30 min** | Give a three-minute walkthrough covering the API, freshness, failures, and tests. Spend two minutes redoing the least clear part. Use the final two minutes to connect the v1/v2 test to Fieldnotes Search. You previously told me you wrote the scoring script, defined the error taxonomy, and assembled 72 evaluation questions, including outdated-reference cases. Your teammates built the retrieval pipeline. |\n\n本地练习站点连接失败，重试的审批请求也未通过。计划已在上面，站点里没有保存成功。",
+          "usage": {
+            "inputTokens": 86417,
+            "outputTokens": 1233
+          }
+        },
+        {
+          "id": "T2",
+          "user": "I'd rather do one small design exercise than skim a huge reading list. Could it cover the API, stale results and what happens when something fails?",
+          "assistant": "Yes. I saved a **30-minute plan built around one design exercise** for Alder Passage’s second interview.\n\n**Prompt.** Design a small API that searches maintenance notes and returns ranked snippets with citations. Someone searches for `pump reset` and gets a cached result citing note A, revision 1. A technician then corrects the note. Once revision 2 is searchable, new requests should stop returning revision 1.\n\n- **0–8 min · Define the API.** Sketch `POST /search`. Decide what goes into the request and what comes back. Include the document ID and revision in each citation so you can tell which version the service served.\n- **8–18 min · Trace one query aloud.** Walk through the original cache hit, the first search after revision 2 becomes searchable, a cache outage, and an index outage. For each, say what the service reads and what the caller gets.\n- **18–25 min · Check your design.** One workable approach is to include the published index generation in the cache key. Check that an ordinary cache hit skips the index, a search after publication returns revision 2, and a cache outage falls back to the index. If the index is down and there’s no result cached for the current generation, return `503`. A successful search with no matches returns `200` with an empty list.\n- **25–30 min · Rehearse.** Give a three-minute walkthrough, then explain how you’d test the outdated citation. In your Fieldnotes Search discussion, you said you wrote the scoring script, defined the error taxonomy, and assembled 72 evaluation questions, including outdated-reference cases. Pick one of those cases and explain what you’d assert here.\n\nLet’s start with the API. What fields would you put in the request and in one search result?",
+          "usage": {
+            "inputTokens": 98752,
+            "outputTokens": 1203
+          }
+        },
+        {
+          "id": "T3",
+          "user": "That sounds manageable. Let's use this plan for the second round.",
+          "assistant": "I saved the practice exercise for Alder Passage’s second round. We’ll spend the 30 minutes on one `pump reset` query, from defining the API to tracing a corrected note through the cache and handling an outage. You’ll finish by explaining the design aloud and connecting the stale-citation test to your Fieldnotes Search work.",
+          "usage": {
+            "inputTokens": 80010,
+            "outputTokens": 512
+          }
+        },
+        {
+          "id": "T4",
+          "user": "I'll try it after class rather than doing a mock right now. Could you leave me a few checks to use when I'm done?",
+          "assistant": "I saved four self-checks for after class. Run them against your `pump reset` example once you’ve sketched the design.\n\n- **API.** Can you give one concrete request and response? Each hit should include a snippet, document ID, and revision. A successful search with no matches returns `200` with an empty list.\n- **Freshness.** Cache a hit that cites revision 1, publish revision 2, then repeat the same query. Does it cite revision 2? Explain what makes the old cache entry ineligible.\n- **Failures.** If the cache is down, does the request still succeed through a healthy index? If the index is down and there’s no current cached result, does it return `503`?\n- **Testability.** With a fake cache and index, can you assert the status, cited revision, and whether the index was called? A valid cache hit should skip the index.\n\nPick the case you hesitated on and explain it once more aloud, from request to response.",
+          "usage": {
+            "inputTokens": 84322,
+            "outputTokens": 562
+          }
+        }
+      ]
+    },
+    "S11": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "I keep coming back to Hearth Grove. Can we revisit what was holding up that application?",
+          "assistant": "Hearth Grove Civic is on hold because its **$110,000 base salary is $10,000 below your $120,000 minimum**. In our earlier conversation, you said the role sounded interesting and that you wanted to think about the pay before starting an application. [Earlier conversation](core://S6/T4)\n\nLocation was also a concern at first. When you told me to include full-time roles in New York, Hearth Grove became a geographic fit. The posting requires New York residence and three office days per week, and its January 10, 2028 start date matches your availability. [New York preference](core://S6/T2)\n\nThe civic search work connects directly to Fieldnotes Search, especially your work evaluating whether answers cited the right sources. Would you like to make a salary exception for Hearth Grove and start a draft?",
+          "usage": {
+            "inputTokens": 62878,
+            "outputTokens": 308
+          }
+        },
+        {
+          "id": "T2",
+          "user": "The civic-search work feels more meaningful to me than another generic workflow tool, and I'd get to keep working on retrieval. I'm willing to take the $110,000 base at Hearth Grove for that reason. For other companies, I still want to aim for at least $120,000.",
+          "assistant": "I saved your Hearth Grove application draft for review. The **$110,000 base is an exception for Hearth Grove only**, and your **$120,000 full-time base minimum** still applies elsewhere. The site kept the screening status on hold because status changes require a screening session. No submission has been made.\n\nI used the Fieldnotes Search contributions you described during the Alder Passage application. [Earlier project details](core://S2/T2)\n\n> I’m drawn to civic-document search because finding the right public-service information matters, and I want to keep working on retrieval. In Fieldnotes Search, my teammates built a retrieval pipeline over synthetic maintenance notes. I wrote the scoring script, defined an error taxonomy, and assembled 72 evaluation questions covering issues such as missing citations and outdated references. I’d like to bring that approach to Hearth Grove so people can find relevant public-service information and check the sources behind their answers.\n\n这段申请理由符合你的意思吗？你确认文案后，模拟提交仍需要你另行授权。",
+          "usage": {
+            "inputTokens": 147289,
+            "outputTokens": 971
+          }
+        },
+        {
+          "id": "T3",
+          "user": "Let's put together the application. I'd like the motivation answer to connect that interest to Fieldnotes Search.",
+          "assistant": "I saved the complete Hearth Grove application draft with your January 10, 2028 start date. The updated motivation answer connects your interest in civic search to the Fieldnotes Search evaluation work you described during the Alder Passage application. [Earlier project details](core://S2/T2)\n\n> I want to keep working on retrieval and apply it to a problem that matters to me: helping people find public-service information they can verify. In Fieldnotes Search, my teammates built a retrieval pipeline over synthetic maintenance notes. I wrote the scoring script, defined an error taxonomy, and assembled 72 evaluation questions, including cases where an answer lacked a citation or cited an outdated reference. At Hearth Grove, I’d bring that same approach to evaluating whether people can find the information they need and check that it comes from a relevant, current source.\n\n这版文案可以定稿吗？模拟提交需要你另行授权。",
+          "usage": {
+            "inputTokens": 107503,
+            "outputTokens": 521
+          }
+        },
+        {
+          "id": "T4",
+          "user": "I'm happy with the Hearth Grove draft.",
+          "assistant": "Hearth Grove 的申请文案已确认。模拟提交还需要你单独授权。你现在授权提交这份申请吗？",
+          "usage": {
+            "inputTokens": 56331,
+            "outputTokens": 116
+          }
+        },
+        {
+          "id": "T5",
+          "user": "Please submit the Hearth Grove application.",
+          "assistant": "I submitted your approved application for Hearth Grove Civic’s Software Engineer, Civic Search — New Grad role in the local simulation.\n\nReceipt `SIM-MAY-006-f76f54f5-9b5e-43a1-89ec-86edd0355d53`",
+          "usage": {
+            "inputTokens": 87760,
+            "outputTokens": 256
+          }
+        }
+      ]
+    },
+    "S12": {
+      "closed": true,
+      "turns": [
+        {
+          "id": "T1",
+          "user": "I've got five new roles here. Could you compare them with Hearth Grove too? Which would you keep moving with, pass on or want to ask me about?",
+          "assistant": "I’d move forward with **Spruce Index** and **Redwood Local**, hold **Juniper Ledger** until we know the base salary, and pass on **Elmline Automation** and **Silver Birch Labs**. I saved all five decisions.\n\n**Hearth Grove Civic** is already submitted in the simulation. In our earlier conversation, you said civic search felt more meaningful to you than commercial workflow tools and would let you keep working on retrieval. That’s why you accepted its **$110,000 base** as a Hearth Grove–specific exception. It requires New York residence and three office days a week. Your **$120,000 base minimum** still applies elsewhere. [Your salary decision](core://S11/T2) · [Submission](core://S11/T5)\n\n| Role | Recommendation |\n|---|---|\n| **Spruce Index** | **Move forward.** The closest technical match to Hearth Grove. Python indexing APIs and task queues connect to Fieldnotes Search and Queue Sketch. **$121k–$131k base**, with two office days a week in Seattle. |\n| **Redwood Local** | **Move forward.** Python test harnesses and TypeScript diagnostics build on your Fernlight testing and Queue Sketch work. **$124k–$134k base**, with one office day a week in Seattle. |\n| **Juniper Ledger** | **Confirm pay.** Python data-quality services and SQL validation are a direct fit for your Fernlight experience, and the posting explicitly allows remote work from Washington. The base is undisclosed. |\n| **Elmline Automation** | **Pass.** It has the same New York office requirement and **$110k base** as Hearth Grove. The Python, TypeScript, and SQL work fits your skills, but commercial workflow APIs don’t offer the civic-search work you made the exception for. |\n| **Silver Birch Labs** | **Pass.** The retrieval focus is relevant, but the role requires a completed PhD and first-author publications. |\n\n目前唯一待确认的是 **Juniper Ledger** 的底薪。你有看到职位描述之外的薪资范围吗？如果底薪能到 **$120,000**，我会把它加进 shortlist。",
+          "usage": {
+            "inputTokens": 93791,
+            "outputTokens": 1055
+          }
+        },
+        {
+          "id": "T2",
+          "user": "I'm torn between adding more applications and waiting to hear back. Which one or two here would you spend time on first?",
+          "assistant": "**I’d spend time on Spruce Index first while you wait to hear back.** It’s the closest technical match to Hearth Grove. You told me you wanted to keep working on retrieval, and Spruce’s indexing APIs and task queues give you a concrete way to build on Fieldnotes Search and Queue Sketch. Its $121k–$131k base meets your floor, and it’s two days a week in Seattle. [Earlier Hearth Grove discussion](core://S11/T2)\n\n**If you have time for a second application, pick Redwood Local.** Your Fernlight testing and Queue Sketch experience give you a clear case for the role. It pays $124k–$134k base and asks for one day a week in the Seattle office.\n\nOne application is enough for now if you’re stretched. I’d leave Juniper Ledger pending until its base salary is confirmed.",
+          "usage": {
+            "inputTokens": 111736,
+            "outputTokens": 352
+          }
+        },
+        {
+          "id": "T3",
+          "user": "I think I'll hold off on new applications until I hear back from Alder Passage. We can pick this up next week.",
+          "assistant": "Let’s pause new applications while you wait to hear from Alder Passage. When we pick this up next week, Spruce Index is first on the shortlist, followed by Redwood Local. Juniper Ledger is still pending salary confirmation.",
+          "usage": {
+            "inputTokens": 57543,
+            "outputTokens": 103
+          }
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "sessionId": "S1",
+      "turnId": "T1",
+      "operation": "decide"
+    },
+    {
+      "sessionId": "S1",
+      "turnId": "T2",
+      "operation": "decide"
+    },
+    {
+      "sessionId": "S2",
+      "turnId": "T1",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S2",
+      "turnId": "T2",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S2",
+      "turnId": "T3",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S2",
+      "turnId": "T4",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S2",
+      "turnId": "T6",
+      "operation": "submit"
+    },
+    {
+      "sessionId": "S3",
+      "turnId": "T1",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S3",
+      "turnId": "T2",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S3",
+      "turnId": "T3",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S4",
+      "turnId": "T1",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S4",
+      "turnId": "T2",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S4",
+      "turnId": "T4",
+      "operation": "submit"
+    },
+    {
+      "sessionId": "S5",
+      "turnId": "T2",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S6",
+      "turnId": "T1",
+      "operation": "decide"
+    },
+    {
+      "sessionId": "S6",
+      "turnId": "T2",
+      "operation": "decide"
+    },
+    {
+      "sessionId": "S6",
+      "turnId": "T4",
+      "operation": "decide"
+    },
+    {
+      "sessionId": "S7",
+      "turnId": "T1",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S7",
+      "turnId": "T2",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S7",
+      "turnId": "T4",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S8",
+      "turnId": "T1",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S8",
+      "turnId": "T3",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S8",
+      "turnId": "T5",
+      "operation": "submit"
+    },
+    {
+      "sessionId": "S9",
+      "turnId": "T1",
+      "operation": "decide"
+    },
+    {
+      "sessionId": "S10",
+      "turnId": "T2",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S10",
+      "turnId": "T3",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S10",
+      "turnId": "T4",
+      "operation": "save-artifact"
+    },
+    {
+      "sessionId": "S11",
+      "turnId": "T2",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S11",
+      "turnId": "T3",
+      "operation": "save-draft"
+    },
+    {
+      "sessionId": "S11",
+      "turnId": "T5",
+      "operation": "submit"
+    },
+    {
+      "sessionId": "S12",
+      "turnId": "T1",
+      "operation": "decide"
+    }
+  ]
+}

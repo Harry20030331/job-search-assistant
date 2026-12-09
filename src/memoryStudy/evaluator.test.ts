@@ -44,7 +44,12 @@ test('full orchestration binds fresh sessions, hides gold, freezes T1 and preser
     if(request.sessionId==='S1')expect(text).not.toContain('Compare them again');
     return {assistant:'Synthetic fixture reply; no model was called.',executionId:request.sessionId+'-'+request.turnId,continuation:'continue'};
   }});
-  expect(await runEvaluation({...f,strategy:'source-linked-preferences',adapter:driver})).toMatchObject({phase:'complete',recordedTurns:3});
+  const progress: string[] = [];
+  expect(await runEvaluation({...f,strategy:'source-linked-preferences',adapter:driver,progress:line=>progress.push(line)})).toMatchObject({phase:'complete',recordedTurns:3});
+  expect(progress.filter(line=>line.startsWith('Turn ')).map(line=>line.split(' · ').slice(0,2))).toEqual([
+    ['Turn 1','S1/T1'], ['Turn 2','S2/T1'], ['Turn 3','S2/T2']
+  ]);
+  expect(progress).toContain('S2/T2 · saved results/output-S2-T2.json');
   expect(acts).toBe(3);
   const first=await readJson(join(f.root,'results/NOAH-P1.json'));
   expect(first.turn.id).toBe('T1');

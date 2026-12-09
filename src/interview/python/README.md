@@ -1,6 +1,6 @@
 # Interview Python module
 
-Optional Python 3.12 implementation maintained by Erica Zhao. Start from the repository's [Interview guide](../../../docs/interview.md) and [evaluation status](../../../docs/interview-evaluation.md).
+Optional Python 3.12 implementation maintained by Erica Zhao. Start from the repository's [Interview guide](../../../docs/interview.md) and [evaluation status](../../../docs/interview/interview-evaluation.md).
 
 - `interview/`: typed tools, local SQLite state, guarded Google adapter, inbox, preparation/debrief execution nodes, shared Codex runtime and credential-free settings loading.
 - `evaluation/`: original single-case A/B/C/D runner, deterministic graders, optional OpenRouter judge and calibration. Legacy `agent`, `preparation_flow` and `debrief_flow` entrypoints forward to business/runtime modules for compatibility.

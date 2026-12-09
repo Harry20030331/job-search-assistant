@@ -6,7 +6,7 @@ The first message is the trigger. Opening a folder alone does not run a model tu
 
 ## Single-user entry and four shared pages
 
-On first launch, confirm your profile from LinkedIn, pasted text, or a PDF. CareerOS writes your profile to the repository’s `data/profile/candidate.json` and reopens your Status page on later launches. Try example opens a temporary, isolated copy of Alex’s pilot shortlist in the full workbench. Select jobs and choose Apply to prepare a local rehearsal, fill and save the Review questions, approve content, then separately choose Submit applications. Refresh jobs uses the connected chat; automatic research stays paused for examples. My workspace returns to the personal workspace. Example changes last for this running service and are discarded when it closes.
+On first launch, choose **Have a try** on the cover. Drop a PDF resume or enter a LinkedIn profile, review the extracted fields, and confirm your profile and search preferences. CareerOS writes your profile to the repository’s `data/profile/candidate.json` and reopens your Status page on later launches. Try example opens the prefilled Profile & Preferences from the product video. Fields are editable in place. The temporary workspace includes the same Alex Liu PDF and the five roles selected in the video. From Status, visitors can prepare any of five saved roles, answer the outstanding questions together in Review, edit the suggested answer for Signal Row, approve content and rehearse submission. Refresh jobs explains that the example uses a fixed shortlist. Each submitted role offers Interview preparation, with its own 60-minute plan and a practice question with an answer guide. These interactions run locally. My workspace returns to the personal workspace. The service discards the example when it closes.
 
 Profile remains available for later edits and multiple approved PDF versions. Initial setup still opens Profile once; returning visits open Status. The legacy `/welcome` route redirects to the single-user root; there is no Welcome selection page. `/existing` redirects to the personal workspace and `/example` is an optional isolated demo. Setup exposes one Try example link; the demo returns through My workspace. Fictional examples never replace a remembered real user and never become the automatic startup target. No unconfirmed source preview is persisted as a user selection.
 
@@ -17,7 +17,7 @@ The selected workspace has four main pages:
 3. **Review:** edit drafts, resolve missing facts, approve content, then separately click Submit applications for the exact approved batch.
 4. **Interview preparation:** paste invitations, give availability, request plan changes and share debriefs through the webpage request form; read results or follow-up questions there. Existing exact-plan approval and practice views remain in place. Calendar writes require confirmation of the exact proposed action in a subsequent request.
 
-All four use the same canonical candidate, preference, resume and opportunity records. Google account connection remains a supporting settings page. Existing application/interview authorization and evidence gates still apply. Resume approval is optional for search and required before application preparation. Uploading a new PDF never replaces an existing approved mapping.
+All four use the same canonical candidate, preference, resume and opportunity records. Google account connection remains a supporting settings page. Existing application/interview authorization and evidence gates still apply. The PDF confirmation screen offers a separate, unchecked option to approve the exact upload as a general application resume. Resume approval is optional for search and required before application preparation. Uploading a new PDF never replaces an existing approved mapping.
 
 ## Agent connection and recovery
 
@@ -33,7 +33,7 @@ The user requested website interaction, a Welcome entry on `Start`, four main pa
 
 ## Source-first intake — 2026-10-31
 
-The user rejected the long upfront candidate form and requested LinkedIn link, pasted text or PDF as the three initial choices. UI v32 replaces the initial form with one selected source input, then a readable extracted preview and a short preference confirmation. Candidate records are not initialized while source reading or correction is pending. Changes stay uncommitted for the user's own review.
+Source reading and corrections are staged locally. CareerOS initializes the candidate workspace after the user confirms the displayed facts.
 
 ## Daily updates — 2026-10-31
 

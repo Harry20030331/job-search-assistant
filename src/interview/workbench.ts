@@ -4,7 +4,7 @@ import { readReviewBatch } from "../review/reviewStore.js";
 import { resolveInterviewPython } from "./pythonRuntime.mjs";
 import { writePrivateFile as writeFile } from "../storage/privateFiles.js";
 import { spawn } from "node:child_process";
-import { mkdir, readFile, rename } from "node:fs/promises";
+import { mkdir, readFile, realpath, rename } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
@@ -83,7 +83,8 @@ export async function candidateAnchor(profilePath: string) {
   profilePath = resolve(profilePath);
   const candidate = await loadCandidateProfile(profilePath);
   const shared = candidate.schemaVersion === 3 ? z.object({ sharedSources: z.object({ profile: z.string() }) }).parse(candidate._meta).sharedSources : null;
-  return { profile_path: shared ? resolve(dirname(profilePath), shared.profile) : profilePath, identity_hash: sha256(stable(candidate.identity)) };
+  const owner = shared ? resolve(dirname(profilePath), shared.profile) : profilePath;
+  return { profile_path: await realpath(owner), identity_hash: sha256(stable(candidate.identity)) };
 }
 function registryPath(paths: WorkbenchPaths) { return join(resolve(paths.interviewPath ?? join(dirname(paths.trackerPath), "interviews")), "registry.json"); }
 async function registry(paths: WorkbenchPaths): Promise<Registry> {
@@ -91,7 +92,13 @@ async function registry(paths: WorkbenchPaths): Promise<Registry> {
   let value: Registry;
   try { value = registrySchema.parse(JSON.parse(await readFile(registryPath(paths), "utf8"))); }
   catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return { schemaVersion: 1, candidateAnchor: anchor, entries: [] }; throw error; }
-  if (stable(value.candidateAnchor) !== stable(anchor)) throw new Error("interview_candidate_changed");
+  // Older registries may have the OS alias for the same file (e.g. a temporary directory).
+  const previous = value.candidateAnchor;
+  if (previous.identity_hash !== anchor.identity_hash ||
+      (previous.profile_path !== anchor.profile_path && await realpath(previous.profile_path).catch(() => null) !== anchor.profile_path)) {
+    throw new Error("interview_candidate_changed");
+  }
+  value.candidateAnchor = anchor;
   if (new Set(value.entries.map(entry => entry.interviewId)).size !== value.entries.length) throw new Error("duplicate_interview_identity");
   return value;
 }

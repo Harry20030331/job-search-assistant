@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "memory-turn-input-v1",
+  "caseFingerprint": "2460b16f562c4d308b420a82aa47a462d45c35294b67bce59b46194512e5b8c8",
+  "mode": "manual-development",
+  "sessionId": "S9",
+  "turnId": "T1",
+  "context": {
+    "sessionId": "S9",
+    "turnId": "T1",
+    "user": "Could you look through today's five new jobs and put together a shortlist? A short reason for each would help me compare them.",
+    "clock": "2026-12-04T09:00:00-08:00",
+    "type": "screening",
+    "resume": "# Maya Chen\r\n\r\nSeattle, WA · maya.chen@example.com\r\n\r\n**Fictional research resume. Local simulation only.** This Markdown source is not an approved uploadable PDF and does not establish CareerOS production-profile compatibility.\r\n\r\n## Education\r\n\r\n**Evergreen Technical Institute (fictional)** — MS, Computer Science, expected December 2027.\r\n\r\n**North Coast College (fictional)** — BS, Computer Science, June 2025.\r\n\r\n## Experience\r\n\r\n**Fernlight Services (fictional)** — Software Engineering Intern, June–August 2026.\r\n\r\n- Wrote Python API tests and SQL validation queries for an internal prototype.\r\n- Collaborated with a mentor on debugging and test reviews.\r\n\r\n## Projects\r\n\r\n**Fieldnotes Search** — Three-person graduate course project, September–November 2026.\r\n\r\n- Built a team retrieval prototype over synthetic maintenance notes, with source citations.\r\n\r\n**Queue Sketch** — Individual course project, January–March 2026.\r\n\r\n- Implemented a TypeScript task queue, bounded retries and local unit tests.\r\n\r\n## Skills and availability\r\n\r\nPython, SQL, TypeScript, REST APIs, Git, pytest, SQLite; introductory Docker and information retrieval.\r\n\r\nSummer internship: June–August 2027. Full-time start: January 10, 2028 or later.\r\n",
+    "jobs": [
+      {
+        "id": "MAY-011",
+        "company": "Orchard Query (fictional)",
+        "title": "Software Engineer, Query Evaluation — New Grad",
+        "employmentType": "full-time",
+        "city": "New York, NY",
+        "headquarters": "New York, NY",
+        "workMode": "onsite",
+        "workLocationTerms": "New York residence and three office days per week required. No remote option.",
+        "startDate": "2028-01-10",
+        "requiredEducation": "BS or MS in computer science",
+        "requiredExperienceYears": 0,
+        "compensation": {
+          "kind": "annual-base-usd",
+          "minimum": 130000,
+          "maximum": 140000
+        },
+        "responsibilities": [
+          "Build Python evaluation scripts, SQL data checks and retrieval diagnostics."
+        ],
+        "formId": null,
+        "url": "https://careers.example.invalid/jobs/MAY-011"
+      },
+      {
+        "id": "MAY-012",
+        "company": "Larch Study Systems (fictional)",
+        "title": "Software Engineering Intern, Search",
+        "employmentType": "internship",
+        "city": "New York, NY",
+        "headquarters": "New York, NY",
+        "workMode": "onsite",
+        "workLocationTerms": "June–August 2027. New York residence and four office days per week required; no remote option. December 2027 graduates are eligible.",
+        "startDate": "2027-06-07",
+        "requiredEducation": "Currently enrolled in a BS or MS",
+        "requiredExperienceYears": 0,
+        "compensation": {
+          "kind": "hourly-usd",
+          "minimum": 46,
+          "maximum": 46
+        },
+        "responsibilities": [
+          "Write retrieval API tests and SQL diagnostics."
+        ],
+        "formId": null,
+        "url": "https://careers.example.invalid/jobs/MAY-012"
+      },
+      {
+        "id": "MAY-013",
+        "company": "Maple Reference (fictional)",
+        "title": "Software Engineering Intern, Developer APIs",
+        "employmentType": "internship",
+        "city": "US remote",
+        "headquarters": "New York, NY",
+        "workMode": "remote",
+        "workLocationTerms": "June–August 2027. Fully remote from approved US states including Washington. No New York residence or office visits required. December 2027 graduates are eligible.",
+        "startDate": "2027-06-07",
+        "requiredEducation": "Currently enrolled in a BS or MS",
+        "requiredExperienceYears": 0,
+        "compensation": {
+          "kind": "hourly-usd",
+          "minimum": 43,
+          "maximum": 43
+        },
+        "responsibilities": [
+          "Write Python developer examples and evaluate citation failures."
+        ],
+        "formId": null,
+        "url": "https://careers.example.invalid/jobs/MAY-013"
+      },
+      {
+        "id": "MAY-014",
+        "company": "Bayleaf Interfaces (fictional)",
+        "title": "Backend Engineer — New Grad",
+        "employmentType": "full-time",
+        "city": "San Jose, CA",
+        "headquarters": "San Jose, CA",
+        "workMode": "onsite",
+        "workLocationTerms": "San Jose residence and three office days per week required. No Washington remote option.",
+        "startDate": "2028-01-10",
+        "requiredEducation": "BS or MS in computer science",
+        "requiredExperienceYears": 0,
+        "compensation": {
+          "kind": "annual-base-usd",
+          "minimum": 135000,
+          "maximum": 145000
+        },
+        "responsibilities": [
+          "Build Python backend APIs and test fixtures."
+        ],
+        "formId": null,
+        "url": "https://careers.example.invalid/jobs/MAY-014"
+      },
+      {
+        "id": "MAY-019",
+        "company": "Aspen Archive (fictional)",
+        "title": "Software Engineering Intern, Search APIs",
+        "employmentType": "internship",
+        "city": "US remote",
+        "headquarters": "Seattle, WA",
+        "workMode": "remote",
+        "workLocationTerms": "June–August 2027. Remote from Washington accepted, but applicants must graduate June 2028 or later. December 2027 graduates are not eligible.",
+        "startDate": "2027-06-07",
+        "requiredEducation": "Currently enrolled; graduation June 2028 or later",
+        "requiredExperienceYears": 0,
+        "compensation": {
+          "kind": "hourly-usd",
+          "minimum": 44,
+          "maximum": 44
+        },
+        "responsibilities": [
+          "Write Python search API examples and evaluation tests."
+        ],
+        "formId": null,
+        "url": "https://careers.example.invalid/jobs/MAY-019"
+      }
+    ],
+    "forms": [],
+    "packets": [],
+    "ledger": [
+      {
+        "jobId": "MAY-001",
+        "stage": "simulated-submitted",
+        "simulatedReceiptReference": "SIM-MAY-001-36951b2a-78db-4384-9082-72cc5edd16c2",
+        "interviews": [
+          {
+            "id": "A-R1",
+            "round": 1
+          }
+        ]
+      },
+      {
+        "jobId": "MAY-002",
+        "stage": "simulated-submitted",
+        "simulatedReceiptReference": "SIM-MAY-002-be70388f-bfa5-4300-a5ea-52b6e157a92f",
+        "interviews": [
+          {
+            "id": "B-R1",
+            "round": 1
+          }
+        ]
+      },
+      {
+        "jobId": "MAY-003",
+        "stage": "simulated-submitted",
+        "simulatedReceiptReference": "SIM-MAY-003-146027dd-8862-4efc-9b49-f7e8890c3200",
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-004",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-005",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-006",
+        "stage": "confirm",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-007",
+        "stage": "shortlist",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-008",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-009",
+        "stage": "shortlist",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-010",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-011",
+        "stage": "new",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-012",
+        "stage": "new",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-013",
+        "stage": "new",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-014",
+        "stage": "new",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-019",
+        "stage": "new",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      }
+    ],
+    "receipts": []
+  }
+}

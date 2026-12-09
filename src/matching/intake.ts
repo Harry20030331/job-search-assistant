@@ -68,7 +68,7 @@ export async function createMatchingWorkspace(directory: string, input: unknown,
 }
 
 /** Publish one complete profile into the repository. Repeated confirmations reuse the same intake. */
-export async function createPersonalWorkspace(repository: string, input: unknown, requestId: string) {
+export async function createPersonalWorkspace(repository: string, input: unknown, requestId: string, prepare?: (stagedRoot: string) => Promise<void>) {
   const root = resolve(repository);
   const data = join(root, "data");
   async function checkExisting() {
@@ -84,6 +84,7 @@ export async function createPersonalWorkspace(repository: string, input: unknown
   const staging = await mkdtemp(join(root, ".intake-"));
   try {
     const prepared = await createMatchingWorkspace(join(staging, "profile"), input, null);
+    if (prepare) await prepare(prepared.root);
     try { await rename(join(prepared.root, "data"), data); }
     catch (error) {
       if (!["EEXIST", "ENOTEMPTY"].includes((error as NodeJS.ErrnoException).code ?? "") || !await checkExisting()) throw error;

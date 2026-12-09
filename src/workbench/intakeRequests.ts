@@ -1,3 +1,4 @@
+import { saveWebsiteResume, readProfileEditor } from "./profileStore.js";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { createHash, randomUUID } from "node:crypto";
@@ -166,7 +167,7 @@ export async function workIntakeRequest(repository: string, requestId: string, r
 export async function confirmIntakeRequest(repository: string, requestId: string, input: unknown) {
   const confirmation = z.object({ revision: z.number().int().nonnegative(), confirmed: z.literal(true) }).passthrough().parse(input);
   const schema = z.object({ revision: z.number().int().nonnegative(), confirmed: z.literal(true),
-    directions: z.array(text), flexibleDirection: z.boolean().default(false), locations: z.array(text), flexibleLocation: z.boolean(),
+    approveSourceResume: z.boolean().default(false), directions: z.array(text), flexibleDirection: z.boolean().default(false), locations: z.array(text), flexibleLocation: z.boolean(),
     workModes: z.array(z.enum(["remote", "hybrid", "onsite"])).min(1), notes: z.string().trim().max(5000), applicationPreferences: z.string().trim().max(2000).default(""), interviewPreferences: z.string().trim().max(2000).default("") }).strict();
   return locked(repository, requestId, async () => {
     const current = await read(repository, requestId);
@@ -176,13 +177,20 @@ export async function confirmIntakeRequest(repository: string, requestId: string
     if (current.state !== "preview_ready" || !current.preview) throw Error("intake_preview_required");
     if (!command.flexibleDirection && !command.directions.length) throw Error("intake_direction_required");
     if (!command.flexibleLocation && !command.locations.length) throw Error("intake_location_required");
+    if (command.approveSourceResume && current.kind !== "pdf") throw Error("invalid_resume");
+    const approveUpload = command.approveSourceResume ? async (stagedRoot: string) => {
+      const bytes = await readFile(join(intakeDirectory(repository, requestId), "source.pdf"));
+      if (hash(bytes) !== current.sourceHash) throw Error("intake_source_changed");
+      const { token } = await readProfileEditor(stagedRoot);
+      await saveWebsiteResume(stagedRoot, { token, category: "general", filename: "resume.pdf", base64: bytes.toString("base64"), approved: true });
+    } : undefined;
     const candidate = current.preview.candidate;
     const root = await createPersonalWorkspace(repository, { confirmed: true, reference: `Website intake ${requestId}, revision ${current.revision}: user confirmed displayed facts`,
       candidate: { ...candidate, _meta: { ...(candidate._meta as Record<string, unknown> ?? {}), websiteIntake: { requestId, revision: current.revision, kind: current.kind, sourceHash: current.sourceHash, reference: current.preview.reference } } },
       applicationPreferences: command.applicationPreferences, interviewPreferences: command.interviewPreferences,
       preferences: `Job directions: ${command.flexibleDirection ? "Flexible; match suitable roles to my background" : command.directions.join(", ")}\nLocations: ${command.flexibleLocation ? "Flexible" : command.locations.join(", ")}\nWork arrangements: ${command.workModes.join(", ")}\n${command.notes}`,
       rules: { categories: command.flexibleDirection ? [] : command.directions, locations: command.flexibleLocation ? [] : command.locations, workModes: command.workModes, excludedCompanies: [], excludedJobIds: [], limit: 10, perCompany: 2 }
-    }, requestId);
+    }, requestId, approveUpload);
     current.state = "confirmed"; current.workspace = root; current.message = "Your profile is saved."; await save(repository, current);
     return root;
   });

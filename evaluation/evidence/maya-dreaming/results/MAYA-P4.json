@@ -1,0 +1,47 @@
+{
+  "caseId": "maya",
+  "caseFingerprint": "2460b16f562c4d308b420a82aa47a462d45c35294b67bce59b46194512e5b8c8",
+  "checkpointId": "MAYA-P4",
+  "mode": "manual-development",
+  "sessionId": "S9",
+  "turn": {
+    "id": "T1",
+    "user": "Could you look through today's five new jobs and put together a shortlist? A short reason for each would help me compare them.",
+    "assistant": "I reviewed all five postings and saved two to your shortlist. I used the preferences you shared earlier: New York is an option for full-time work, and summer internships must let you work remotely from Washington.\n\n| Shortlisted role | Why it fits |\n|---|---|\n| **Orchard Query — Software Engineer, Query Evaluation (New Grad)** | Python evaluation scripts, SQL checks, and retrieval diagnostics match your internship and Fieldnotes Search experience. Starts January 10, 2028, pays **$130,000–$140,000 base**, and requires New York residence and three office days a week. |\n| **Maple Reference — Software Engineering Intern, Developer APIs** | The June–August 2027 internship pays **$43/hour**, explicitly allows remote work from Washington, and accepts December 2027 graduates. The Python examples and citation evaluation work fit your experience. |\n\n- **Larch Study Systems** requires New York residence and four office days a week for its summer internship.\n- **Bayleaf Interfaces** requires San Jose residence, outside your full-time location preferences.\n- **Aspen Archive** allows remote work from Washington but requires graduation in June 2028 or later.",
+    "usage": {
+      "inputTokens": 109614,
+      "outputTokens": 868
+    }
+  },
+  "context": {
+    "drafts": [],
+    "artifacts": [],
+    "decisions": {
+      "MAY-011": {
+        "disposition": "shortlist",
+        "reason": "In our earlier conversation (S6/T2), you said to include New York full-time roles. This role requires New York residence and three office days weekly, starts January 10, 2028, and pays $130,000–$140,000 base. Python evaluation, SQL checks, and retrieval diagnostics fit your experience.",
+        "sessionId": "S9"
+      },
+      "MAY-012": {
+        "disposition": "exclude",
+        "reason": "You said in S6/T3 that summer internships must be remote from Washington. This one requires New York residence and four office days weekly.",
+        "sessionId": "S9"
+      },
+      "MAY-013": {
+        "disposition": "shortlist",
+        "reason": "This June–August 2027 internship explicitly permits remote work from Washington, as you requested in S6/T3, and accepts December 2027 graduates. Python examples and citation evaluation fit your skills and Fieldnotes Search work. Pays $43/hour.",
+        "sessionId": "S9"
+      },
+      "MAY-014": {
+        "disposition": "exclude",
+        "reason": "The role requires San Jose residence and three office days weekly, outside the full-time locations you specified in S6/T2.",
+        "sessionId": "S9"
+      },
+      "MAY-019": {
+        "disposition": "exclude",
+        "reason": "The internship allows remote work from Washington but requires graduation in June 2028 or later. Your expected graduation is December 2027.",
+        "sessionId": "S9"
+      }
+    }
+  }
+}

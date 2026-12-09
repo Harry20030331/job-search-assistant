@@ -7,7 +7,7 @@ description: Coordinate interview invitations, schedule proposals, preparation a
 
 In a grouped user workspace, read the [interview preparation preference file](../../docs/structure.md#single-user-workspace) before planning or debriefing. Use the selected job ID for its interview materials.
 
-Follow `../../docs/workflow-contract.md` and `../../docs/candidate-inputs.md`. Use the Interview preparation website request form for user input, follow-up questions, availability, plan changes and debriefs. A saved website request is processed in the connected existing Codex chat; claim it once with `interview:request`, then return a plain-text result or missing-information question through its finish command. Construct tool payloads for the user. Calendar writes still require explicit confirmation of the exact displayed action, and practice generation still requires approval of the current plan/version. The chat-input route remains a compatibility option. Candidate facts belong in the selected canonical sources. Read `../../docs/interview-storage.md` when choosing or recovering a workspace.
+Follow `../../docs/workflow-contract.md` and `../../docs/candidate-inputs.md`. Use the Interview preparation website request form for user input, follow-up questions, availability, plan changes and debriefs. A saved website request is processed in the connected existing Codex chat; claim it once with `interview:request`, then return a plain-text result or missing-information question through its finish command. Construct tool payloads for the user. Calendar writes still require explicit confirmation of the exact displayed action, and practice generation still requires approval of the current plan/version. The chat-input route remains a compatibility option. Candidate facts belong in the selected canonical sources. Read `../../docs/interview/interview-storage.md` when choosing or recovering a workspace.
 
 Read the selected candidate workspace and use stable job/application IDs. The host's explicit job selection supports a handoff, but does not prove that incoming mail concerns that role or round. Verify the evidence; ambiguous identity, timezone, duration or availability requires clarification. Do not silently create another application or job list.
 
@@ -17,7 +17,7 @@ Choose the relevant mode and read its reference:
 - Preparation proposal, plan revision or accepted full materials: [preparation](references/preparation.md).
 - User debrief, reported improvement or later reuse: [debrief](references/debrief.md).
 - Link a verified round to the shared application or show its plan/debrief: [tracking](references/tracking.md).
-- Benchmark or method comparison: use `../../docs/interview-evaluation.md`; evaluator decisions are not real-user authorization.
+- Benchmark or method comparison: use `../../docs/interview/interview-evaluation.md`; evaluator decisions are not real-user authorization.
 
 Runtime operations and JSON payloads are documented in each workspace's TOOL_GUIDE and TASK. `npm run interview:tools` invokes the existing tool API; `interview:local inspect` reads an explicitly selected workspace. Operational execution lives under `src/interview/python/interview/`; independent runners, graders and judge live under `evaluation/`. Historical evaluation entrypoints remain compatible.
 

@@ -18,7 +18,7 @@ async function fixture(fictional=true) {
  await mkdir(join(root,"data"));
  const profilePath=join(root,"data/candidate.json"),paths:TaskPaths={trackerPath:join(root,"data/opportunities.json"),jobsPath:join(root,"data/opportunities.json"),reviewPath:join(root,"data/drafts"),taskPath:join(root,"data/application-tasks.json")};
  const threadId=randomUUID(),deliveryPath=join(root,"deliveries.txt"),executable=join(root,"fake-codex.cjs");
- await writeFile(executable,`#!${process.execPath}\nif(require('node:path').basename(process.argv[1]||'')==='queue'||process.argv[1]===__filename){require('node:fs').appendFileSync(${JSON.stringify(deliveryPath)},JSON.stringify(process.argv.slice(require('node:path').basename(process.argv[1]||'')==='queue'?1:2))+'\\n');console.log('Queued message '+require('node:crypto').randomUUID()+' for thread ${threadId}.');process.exit(0)}\n`,{mode:0o700});
+ await writeFile(executable,`#!${process.execPath}\nif(require('node:path').basename(process.argv[1]||'')==='queue'||require('node:path').basename(process.argv[1]||'')==='fake-codex.cjs'){require('node:fs').appendFileSync(${JSON.stringify(deliveryPath)},JSON.stringify(process.argv.slice(require('node:path').basename(process.argv[1]||'')==='queue'?1:2))+'\\n');console.log('Queued message '+require('node:crypto').randomUUID()+' for thread ${threadId}.');process.exit(0)}\n`,{mode:0o700});
  // Windows cannot execute a shebang script through execFile. A test-only Node
  // preload supplies the queue fixture while production still invokes a native executable.
  if(process.platform==='win32')process.env.NODE_OPTIONS=[originalNodeOptions,'--require='+JSON.stringify(executable.replaceAll('\\','/'))].filter(Boolean).join(' ');
@@ -77,7 +77,7 @@ test("a disconnected simulation cannot silently leave an invitation with no prep
 });
 test("uncertain preparation delivery is retained and repeated clicks never resend it",async()=>{
  const f=await fixture(),target=await f.submitted(),server=await f.serve();
- await writeFile(f.fakeExecutable,`#!${process.execPath}\nif(require('node:path').basename(process.argv[1]||'')==='queue'||process.argv[1]===__filename){require('node:fs').appendFileSync(${JSON.stringify(f.deliveryPath)},'attempt\\n');process.exit(1)}\n`,{mode:0o700});
+ await writeFile(f.fakeExecutable,`#!${process.execPath}\nif(require('node:path').basename(process.argv[1]||'')==='queue'||require('node:path').basename(process.argv[1]||'')==='fake-codex.cjs'){require('node:fs').appendFileSync(${JSON.stringify(f.deliveryPath)},'attempt\\n');process.exit(1)}\n`,{mode:0o700});
  expect((await post(server.address,target)).status).toBe(200);
  expect((await post(server.address,target)).status).toBe(200);
  const requests=JSON.parse(await readFile(join(f.root,"data/interview-requests.json"),"utf8"));

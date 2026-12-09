@@ -1,43 +1,58 @@
 # CareerOS
 
-A local job-search assistant that remembers your preferences and application progress across Codex conversations.
+CareerOS is a local job-search assistant for screening roles, preparing applications, and practicing interviews. Inspired by OpenAI’s [Dreaming](https://openai.com/index/chatgpt-memory-dreaming/), our long-term memory system reviews each session so your updated preferences guide the agent’s next action.
 
-![Alex’s workspace with five jobs ready to screen](docs/alex-workspace.png)
+[![Watch the CareerOS product demo](docs/careeros-cover.png)](https://youtu.be/TwRHm9o_rm4)
 
-## Quick start
+## Run the system
 
-Install [Node.js LTS](https://nodejs.org/en/download) (22 or newer, includes npm). From the repository folder, install dependencies once:
+From the repository root, use Node.js 22.16 or newer to run
 
 ```sh
 npm ci
-```
-
-Start CareerOS and open it in your browser:
-
-```sh
 npm start
 ```
 
-Add your profile to start your own search, or select **Try example** to explore Alex’s five jobs.
+Open the `workspace_url` printed in your terminal. To explore CareerOS with a sample profile, select **Try example** and walk through screening jobs, reviewing an application, and preparing for an interview.
 
-## Repository
+The example runs without a Jev API key. For live job matching, set `TYPESAFE_API_KEY` in your environment or in a `.env` file at the repository root.
 
-```text
-CareerOS/
-├── data/                             Your data, created when you confirm your profile
-│   ├── profile/                      candidate.json and three preference files
-│   ├── sessions/                     One conversation per JSON file
-│   ├── opportunities/                Jobs, application progress, and drafts
-│   └── runtime/                      Task queues and runner state
-├── skills/
-│   ├── matching/                     Screen jobs against your preferences
-│   ├── submission/                   Prepare and review applications
-│   └── interview/                    Prepare for interviews
-├── src/                              Website, memory, and storage code
-├── evaluation/
-│   ├── cases/alex/                   Initial data/, scenario, and checkpoints
-│   └── runs/alex/<run-id>/           A working copy in data/ and scores in results/ for graded runs
-└── docs/workflow-contract.md         Application review and submission rules
+![Screen jobs, review applications, and prepare for interviews using the same candidate profile and preferences across sessions.](docs/job-search-workflow.png)
+
+## Memory architecture
+
+CareerOS selects skills by task, loads current preferences at the start of a session, and follows source links to past conversations when it needs the original context.
+
+![CareerOS selects procedural skills by task, retrieves episodic conversations on demand, and loads semantic preferences by default.](docs/memory-architecture.png)
+
+<details>
+<summary>How Dreaming updates preferences after a session</summary>
+
+![Dreaming reviews the conversation alongside existing preferences, checks the scope and source of each change, and decides whether to add, revise, retract, or keep a preference.](docs/dreaming-review.png)
+
+</details>
+
+## Evaluation
+
+### Evaluate Maya
+
+With a signed-in Codex CLI, run either command from the repository root.
+
+```sh
+npm run maya        # Run all 12 sessions (47 turns), then grade 5 checkpoints
+npm run maya:judge  # Grade a saved trajectory with a fresh judge
 ```
 
-Evaluation: see the [Chinese team handoff](docs/erica-evaluation-handoff.md) for the case/run layout and evaluator commands.
+Without `TYPESAFE_API_KEY`, the first command grades a saved trajectory. A fresh checkout includes [Maya’s recorded Dreaming run](evaluation/evidence/maya-dreaming/). Both commands print progress and the paths to `trajectory.md` (conversation and actions) and `score.md` (verdicts and evidence).
+
+### Full benchmark
+
+At each checkpoint, four memory strategies use the same conversation history. A separate judge scores the agent’s first response. The full comparison covers seven candidates, five checkpoints per candidate, and three runs per strategy.
+
+![Evaluation workflow from the shared history through the four memory strategies, the Codex actor, and the judge’s pass or fail verdict.](docs/eval-workflow-v2.png)
+
+## Results
+
+![Checkpoint pass rate and mean actor input tokens per checkpoint turn for Core, Summary, Raw Trace, and Dreaming. Memory maintenance is excluded from the token counts.](docs/benchmark-results.png)
+
+[Evaluation protocol and full-run commands](evaluation/README.md) · [Results and case selection](evaluation/runs/report-shortlist.md) · [Failure analysis](evaluation/case-analysis/README.md) · [Repository structure](docs/structure.md)

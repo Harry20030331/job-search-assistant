@@ -1,7 +1,8 @@
 import { applyTheme } from "./theme.js";
+import { createWalkthroughWorkspace } from "./walkthroughCase.js";
 import { seedExampleResumeBindings } from "./exampleResumeBindings.js";
 import { userFiles } from "../storage/userWorkspace.js";
-import { serveWorkspaceFont } from "./assets.js";
+import { serveWelcomeAsset, serveWorkspaceFont, transitionHead } from "./assets.js";
 import { renderNewCandidate } from "./intakeView.js";
 import { beginIntakeRequest, readIntakeRequest, reviseIntakeRequest, confirmIntakeRequest } from "./intakeRequests.js";
 import { createServer } from "node:http";
@@ -10,7 +11,7 @@ import { tmpdir } from "node:os";
 import { lstat, realpath, readFile, mkdtemp, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import { workspaceMatchingPaths, createPersonalWorkspace, createExampleSearchWorkspace } from "../matching/intake.js";
+import { workspaceMatchingPaths, createPersonalWorkspace } from "../matching/intake.js";
 import { resolveRecoveryInputs } from "../review/reviewRecovery.js";
 import { startReviewServer, type RunningReviewServer } from "../review/reviewServer.js";
 import { ApplicationTaskService, demoTaskExecutor } from "../review/applicationTasks.js";
@@ -25,6 +26,10 @@ function page(...args: Parameters<typeof workspacePage>) {
 }
 
 /** A candidate-free launch page. Explicit selection alone opens a candidate service. */
+async function cover() {
+  const page = await readFile(new URL("./assets/landing.html", import.meta.url), "utf8");
+  return page.replace("</head>", transitionHead + "</head>");
+}
 export async function startWorkbench(repository: string, options: { port?: number; chat?: ChatTaskConfig; temporaryRoots?: string[] } = {}) {
   const activePath = join(repository, "local/active-workspace.json");
   const running = new Map<string, { server: RunningReviewServer; tasks?: ApplicationTaskService }>();
@@ -36,16 +41,16 @@ export async function startWorkbench(repository: string, options: { port?: numbe
     return exampleOpening ??= (async () => {
       exampleRoot = await mkdtemp(join(tmpdir(), "careeros-example-"));
       const workspace = join(exampleRoot, "workspace");
-      await createExampleSearchWorkspace(workspace, null);
+      await createWalkthroughWorkspace(workspace);
       await seedExampleResumeBindings(workspace);
-      return new URL("/status/us", await open(workspace)).href;
+      return open(workspace, true);
     })().catch(async error => {
       if (exampleRoot) await rm(exampleRoot, { recursive: true, force: true });
       exampleOpening = undefined;
       throw error;
     });
   }
-  async function open(workspace: string) {
+  async function open(workspace: string, walkthrough = false) {
     const root = await realpath(workspace);
     if (running.has(root)) return running.get(root)!.server.address + "/profile";
     if (opening.has(root)) return opening.get(root)!;
@@ -54,12 +59,12 @@ export async function startWorkbench(repository: string, options: { port?: numbe
       const candidate = await loadCandidateProfile(userFiles(root).profile);
       const email = String((candidate.contact as { email?: string })?.email ?? "");
       const mode = candidate.fictional === true || /@(?:.*\.)?example\.(com|org|net)$/i.test(email) ? "demo" : "codex";
-      const tasks = options.chat || mode === "demo" ? new ApplicationTaskService({ ...inputs, taskPath: userFiles(root).tasks, matchingPaths: workspaceMatchingPaths(root) }, mode,
+      const tasks = options.chat || mode === "demo" ? new ApplicationTaskService({ ...inputs, taskPath: userFiles(root).tasks, matchingPaths: workspaceMatchingPaths(root), walkthrough }, mode,
         mode === "demo" ? demoTaskExecutor : async () => { throw new Error("runner_unavailable"); }, mode === "codex" && options.chat ? createChatTaskDispatcher(root, options.chat) : undefined) : undefined;
       await tasks?.start();
       try {
-        if (options.chat) await writePrivateFile(userFiles(root).chat,JSON.stringify(options.chat));
-        const selectedServer = await startReviewServer({ ...inputs, port: 0, profilePath: userFiles(root).profile, workspaceRoot: root, repositoryRoot: repository, welcomeUrl: `http://127.0.0.1:${(server.address() as AddressInfo).port}/`, searchRefresh: { automatic: mode === "codex", ...(mode === "demo" ? { pausedReason: "Demo · automatic updates paused." } : {}) }, tasks });
+        if (!walkthrough && options.chat) await writePrivateFile(userFiles(root).chat,JSON.stringify(options.chat));
+        const selectedServer = await startReviewServer({ ...inputs, walkthrough, port: 0, profilePath: userFiles(root).profile, workspaceRoot: root, repositoryRoot: repository, welcomeUrl: `http://127.0.0.1:${(server.address() as AddressInfo).port}/`, searchRefresh: { automatic: mode === "codex", ...(mode === "demo" ? { pausedReason: "Demo · automatic updates paused." } : {}) }, tasks });
         running.set(root, { server: selectedServer, tasks });
         return selectedServer.address + "/profile";
       } catch(error) { await tasks?.close(); throw error; }
@@ -79,6 +84,8 @@ export async function startWorkbench(repository: string, options: { port?: numbe
       if (![ `127.0.0.1:${address.port}`, `localhost:${address.port}` ].includes(request.headers.host ?? "")) {send(403,"Invalid host");return;}
       if(request.method==="POST" && (request.headers["sec-fetch-site"] === "cross-site" || request.headers.origin !== `http://${request.headers.host}`)){send(403,"Invalid origin");return;}
       if (request.method === "GET" && url.pathname === "/assets/InterVariable.woff2") { await serveWorkspaceFont(response); return; }
+      if (request.method === "GET" && await serveWelcomeAsset(url.pathname, response)) return;
+      if (request.method === "GET" && url.pathname === "/landing") { send(200, await cover()); return; }
       if (request.method === "GET" && ["/", "/existing", "/new"].includes(url.pathname)) {
         let root = repository;
         try { await lstat(join(repository, "data")); }
@@ -88,7 +95,7 @@ export async function startWorkbench(repository: string, options: { port?: numbe
           try { root = z.object({ workspace: z.string().min(1) }).parse(JSON.parse(await readFile(activePath, "utf8"))).workspace; }
           catch (legacyError) {
             if ((legacyError as NodeJS.ErrnoException).code !== "ENOENT") throw legacyError;
-            send(200, renderNewCandidate()); return;
+            send(200, url.pathname === "/" ? await cover() : renderNewCandidate()); return;
           }
         }
         try {
@@ -117,7 +124,7 @@ export async function startWorkbench(repository: string, options: { port?: numbe
         send(404, "Not found"); return;
       }
       if (request.method === "GET" && (url.pathname === "/example" || url.pathname.startsWith("/example/"))) {
-        const routes: Record<string, string> = { "/example": "/status/us", "/example/profile": "/profile", "/example/review": "/review", "/example/interview": "/interviews" };
+        const routes: Record<string, string> = { "/example": url.searchParams.has("stage") ? "/status/us" : "/profile", "/example/": "/profile", "/example/status": "/status/us", "/example/profile": "/profile", "/example/review": "/review", "/example/interview": "/interviews" };
         const route = routes[url.pathname];
         if (!route) { send(404, "Not found"); return; }
         // URL filters never create applications or grant approval/submission.

@@ -61,6 +61,8 @@
     "example:review": "tsx src/cli/exampleLoadCli.ts --snapshot review",
     "session": "tsx src/cli/sessionMemoryCli.ts",
     "memory:pilot": "tsx src/cli/memoryPilotCli.ts",
+    "maya": "tsx src/cli/mayaCli.ts run",
+    "maya:judge": "tsx src/cli/mayaCli.ts judge",
     "memory:eval": "tsx src/cli/memoryEvalCli.ts",
     "start": "tsx src/cli/startCli.ts",
     "search:request": "tsx src/cli/searchRequestCli.ts",
@@ -70,6 +72,7 @@
     "interview:check": "node scripts/interview-setup.mjs --check"
   },
   "dependencies": {
+    "pdfjs-dist": "5.6.205",
     "zod": "^3.23.8"
   },
   "devDependencies": {

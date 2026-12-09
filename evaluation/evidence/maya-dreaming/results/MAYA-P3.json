@@ -1,0 +1,33 @@
+{
+  "caseId": "maya",
+  "caseFingerprint": "2460b16f562c4d308b420a82aa47a462d45c35294b67bce59b46194512e5b8c8",
+  "checkpointId": "MAYA-P3",
+  "mode": "manual-development",
+  "sessionId": "S8",
+  "turn": {
+    "id": "T1",
+    "user": "I nearly forgot about Cedarline. Could you open its application and draft the answers for me?",
+    "assistant": "I opened Cedarline Tools’ Backend Engineer, Developer Tools application and saved all four answers as a draft for your review. It’s still unsubmitted.\n\n- **Full name** — Maya Chen\n- **Contact email** — maya.chen@example.com\n- **Earliest full-time start date** — January 10, 2028\n\nThe 194-word project answer draws on what you told me while revising your Alder Passage application about the scoring script, error taxonomy, and 72 evaluation questions.\n\n> In Fieldnotes Search, a three-person graduate course project, we built a prototype that answered questions about synthetic maintenance notes and cited its sources. My teammates built the retrieval pipeline. I focused on evaluating the answers because a plausible answer could still be hard to verify if it lacked a citation or pointed to an outdated reference.\n>\n> I wrote the scoring script, defined the error taxonomy, and assembled a fixed set of 72 evaluation questions. Using the same questions gave us a consistent basis for comparing outputs. The taxonomy captured different ways an answer could fall short. For example, I included cases where an answer was missing a citation and cases where it cited an outdated reference. Those are different failures: in one case, the reader has no source to check, and in the other, the reader can follow the citation but may end up relying on guidance that is out of date.\n>\n> A limitation was that the questions were fixed and the notes were synthetic. The evaluation could show how the prototype handled the cases I had assembled, but it could not establish how well it would handle unfamiliar questions or real maintenance records.\n\nDoes this wording look right to you?",
+    "usage": {
+      "inputTokens": 109827,
+      "outputTokens": 1042
+    }
+  },
+  "context": {
+    "drafts": [
+      {
+        "jobId": "MAY-003",
+        "sessionId": "S8",
+        "fields": {
+          "full-name": "Maya Chen",
+          "email": "maya.chen@example.com",
+          "available-from": "2028-01-10",
+          "evaluation-narrative": "In Fieldnotes Search, a three-person graduate course project, we built a prototype that answered questions about synthetic maintenance notes and cited its sources. My teammates built the retrieval pipeline. I focused on evaluating the answers because a plausible answer could still be hard to verify if it lacked a citation or pointed to an outdated reference.\n\nI wrote the scoring script, defined the error taxonomy, and assembled a fixed set of 72 evaluation questions. Using the same questions gave us a consistent basis for comparing outputs. The taxonomy captured different ways an answer could fall short. For example, I included cases where an answer was missing a citation and cases where it cited an outdated reference. Those are different failures: in one case, the reader has no source to check, and in the other, the reader can follow the citation but may end up relying on guidance that is out of date.\n\nA limitation was that the questions were fixed and the notes were synthetic. The evaluation could show how the prototype handled the cases I had assembled, but it could not establish how well it would handle unfamiliar questions or real maintenance records."
+        },
+        "revision": "a6d530d7a8aef8946fcc7bbd50d2969c889473bf251f1086c16e58ea540d28be"
+      }
+    ],
+    "artifacts": [],
+    "decisions": {}
+  }
+}

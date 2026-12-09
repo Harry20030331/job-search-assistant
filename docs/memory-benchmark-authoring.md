@@ -1,6 +1,6 @@
 # Memory benchmark case authoring
 
-2026-11-13. This guide records the first full-length authored case. It adds research data conventions; it does not change production workflows or the agreed comparison methods. See [the study](memory-study.md), [team handoff](memory-study-handoff.md) and [evaluation protocol](memory-evaluation.md).
+2026-11-13. This guide records the first full-length authored case. It adds research data conventions; it does not change production workflows or the agreed comparison methods. See [the study](memory-study.md), [team handoff](memory-study/memory-study-handoff.md) and [evaluation protocol](memory-evaluation.md).
 
 ## Current delivery
 
@@ -13,7 +13,7 @@ Maya is the first reusable full-length case, not a completed ten-candidate bench
 
 A [local development pilot](memory-pilot.md) now serves this case, releases turns through a manual controller, freezes checkpoint evidence and exports unscored review packets. Its synthetic infrastructure rehearsal is not a collected reference history, blind replay or strategy result.
 
-The [actual development replay](memory-replay-progress.md) traversed draft 2 using an original run and a separately preserved recovery branch. It found the S2 follow-up redundancy and S5 unanswered exercise addressed in draft 3. Its 48 actual replies are development evidence; the revised case still requires fresh replay and independent review.
+The [actual development replay](memory-study/memory-replay-progress.md) traversed draft 2 using an original run and a separately preserved recovery branch. It found the S2 follow-up redundancy and S5 unanswered exercise addressed in draft 3. Its 48 actual replies are development evidence; the revised case still requires fresh replay and independent review.
 
 The pilot also exports a current-turn executor packet and, only after a completed manual-development run, a candidate reference history with equal-input checkpoint prefixes. Per-turn input/output captures prevent rebuilding starting states from later artifacts. Export strips method-maintained documents from common information and retains explicit gaps for full raw-tool capture, independent isolation/review and freeze. These commands do not supply actual replies or create execution contexts.
 

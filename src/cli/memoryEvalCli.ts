@@ -86,14 +86,14 @@ try {
       if (report.content.some(row => row.verdict === 'judge_error')) process.exitCode = 2;
     } else {
       const strategy = flags.get('--strategy') ?? 'source-linked-preferences';
-      console.log(JSON.stringify(await runEvaluation({root,casePath,strategy,adapter,resume:command==='resume',timeoutMs}),null,2));
+      console.log(JSON.stringify(await runEvaluation({root,casePath,strategy,adapter,resume:command==='resume',timeoutMs,progress:line=>console.error(line)}),null,2));
       const scoreOutput = resolve(flags.get('--judge-output') ?? join(root,'results','scores'));
       let existing;
       try {existing = await readJson(join(scoreOutput,'report.json'));}
       catch (error) {if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;}
       if (existing && !flags.has('--judge-output')) console.log(JSON.stringify({status:'retained-existing-judge-attempt',report:join(scoreOutput,'report.json'),note:'No automatic regrading. Use judge with a fresh output directory for another attempt.'}));
       else {
-        const report = await judgeEvaluation({root,output:scoreOutput,adapter,timeoutMs,validity:flags.has('--validity') ? await readJson(resolve(flags.get('--validity')!)) : undefined});
+        const report = await judgeEvaluation({root,output:scoreOutput,adapter,timeoutMs,progress:line=>console.error(line),validity:flags.has('--validity') ? await readJson(resolve(flags.get('--validity')!)) : undefined});
         console.log(JSON.stringify({report:join(scoreOutput,'report.json'),content:report.content,performance:report.performance.primaryOverall},null,2));
         if (report.content.some(row => row.verdict === 'judge_error')) process.exitCode = 2;
       }

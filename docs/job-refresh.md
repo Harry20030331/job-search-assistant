@@ -8,7 +8,7 @@ Requested 2026-10-31. Source scope remains [SimplifyJobs/New-Grad-Positions](htt
 - While the local website service runs, a timer checks once per minute. A completed current-profile round becomes due again after 24 hours.
 - Opening a selected workspace checks the same deadline in the background. Fresh results display immediately; an overdue or first round is queued without delaying the page. Missed days cause one catch-up round, not one replay per missed day.
 - Status and Profile show last successful update, new-to-shortlist count, next automatic check and an explicit Refresh jobs button. Manual refresh can start before the automatic deadline.
-- A changed profile/preference context needs a new matching round. An older context cannot be marked fresh for the new profile. Fictional examples pause automatic research; an explicit manual public-search request remains separate.
+- A changed profile/preference context needs a new matching round. An older context cannot be marked fresh for the new profile. Try example has five saved roles. Its Refresh jobs button explains the fixed shortlist. Live research runs in a personal workspace.
 
 This is a local-service timer, not an operating-system scheduler or cloud job. Closing the tab alone does not stop the timer. Shutting down the process/computer does. Reopening the selected workspace catches up. The owning Codex chat and its browser/tools must be available to perform research. No global Codex automation, recurring email, login credential or account setting is installed.
 

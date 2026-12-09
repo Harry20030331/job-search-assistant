@@ -305,7 +305,7 @@ describe("review console views", () => {
     let release!: () => void;
     const wait = new Promise<void>(resolve => { release=resolve; });
     runInNewContext(renderReviewPage(document).split("<script>")[1]!.split("</script>")[0]!, {
-      document: { querySelectorAll: (selector: string) => selector === ".short-answer,.question-answer,.generated-answer" ? [input] : selector === ".choice-input,.queue-item,.approve,.short-answer,.long-answer" ? [input, queueControl, approve] : [] },
+      document: { querySelectorAll: (selector: string) => selector === ".short-answer,.question-answer,.generated-answer" ? [input] : selector === ".choice-input,.queue-item,.queue-picker,.approve" ? [queueControl, approve] : [] },
       fetch: async (url: string, options: { body: string }) => {
         expect(url).toBe("/api/review/text"); await wait;
         if(fail) return { ok: false, json: async () => ({}) };
@@ -448,11 +448,11 @@ describe("review console views", () => {
     const reviewQueue = queue(["approved", "pending"]);
     const defaultHtml = renderReviewPage(reviewQueue);
     expect(defaultHtml).not.toContain('data-detail="application-1"');
-    expect(defaultHtml).toContain('data-detail="application-2" >');
+    expect(defaultHtml).toContain('data-detail="application-2" id="draft-application-2"');
 
     const approvedHtml = renderReviewPage(reviewQueue, "application-1");
     expect(approvedHtml).not.toContain('data-application="application-1"');
-    expect(approvedHtml).toContain('data-detail="application-2" >');
+    expect(approvedHtml).toContain('data-detail="application-2" id="draft-application-2"');
     const approvedCard = approvedHtml.match(/<article class="detail" data-detail="application-1"[\s\S]*?<\/article>/)?.[0] ?? "";
     expect(approvedCard).not.toContain('data-action="approve"');
   });
@@ -496,12 +496,12 @@ describe("review console views", () => {
     const html = renderReviewPage(document, first.applicationId);
     const card = html.match(/<article class="detail" data-detail="application-1"[\s\S]*?<\/article>/)![0];
     expect(card).toContain("Reviewed</span>");
-    const sidebar = html.split('<aside class="queue"')[1]!.split("</aside>")[0]!;
+    const sidebar = html.split('<details class="review-jump"')[1]!.split("</details>")[0]!;
     expect(sidebar.indexOf('data-application="application-1"')).toBeLessThan(sidebar.indexOf('data-application="application-2"'));
     expect(sidebar).not.toContain("queue-index");
-    expect(sidebar).toContain('<strong>Company 1</strong><span class="queue-role">Role 1</span><small>San Francisco, CA</small><span class="review-label"');
-    expect(sidebar).toContain('>Reviewed</span>');
-    expect(sidebar).not.toContain("Reviewed · Awaiting execution"); expect(card).toContain('class="approved-contents" disabled');
+    expect(html).toContain('<summary>Ready to submit (1)</summary>');
+    expect(card).toContain('class="draft-company"');
+    expect(card).toContain('class="approved-contents" disabled');
     expect(card).not.toContain('data-action="approve"'); expect(html).toContain('data-application="application-1"');
     expect(renderReviewPage(document, first.applicationId, [first.applicationId])).not.toContain('data-application="application-1"');
   });
@@ -599,7 +599,10 @@ describe("review console views", () => {
     expect(rows.filter(row => row.includes('data-status="submitted"'))).toHaveLength(2);
     expect(html).toContain('<th scope="col">Status</th>');
     rows.forEach((row, index) => {
-      expect(row).toContain(`<span class="row-stage" data-stage="${statuses[index] === "confirmed" ? "submitted" : statuses[index]}">${["In Review", "Submitted", "Submitted", "Interviewing", "Offer"][index]}</span>`);
+      const stage = statuses[index] === "confirmed" ? "submitted" : statuses[index];
+      expect(row).toContain(`class="row-stage" data-stage="${stage}"`);
+      expect(row).toContain(["In Review", "Submitted", "Submitted", "Interviewing", "Offer"][index]);
+      if (stage === "in_review") expect(row).toContain('href="/review?application=');
       expect(row).toContain(`data-status="${statuses[index] === "confirmed" ? "submitted" : statuses[index]}"`);
     });
   });
@@ -725,7 +728,7 @@ test("uses Status order for the sidebar, picker and next-review sequence regardl
   document.applications[2]!.queuePosition=2;
   document.applications[1]!.decision={state:"approved",scope:"content-only",decidedAt:"2026-08-07T18:03:00.000Z"};
   const html=renderReviewPage(document, undefined, [], new Map(), ["application-2", "application-3", "application-1"]);
-  const sidebar=html.split('<aside class="queue"')[1]!.split('</aside>')[0]!;
+  const sidebar=html.split('<details class="review-jump"')[1]!.split('</details>')[0]!;
   expect(sidebar.indexOf('data-application="application-2"')).toBeLessThan(sidebar.indexOf('data-application="application-3"'));
   expect(sidebar.indexOf('data-application="application-3"')).toBeLessThan(sidebar.indexOf('data-application="application-1"'));
   expect(sidebar).not.toContain("queue-index");
@@ -733,7 +736,7 @@ test("uses Status order for the sidebar, picker and next-review sequence regardl
   expect(sidebar.indexOf('value="application-3"')).toBeLessThan(sidebar.indexOf('value="application-1"'));
   const items = JSON.parse(html.match(/const items=(.*?);const desiredStates/)![1]!);
   expect(items.map((item: { applicationId: string }) => item.applicationId)).toEqual(["application-2", "application-3", "application-1"]);
-  expect(html).toContain('data-detail="application-3" >');
+  expect(html).toContain('data-detail="application-3" id="draft-application-3"');
 });
 
 

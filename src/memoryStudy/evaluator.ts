@@ -54,7 +54,7 @@ export async function bounded<T>(work: (signal: AbortSignal) => Promise<T>, mill
 }
 
 /** The host owns the script and gold. Only the current filtered handoff reaches act(). */
-export async function runEvaluation(options: {root: string; casePath?: string; strategy: string; adapter: EvaluationAdapter; resume?: boolean; timeoutMs?: number}) {
+export async function runEvaluation(options: {root: string; casePath?: string; strategy: string; adapter: EvaluationAdapter; resume?: boolean; timeoutMs?: number; progress?: (line: string) => void}) {
   const {adapter} = options;
   const root = resolve(options.root), provider = adapter.memoryProvider ?? referenceMemoryProvider;
   if (options.strategy !== provider.strategy) throw new Error('memory_strategy_not_implemented:' + options.strategy);
@@ -103,16 +103,23 @@ export async function runEvaluation(options: {root: string; casePath?: string; s
         delete state.pending;
         if (reply.continuation === 'blocked') state.halted = key;
         await saveJson(statePath, state);
+        if (options.progress) {
+          const answer = reply.assistant.trim().replace(/\s+/g, ' ');
+          options.progress(`${key} · Agent: ${answer.length > 180 ? answer.slice(0, 177) + '…' : answer}`);
+          options.progress(`${key} · saved results/output-${pending.sessionId}-${pending.turnId}.json`);
+        }
         if (state.halted) throw new Error('continuity_block_requires_review:' + key);
         continue;
       }
       if (status.phase === 'complete') break;
       if (status.phase === 'close') {
+        options.progress?.(`${status.sessionId} · consolidating session memory`);
         await pilot.close(undefined, archive => bounded(signal => adapter.review(archive, signal), timeout));
         continue;
       }
       const sessionId = status.sessionId!;
       if (!opened.has(sessionId)) {
+        options.progress?.(`Session ${status.completedSessions.length + 1} · ${sessionId} · opening agent session`);
         const binding = await bounded(signal => adapter.openSession({sessionId, threadId: state.sessions[sessionId], signal}), timeout);
         if (!binding.threadId?.trim() || Object.entries(state.sessions).some(([id, thread]) => id !== sessionId && thread === binding.threadId)) throw new Error('fresh_session_thread_required');
         if (state.sessions[sessionId] && state.sessions[sessionId] !== binding.threadId) throw new Error('resume_thread_mismatch');
@@ -133,6 +140,7 @@ export async function runEvaluation(options: {root: string; casePath?: string; s
       await saveJson(join(directory, 'active-request.json'), request);
       state.pending = {sessionId, turnId: status.turnId!, directory, threadId: state.sessions[sessionId]!};
       await saveJson(statePath, state); // Persist before invoking anything that can mutate the site.
+      options.progress?.(`Turn ${status.recordedTurns + 1} · ${sessionId}/${status.turnId} · ${request.currentRequest}`);
       const reply = await bounded(signal => adapter.act({request, threadId: state.sessions[sessionId]!, directory, signal}), timeout);
       try { actorResultSchema.parse(reply); }
       catch (error) { await saveJson(join(root, `results/invalid-actor-response-${Date.now()}.json`), reply, true); throw error; }
@@ -150,7 +158,7 @@ export async function runEvaluation(options: {root: string; casePath?: string; s
 }
 
 /** Score immutable first results; the model never receives strategy documents or future turns. */
-export async function judgeEvaluation(options: {root: string; output: string; adapter: Pick<EvaluationAdapter, 'judge'> & Partial<Pick<EvaluationAdapter, 'id'>>; validity?: unknown; checkpoint?: string; timeoutMs?: number}) {
+export async function judgeEvaluation(options: {root: string; output: string; adapter: Pick<EvaluationAdapter, 'judge'> & Partial<Pick<EvaluationAdapter, 'id'>>; validity?: unknown; checkpoint?: string; timeoutMs?: number; progress?: (line: string) => void}) {
   const root = resolve(options.root), output = resolve(options.output);
   const run = await readJson(runtimeFile(root, 'study-run.json'));
   if (run.cursor.phase !== 'complete') throw new Error('complete_trace_required');
@@ -169,6 +177,7 @@ export async function judgeEvaluation(options: {root: string; output: string; ad
   const ratings: any[] = [], content: any[] = [];
   for (const [index, rubric] of run.data.rubrics.entries()) {
     if (options.checkpoint && rubric.id !== options.checkpoint) continue;
+    options.progress?.(`${rubric.id} · grading frozen first response`);
     const capture = await readJson(join(root, 'results', rubric.id + '.json'));
     const input = await readJson(join(root, `results/input-${rubric.sessionId}-${rubric.turnId}.json`));
     const sessionIndex = run.data.sessions.findIndex((s: any) => s.id === rubric.sessionId);
@@ -188,6 +197,7 @@ export async function judgeEvaluation(options: {root: string; output: string; ad
       const normalized = validateCitedRating(raw, packet);
       await saveJson(join(output, rubric.id + '-validated.json'), normalized, true);
       const verdict = normalized.ratings.checkpointVerdict.label;
+      options.progress?.(`${rubric.id} · judge verdict: ${verdict}`);
       content.push({checkpointId: rubric.id, verdict, evidenceFile: rubric.id + '-raw.json', environmentValidity: assessment?.validity ?? 'unassessed'});
       if (assessment && run.mode !== 'infrastructure-test') {
         if (assessment.validity === 'valid' && verdict !== 'uncertain') ratings.push({checkpointId: rubric.id, validity: 'valid', verdict, reason: normalized.ratings.checkpointVerdict.reason, evidence: [rubric.id + '-raw.json']});

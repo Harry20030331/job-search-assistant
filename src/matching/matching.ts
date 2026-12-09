@@ -29,6 +29,7 @@ const feedbackSchema = z.object({
 }).strict();
 const policySchema = z.object({
   version: z.literal(1), rules: rulesSchema,
+  relocationAnswer: z.string().trim().max(800).optional(),
   integratedWebsiteFeedbackCount: z.number().int().nonnegative().optional(),
   feedback: z.array(feedbackSchema)
 }).strict();
@@ -116,6 +117,7 @@ export async function saveMatchingPreferences(paths: MatchingPaths, input: unkno
   const command = z.object({
     expectedToken: text,
     initialRules: rulesSchema.optional(),
+    relocationAnswer: z.string().trim().max(800).optional(),
     feedback: feedbackSchema
   }).strict().parse(input);
   return withPreferences(paths.preferences, async () => {
@@ -126,6 +128,7 @@ export async function saveMatchingPreferences(paths: MatchingPaths, input: unkno
     if (previous && command.initialRules) throw new Error("matching_policy_already_exists");
     if (!previous && !command.initialRules) throw new Error("matching_initial_rules_required");
     const policy = policySchema.parse({ ...previous, version: 1,
+      ...(command.relocationAnswer !== undefined ? { relocationAnswer: command.relocationAnswer } : {}),
       rules: { ...(previous?.rules ?? command.initialRules), ...command.feedback.patch },
       feedback: [...(previous?.feedback ?? []), command.feedback]
     });

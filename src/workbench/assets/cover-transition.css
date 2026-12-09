@@ -1,0 +1,33 @@
+/* Match each part to its actual size and position in the intake header. */
+@view-transition { navigation: auto; }
+
+.wordmark img, body.welcome-shell .workspace-brand .brand-mark { view-transition-name: career-mark; }
+.brand-name, body.welcome-shell .workspace-brand .brand-name { view-transition-name: career-name; }
+
+::view-transition-group(career-mark),
+::view-transition-group(career-name) {
+  animation-duration: 980ms;
+  animation-timing-function: cubic-bezier(.5, 0, .16, 1);
+}
+::view-transition-old(career-mark), ::view-transition-old(career-name) {
+  width: 100%;
+  height: 100%;
+  animation: cover-dissolve 170ms 630ms both;
+}
+::view-transition-new(career-mark), ::view-transition-new(career-name) {
+  width: 100%;
+  height: 100%;
+  animation: cover-appear 170ms 630ms both;
+}
+::view-transition-old(root) { animation: cover-dissolve 330ms ease-out both; }
+::view-transition-new(root) { animation: cover-appear 590ms 170ms ease-out both; }
+@keyframes cover-dissolve { to { opacity: 0; } }
+@keyframes cover-appear { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+  }
+}

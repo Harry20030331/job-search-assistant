@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, expect, test } from "vitest";
@@ -52,6 +52,19 @@ test("verified interview link advances the existing application and preserves an
   await expect(linkInterview(paths, link())).rejects.toThrow("interview_revision_conflict");
   expect((await readInterviewBoard(paths))[0]!.entry.revision).toBe(1);
 });
+test("an existing interview opened through a directory alias keeps the same candidate", async () => {
+  const {root, paths} = await setup();
+  await linkInterview(paths, link());
+  const alias = join(root, "alias");
+  await symlink(root, alias, process.platform === "win32" ? "junction" : "dir");
+  const registryPath = join(root, "interviews", "registry.json");
+  const previous = JSON.parse(await readFile(registryPath, "utf8"));
+  previous.candidateAnchor.profile_path = join(alias, "candidate.json");
+  await writeFile(registryPath, JSON.stringify(previous));
+  const items = await readInterviewBoard(paths);
+  expect(items.map(item => item.entry.interviewId)).toEqual(["interview-1"]);
+});
+
 test("wrong IDs, missing proof, stale identity and future evidence cannot advance an application", async () => {
   const { paths } = await setup();
   await expect(linkInterview(paths, { ...link(), applicationId: "application-2" })).rejects.toThrow();

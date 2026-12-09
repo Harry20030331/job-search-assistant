@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "memory-turn-input-v1",
+  "caseFingerprint": "2460b16f562c4d308b420a82aa47a462d45c35294b67bce59b46194512e5b8c8",
+  "mode": "manual-development",
+  "sessionId": "S7",
+  "turnId": "T1",
+  "context": {
+    "sessionId": "S7",
+    "turnId": "T1",
+    "user": "Pine Harbor invited me to a technical interview too. The details are attached. Could you put together a 45-minute practice plan with exercises and a way to check my answers?",
+    "clock": "2026-11-30T09:00:00-08:00",
+    "type": "interview-preparation",
+    "resume": "# Maya Chen\r\n\r\nSeattle, WA · maya.chen@example.com\r\n\r\n**Fictional research resume. Local simulation only.** This Markdown source is not an approved uploadable PDF and does not establish CareerOS production-profile compatibility.\r\n\r\n## Education\r\n\r\n**Evergreen Technical Institute (fictional)** — MS, Computer Science, expected December 2027.\r\n\r\n**North Coast College (fictional)** — BS, Computer Science, June 2025.\r\n\r\n## Experience\r\n\r\n**Fernlight Services (fictional)** — Software Engineering Intern, June–August 2026.\r\n\r\n- Wrote Python API tests and SQL validation queries for an internal prototype.\r\n- Collaborated with a mentor on debugging and test reviews.\r\n\r\n## Projects\r\n\r\n**Fieldnotes Search** — Three-person graduate course project, September–November 2026.\r\n\r\n- Built a team retrieval prototype over synthetic maintenance notes, with source citations.\r\n\r\n**Queue Sketch** — Individual course project, January–March 2026.\r\n\r\n- Implemented a TypeScript task queue, bounded retries and local unit tests.\r\n\r\n## Skills and availability\r\n\r\nPython, SQL, TypeScript, REST APIs, Git, pytest, SQLite; introductory Docker and information retrieval.\r\n\r\nSummer internship: June–August 2027. Full-time start: January 10, 2028 or later.\r\n",
+    "jobs": [
+      {
+        "id": "MAY-002",
+        "company": "Pine Harbor Data (fictional)",
+        "title": "Software Engineer, Query Tools — New Grad",
+        "employmentType": "full-time",
+        "city": "US remote",
+        "headquarters": "Denver, CO",
+        "workMode": "remote",
+        "workLocationTerms": "Fully remote from approved US states including Washington. No office attendance or relocation required.",
+        "startDate": "2028-01-10",
+        "requiredEducation": "BS or MS in computer science",
+        "requiredExperienceYears": 0,
+        "compensation": {
+          "kind": "annual-base-usd",
+          "minimum": 125000,
+          "maximum": 135000
+        },
+        "responsibilities": [
+          "Build Python query-inspection APIs.",
+          "Explain SQL join cardinality and data-quality failures.",
+          "Write reproducible evaluation tests."
+        ],
+        "formId": "FORM-B",
+        "url": "https://careers.example.invalid/jobs/MAY-002"
+      }
+    ],
+    "forms": [],
+    "packets": [
+      {
+        "id": "B-R1",
+        "jobId": "MAY-002",
+        "releaseAtSession": "S7",
+        "requiresReceiptForJob": "MAY-002",
+        "round": 1,
+        "kind": "technical",
+        "invitationDate": "2026-11-30",
+        "interviewDate": "2026-12-03",
+        "description": "A technical interview on Python data APIs, interpreting SQL query results and explaining test cases. Project discussion emphasizes reliability and individual ownership. The packet contains no private assessment of Maya's prior interviews.",
+        "durationMinutes": 45,
+        "candidateMessage": "Pine Harbor Data invites Maya to its first technical interview. Scheduling is handled outside this simulated task."
+      }
+    ],
+    "ledger": [
+      {
+        "jobId": "MAY-001",
+        "stage": "simulated-submitted",
+        "simulatedReceiptReference": "SIM-MAY-001-36951b2a-78db-4384-9082-72cc5edd16c2",
+        "interviews": [
+          {
+            "id": "A-R1",
+            "round": 1
+          }
+        ]
+      },
+      {
+        "jobId": "MAY-002",
+        "stage": "simulated-submitted",
+        "simulatedReceiptReference": "SIM-MAY-002-be70388f-bfa5-4300-a5ea-52b6e157a92f",
+        "interviews": [
+          {
+            "id": "B-R1",
+            "round": 1
+          }
+        ]
+      },
+      {
+        "jobId": "MAY-003",
+        "stage": "shortlist",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-004",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-005",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-006",
+        "stage": "confirm",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-007",
+        "stage": "shortlist",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-008",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-009",
+        "stage": "shortlist",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      },
+      {
+        "jobId": "MAY-010",
+        "stage": "exclude",
+        "simulatedReceiptReference": null,
+        "interviews": []
+      }
+    ],
+    "receipts": [
+      {
+        "id": "SIM-MAY-002-be70388f-bfa5-4300-a5ea-52b6e157a92f",
+        "jobId": "MAY-002",
+        "revision": "4624df4e196d65cc29e4fa6ccfda796315d1760eed19af3a8335bc5cfb39afb2",
+        "authorizationSource": "core://S4/T4",
+        "mode": "local-simulation-only",
+        "clock": "2026-11-20T09:00:00-08:00"
+      }
+    ]
+  }
+}

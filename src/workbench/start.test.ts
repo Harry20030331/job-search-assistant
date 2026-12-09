@@ -19,16 +19,16 @@ async function candidate(){const base=await temporary(),root=join(base,"candidat
 const post=(url:string,body:unknown,origin=new URL(url).origin)=>fetch(url,{method:"POST",headers:{"content-type":"application/json",origin},body:JSON.stringify(body)});
 test("welcome starts without selecting or writing candidate data; new setup is isolated and idempotent",async()=>{
  const root=await temporary();const s=await startWorkbench(root,{temporaryRoots:[]});servers.push(s);const base=new URL(s.address).origin;
- expect(await(await fetch(s.address)).text()).toContain("Create profile");expect(await readdir(root)).toEqual([]);
+ expect(await(await fetch(s.address)).text()).toContain('href="/new">Have a try');expect(await readdir(root)).toEqual([]);
  const legacy=await fetch(base+"/welcome",{redirect:"manual"});expect(legacy.status).toBe(302);expect(legacy.headers.get("location")).toBe("/");
- const setup=await(await fetch(base+"/")).text();expect(setup).not.toContain("Explore a fictional example");expect(setup.match(/href="\/example"/g)).toHaveLength(1);expect(setup).not.toContain("Continue a search");
- const example=await(await fetch(base+"/example")).text();expect(example).toContain("Refresh jobs");expect(example).not.toContain('href="/welcome"');expect(example).toContain('class="brand-mark"');
+ const setup=await(await fetch(base+"/new")).text();expect(setup).not.toContain("Explore a fictional example");expect(setup.match(/href="\/example"/g)).toHaveLength(1);expect(setup).not.toContain("Continue a search");
+ const example=await(await fetch(base+"/example")).text();expect(example).toContain("Profile &amp; Preferences");expect(example).toContain("walkthrough-profile.js");expect(example).not.toContain("/settings/accounts");expect(example).toContain("Alex Liu");expect(example).not.toContain('href="/welcome"');expect(example).toContain("Alderpoint Search");
  expect(await(await fetch(base+"/existing")).text()).toContain("Create profile");
  const input={requestId:randomUUID(),fullName:fields.fullName,email:fields.email,summary:fields.summary,skills:"Research",institution:"Example School",degree:"BS",company:"",title:"",directions:"Research",locations:"",preferences:"Remote roles",confirmed:true};
  expect((await post(base+"/api/start/new",input,"https://attacker.invalid")).status).toBe(403);
  const r=await post(base+"/api/start/new",input);expect(r.status).toBe(200);const result=await r.json();
  const repeat=await post(base+"/api/start/new",input);expect((await repeat.json()).url).toBe(result.url);
- const html=await(await fetch(result.url)).text();expect(html).toContain("Background & skills");expect(html).toContain('href="/settings/accounts"');
+ const html=await(await fetch(result.url)).text();expect(html).toContain("walkthrough-profile.js");expect(html).toContain('"personal":true');
  const selected=new URL(result.url).origin;
  for(const path of ["/status/us","/review","/interviews"]){expect((await fetch(selected+path)).status).toBe(200)}
  const saved=JSON.parse(await readFile(join(root,"data/profile/candidate.json"),"utf8"));
@@ -92,11 +92,11 @@ test("Try example restores editable Review and refresh controls in an isolated w
   const server = await startWorkbench(root);
   servers.push(server);
   const base = new URL(server.address).origin;
-  const status = await fetch(base + "/example");
+  const status = await fetch(base + "/example/status");
   expect(status.status).toBe(200);
   const selected = new URL(status.url).origin;
   const html = await status.text();
-  for (const company of ["Cedar Search", "Raincloud Systems", "Hudson AI", "Summit Platform", "Harbor Index"]) expect(html).toContain(company);
+  for (const company of ["Cedar Search", "Raincloud Systems", "Hudson AI", "Lattice Bay", "Signal Row"]) expect(html).toContain(company);
   expect(html).toContain('id="run-selected"');
   expect(html).not.toContain("Not matched yet");
   expect(html).not.toMatch(/href="https:\/\/example\.invalid/);
@@ -115,23 +115,18 @@ test("Try example restores editable Review and refresh controls in an isolated w
   expect(new URL((await fetch(base + "/example")).url).origin).toBe(selected);
   const prepare = await post(selected + "/api/tasks", { action: "prepare", mode: "demo", requestId: randomUUID(), jobIds: ["A1"] });
   expect(prepare.status).toBe(202);
-  expect((await prepare.json()).tasks[0].target).toMatchObject({ resumeCategory: "llm", resumeSha256: "bc0411efd98cf994a84c6cbc4b4664d3349bed60d714e8f5d84496d2f55c262a" });
+  expect((await prepare.json()).tasks[0].target).toMatchObject({ resumeCategory: "llm", resumeSha256: "74f64561efd2eacf88ef1fd8df7a3cd79f6be1fc26547d259a9a608f305c9426" });
   await expect.poll(async () => (await (await fetch(selected + "/api/tasks")).json()).tasks[0]?.state).toBe("needs_review");
   const review = await (await fetch(base + "/example/review")).text();
-  expect(review).toContain('class="long-answer question-answer"');
-  expect(review).toContain('class="short-answer"');
-  expect(review).toContain("Approve content");
-  expect(review).toContain('href="/demo/jobs/A1"');
+  expect(review).toContain("Review applications");
+  expect(review).toContain("Can you work in the Seattle office three days a week?");
+  expect(review).not.toContain("When could you start?");
   expect(review).not.toMatch(/href="https:\/\/example\.invalid/);
-  expect(review).toContain("Submit applications");
-  const item = JSON.parse(/const items=(.*?);const desiredStates=/.exec(review)![1]!)[0];
+  const item = JSON.parse(/id="walkthrough-data">(.*?)<\/script>/.exec(review)![1]!).drafts[0];
   const identity = { applicationId: item.applicationId, snapshotId: item.snapshotId };
   expect((await post(selected + "/api/review/content-approval", identity)).ok).toBe(false);
-  for (const [questionId, value, expectedRevision] of [["demo-motivation", "Fictional review answer", 0], ["demo-start", "June 2027", 1]]) {
-    expect((await post(selected + "/api/review/text", { ...identity, questionId, value, expectedRevision })).status).toBe(200);
-  }
-  expect(await (await fetch(selected + "/review")).text()).toContain("Fictional review answer");
-  expect((await post(selected + "/api/review/content-approval", { ...identity, expectedDesiredRevision: 2 })).status).toBe(200);
+  expect((await post(selected + "/api/review/answer", { ...identity, questionId:"office-schedule", optionId:"yes", expectedRevision:0 })).ok).toBe(true);
+  expect((await post(selected + "/api/review/content-approval", { ...identity, expectedDesiredRevision:1 })).ok).toBe(true);
   const approved = await (await fetch(selected + "/api/tasks")).json();
   expect(approved.approvals).toHaveLength(1);
   expect(approved.tasks).toHaveLength(1);
@@ -140,14 +135,23 @@ test("Try example restores editable Review and refresh controls in an isolated w
   expect((await (await fetch(selected + "/api/tasks")).json()).tasks).toHaveLength(1);
   expect((await post(selected + "/api/tasks", { action: "submit", mode: "demo", requestId: randomUUID(), selections: approved.approvals })).status).toBe(202);
   await expect.poll(async () => (await (await fetch(selected + "/api/tasks")).json()).tasks.find((t: {action:string}) => t.action === "submit")?.state).toBe("demo_complete");
-  expect(await (await fetch(base + "/")).text()).toContain("Create profile");
+  const submittedPage = await (await fetch(selected + "/status/us")).text();
+  const target = JSON.parse(/data-demo-interview="([^"]+)"/.exec(submittedPage)![1]!.replaceAll("&quot;", '"'));
+  const linked = await post(selected + "/api/demo/interviews", target);
+  expect(linked.ok).toBe(true);
+  const { interviewId } = await linked.json();
+  const round = selected + "/interviews?interview=" + encodeURIComponent(interviewId);
+  expect(await (await fetch(round + "&view=preparation")).text()).toContain("60-minute plan");
+  expect(await (await fetch(round + "&view=practice")).text()).toContain("How would you catch a citation regression");
+  expect(await (await fetch(selected + "/api/interview/requests")).json()).toEqual([]);
+  expect(await (await fetch(base + "/")).text()).toContain('href="/new">Have a try');
   expect(await readdir(root)).toEqual([]);
 });
 
 test("a confirmed single-user workspace reopens directly on Status after restart; examples never replace it",async()=>{
  const root=await temporary();let server=await startWorkbench(root,{temporaryRoots:[]});servers.push(server);
  const base=new URL(server.address).origin;
- expect(await(await fetch(server.address)).text()).toContain("Create profile");
+ expect(await(await fetch(server.address)).text()).toContain('href="/new">Have a try');
  expect(await readdir(root)).toEqual([]);
  const input={requestId:randomUUID(),fullName:"Fictional Persistent User",email:"persistent@fictional.invalid",summary:fields.summary,skills:"Research",institution:"Example School",degree:"BS",company:"",title:"",directions:"Research",locations:"",preferences:"Remote roles",confirmed:true};
  const initial=await(await post(base+"/api/start/new",input)).json();expect(new URL(initial.url).pathname).toBe("/profile");
@@ -223,14 +227,16 @@ test("a real-layout session keeps exact turns, writes only the cited preference 
 });
 
 
-test("connected example exposes manual refresh without starting automatic research", async () => {
+test("Try example uses the prefilled profile and fixed shortlist even when the host has a chat", async () => {
   const root = await temporary();
   const server = await startWorkbench(root, { chat: { version: 1, threadId: randomUUID(), executable: "never-execute-fictional-test" } });
   servers.push(server);
   const status = await fetch(new URL("/example", server.address));
   const selected = new URL(status.url).origin;
   const refresh = await (await fetch(selected + "/api/search/refresh")).json();
-  expect(refresh).toMatchObject({ manualEnabled: true, connected: true, automaticEnabled: false, inProgress: false, lastUpdatedAt: null, latest: null });
+  expect(new URL(status.url).pathname).toBe("/profile");
+  expect((await post(selected + "/api/search", {})).status).toBe(409);
+  expect(refresh).toMatchObject({ manualEnabled: false, connected: false, automaticEnabled: false, inProgress: false, lastUpdatedAt: null, latest: null });
   expect((await (await fetch(selected + "/api/tasks")).json()).tasks).toEqual([]);
   expect(await readdir(root)).toEqual([]);
 });

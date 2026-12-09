@@ -1,0 +1,97 @@
+#prism-warm {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 3% 85%, #f2e1d4 0, transparent 48%),
+              radial-gradient(ellipse at 96% 8%, #ece6e2 0, transparent 46%), #faf5ee;
+}
+
+#prism-warm > i {
+  position: absolute;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  animation: amber-float var(--period) -2.2s ease-in-out infinite;
+}
+#prism-warm > i:first-child {
+  --diameter: max(58vw, 58vh);
+  --period: 19s;
+  --dx: 1.5vw;
+  --dy: -2vh;
+  left: calc(var(--diameter) * -.54);
+  bottom: calc(var(--diameter) * -.49);
+}
+#prism-warm > i:nth-child(n+2) {
+  --diameter: max(48vw, 45vh);
+  --period: 22s;
+  --dx: -1.6vw;
+  --dy: 2.7vh;
+  right: calc(var(--diameter) * -.48);
+  top: calc(var(--diameter) * -.46);
+}
+#prism-warm > i:nth-child(-n+2) {
+  background:
+    radial-gradient(ellipse at 34% 4%, #fff9edb0, transparent 24%),
+    radial-gradient(ellipse at 69% 73%, #adbbbf42, transparent 41%),
+    radial-gradient(ellipse at 36% 83%, #e3ac8c55, transparent 42%),
+    radial-gradient(circle, transparent 51%, #ffead51c 58%, #c6b1ae42 65%, #ffefdaa8 69%, #ffffff55 70%);
+  box-shadow: inset 0 0 1px 1px #faf0e3ad;
+}
+#prism-warm > i::before,
+#prism-warm > i::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+}
+#prism-warm > i:nth-child(-n+2)::before {
+  background:conic-gradient(from -62deg, #e0ae8e, #f8d6b2 9%, #efd5c3 18%, #cdbdc7 24%,
+    #a9bec3 33%, #e4ded0 42%, #dca185 56%, #fbdbb6 67%, #eccec1 76%, #b7afc2 85%, #c5c8c5 94%, #e0ae8e);
+  mask-image:radial-gradient(closest-side,transparent 70%,#0001 79%,#0006 89%,#000b 95%,#0008 98%,transparent 100%);
+  animation: amber-film 21s -2.2s ease-in-out infinite alternate;
+}
+#prism-warm > i:nth-child(2)::before { animation-delay:-8.2s; }
+#prism-warm > i:nth-child(-n+2)::after {
+  background:conic-gradient(from -18deg, transparent 0deg, #fff9e3de 24deg, transparent 53deg 186deg, #fff8e6c9 218deg, transparent 249deg);
+  mask-image:radial-gradient(closest-side,transparent 95%, #000b 96.6%, transparent 98.3%);
+}
+/* A travelling highlight on the visible lower-left rim of the upper bubble. */
+#prism-warm > i:nth-child(3)::before {
+  background:conic-gradient(transparent 177deg, #d9b8ca33 186deg, #edbb988c 196deg,
+    #f2a66adb 207deg, #ffdcac 215deg, #fff3d5 219deg, #efc6a4d9 226deg,
+    #cbb8c36b 236deg, transparent 252deg);
+  mask-image:radial-gradient(closest-side, transparent 82%, #0003 87%, #000a 92%, #000 96%, #0008 98%, transparent 100%);
+  animation: amber-glint 12s -2.2s linear infinite;
+}
+@keyframes amber-glint {
+  0%, 17% { opacity:0; transform:rotate(31deg); }
+  22% { opacity:.38; transform:rotate(19deg); }
+  28% { opacity:.94; transform:rotate(0deg); }
+  33% { opacity:.68; transform:rotate(-14deg); }
+  38%, 100% { opacity:0; transform:rotate(-24deg); }
+}
+@keyframes amber-float {
+  0%,100% { transform:translate(0,0); }
+  50% { transform:translate(var(--dx),var(--dy)); }
+}
+@keyframes amber-film {
+  from { transform:rotate(-14deg); }
+  to { transform:rotate(24deg); }
+}
+@media (max-aspect-ratio:3/4) {
+  #prism-warm > i:first-child { --diameter:95vw; }
+  #prism-warm > i:nth-child(n+2) { --diameter:76vw; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #prism-warm *, #prism-warm *::before,
+  #prism-warm *::after { animation:none!important; }
+  #prism-warm > i:nth-child(3)::before { opacity:0; }
+}

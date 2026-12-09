@@ -7,7 +7,7 @@ const fail = (message) => { throw new Error(message); };
 const pass = (message) => console.log(`PASS ${message}`);
 const packageJson = JSON.parse(await readFile(join(project, "package.json"), "utf8"));
 const exact = (actual, wanted) => JSON.stringify(Object.keys(actual ?? {}).sort()) === JSON.stringify(wanted.sort());
-if (!exact(packageJson.dependencies, ["zod"])) fail("unexpected_runtime_dependency");
+if (!exact(packageJson.dependencies, ["zod", "pdfjs-dist"])) fail("unexpected_runtime_dependency");
 if (!exact(packageJson.devDependencies, ["@types/node", "tsx", "typescript", "vitest"])) fail("unexpected_development_dependency");
 pass("dependency surface is minimal");
 
@@ -22,7 +22,7 @@ const required = [
 for (const path of required) await access(join(project, path)).catch(() => fail(`required_file_missing:${path}`));
 pass("active contracts and skills exist without private runtime or archive files");
 
-for (const path of ["AGENTS.md", "README.md", "docs/architecture.md", "skills/submission/SKILL.md"]) {
+for (const path of ["AGENTS.md", "CONTEXT.md", "docs/architecture.md", "skills/submission/SKILL.md"]) {
   const content = await readFile(join(project, path), "utf8");
   if (!content.includes("docs/workflow-contract.md")) fail(`workflow_contract_reference_missing:${path}`);
 }
@@ -96,6 +96,8 @@ const projectFiles = [
 const forbiddenSegments = /(^|[/.-])(extension|native-host|scanner|formmodel|reconciler|batch|retry|replay)([/.-]|$)/i;
 for (const file of projectFiles) {
   const local = relative(project, file);
+  // These two research files replay saved checkpoint data for the memory benchmark.
+  if (["src/memoryStudy/replay.ts", "src/memoryStudy/replay.test.ts"].includes(local.split("\\").join("/"))) continue;
   if (forbiddenSegments.test(local)) fail(`forbidden_runtime_path:${local}`);
 }
 for (const file of (await walk(join(project, "src"))).filter((path) => path.endsWith(".ts"))) {

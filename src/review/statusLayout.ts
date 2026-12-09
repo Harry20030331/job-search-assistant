@@ -40,7 +40,7 @@ body.status-workspace .status-table th{background:#f8fafb;border-top:1px solid #
 body.status-workspace .status-table th:first-child{width:38px;padding-left:14px}
 body.status-workspace .status-table th:nth-child(2){width:42px}
 body.status-workspace .status-table th:nth-child(3){width:24%}
-body.status-workspace .status-table th:nth-child(5){width:130px}
+body.status-workspace .status-table th:nth-child(5){width:10.5rem}
 body.status-workspace .status-table th:nth-child(6){width:116px}
 body.status-workspace .status-table th:last-child{width:70px}
 body.status-workspace .status-table td{padding:20px 12px;border-bottom:1px solid #eef1f4;vertical-align:middle}

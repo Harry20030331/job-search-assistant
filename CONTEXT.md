@@ -1,10 +1,10 @@
 # Applications Domain Context
 
-This file is the shared vocabulary for `applications/`. Operational requirements live in `docs/workflow-contract.md`; the ADRs explain why the system has this shape.
+Terms used by the [application workflow](docs/workflow-contract.md).
 
 ## Application
 
-One candidate-to-role attempt in exactly one regional pipeline. The stored US schema recognizes one explicit category (`llm`, `robotics`, or `recommendation`) for backward compatibility, but active strategy permits new Applications only for `llm` or `recommendation`. Historical China outreach records have their own vocabulary and lifecycle; China recruiting is inactive and is never translated into US Application state.
+One candidate’s attempt to obtain one role. Job directions come from the candidate’s search preferences. Each prepared application binds to a specific approved resume. See [job directions and resume profiles](docs/job-directions.md).
 
 ## Batch
 
@@ -12,7 +12,7 @@ A bounded working set of Applications for one quiet execution window. A Batch co
 
 ## Canonical Input
 
-Local candidate facts, application rules, and approved-CV manifests that are authoritative for deterministic execution. For the US pipeline these are `data/candidate.json`, `data/preferences.md`, and `data/resumes.json`. The candidate profile file is a v3 descriptor: resolve its shared personal-fact sources and job-specific section through `npm run profile`; it is not a standalone flat data record. Canonical Input overrides ATS parsing and never includes passwords, OTPs, or raw email bodies.
+The selected workspace’s confirmed facts, search preferences, and approved resume manifest. The [candidate input guide](docs/candidate-inputs.md) describes how to resolve current and older layouts.
 
 ## Review Snapshot
 
@@ -40,4 +40,4 @@ Meaningful rework, failure, intervention, lost state, or uncertainty. A Friction
 
 ## Status Ledger
 
-The local, durable account of Application identity, lifecycle state, timestamps, evidence, and concise Friction. `data/opportunities.json` is its only canonical store; temporary drafts supply working answers and approval state. Persisted ledger data is recovery input, never proof of current live ATS state.
+The local, durable account of Application identity, lifecycle state, timestamps, evidence, and concise Friction. The selected workspace’s [opportunity record](docs/structure.md) holds this state; temporary drafts supply working answers and approval state. Persisted ledger data is recovery input, never proof of current live ATS state.

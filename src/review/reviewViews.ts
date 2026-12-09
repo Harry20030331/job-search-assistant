@@ -76,8 +76,8 @@ function applicationEvidence(item: ReviewItem): string {
   return `<p class="meta">CV: ${escapeHtml(item.cv.filename)} · ${item.cv.verified ? "Verified" : "Not verified"}</p>`;
 }
 
-function unresolvedQuestionRows(item: ReviewItem): string {
-  return item.questions.map((question) => {
+function questionRows(item: ReviewItem, questions: ReviewItem["questions"]): string {
+  return questions.map((question) => {
     const hint = question.required ? "" : '<div class="question-hint">Optional · You can leave this blank.</div>';
     if (question.options) return `<section class="review-item question" tabindex="-1" data-required="${question.required}" data-answered="${Boolean(question.options ? question.selectedOptionId : (question.draftAnswer?.trim() || question.resolution))}">${questionChoices(item, question)}${hint}</section>`;
     const value = question.draftAnswer ?? question.resolution ?? "";
@@ -89,17 +89,21 @@ function unresolvedQuestionRows(item: ReviewItem): string {
   }).join("");
 }
 
-function reviewCard(item: ReviewItem, selected: boolean, readOnly = false, workflowState?: StatusViewStatus): string {
+function reviewCard(item: ReviewItem, readOnly = false, workflowState?: StatusViewStatus): string {
   const missing = item.questions.some((question) => question.required && !(question.options ? question.selectedOptionId : (question.draftAnswer?.trim() || question.resolution)));
   const reason = missing ? "Complete the required answers to approve." : "";
   const href = safeHref(item.applicationUrl ?? item.officialUrl);
-  const decisions = generatedAnswerRows(item) + unresolvedQuestionRows(item);
-  return `<article class="detail" data-detail="${escapeHtml(item.applicationId)}" ${selected ? "" : "hidden"}>
-    <header class="detail-head"><div><div class="category">${categoryLabel(item.category)}</div><h1>${escapeHtml(item.title)}</h1><p>${escapeHtml(item.company)}</p></div><div class="detail-actions"><a class="application-link" href="${href}" target="_blank" rel="noopener noreferrer">Open application ↗</a>${!readOnly ? `<div class="decision-dock"><button class="approve" data-action="approve" ${missing ? "disabled" : ""}>Approve content</button><span class="approval-reason meta" role="status">${reason}</span></div>` : `<div class="decision-dock"><span class="approved-status" role="status">${workflowState === "submitting" ? "Submitting…" : workflowState === "submission_failed" ? "Submission failed" : "Reviewed"}</span><button ${workflowState === "submitting" ? "disabled" : ""} class="reopen-content" data-id="${escapeHtml(item.applicationId)}" data-snapshot="${escapeHtml(item.snapshotId)}">Edit answers</button></div>`}${!readOnly ? '<div class="save-status" role="status" aria-live="polite"></div>' : ""}</div></header>
-    ${item.reviewStage === "questions" ? "" : applicationEvidence(item)}
+  const answered = item.questions.filter(q => q.options ? q.selectedOptionId : q.draftAnswer?.trim() || q.resolution);
+  const unanswered = item.questions.filter(q => !answered.includes(q));
+  const previous = answered.length
+    ? `<details class="review-source"><summary>Answered questions (${answered.length})</summary>${questionRows(item, answered)}</details>` : "";
+  const decisions = questionRows(item, unanswered) + generatedAnswerRows(item) + previous;
+  const initials = item.company.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("");
+  return `<article class="detail" data-detail="${escapeHtml(item.applicationId)}" id="draft-${escapeHtml(item.applicationId)}">
+    <header class="draft-company"><span class="company-mark" aria-hidden="true">${escapeHtml(initials)}</span><strong>${escapeHtml(item.company)}</strong><span class="role-caption">${escapeHtml(item.title)}</span></header>
     <div class="judgments">${readOnly ? '<fieldset class="approved-contents" disabled>' : ""}${decisions || '<p class="meta">No additional decisions needed.</p>'}${readOnly ? "</fieldset>" : ""}</div>
-
-
+    <details class="review-source"><summary>Application details</summary><span class="category">${categoryLabel(item.category)}</span>${item.reviewStage === "questions" ? "" : applicationEvidence(item)} <a class="application-link" href="${href}" target="_blank" rel="noopener noreferrer">Open application ↗</a></details>
+    <footer class="detail-actions">${!readOnly ? `<div class="decision-dock"><button class="approve" data-action="approve" ${missing ? "disabled" : ""}>Approve content</button><span class="approval-reason meta" role="status">${reason}</span></div>` : `<div class="decision-dock"><span class="approved-status" role="status">${workflowState === "submitting" ? "Submitting…" : workflowState === "submission_failed" ? "Submission failed" : "Reviewed"}</span><button ${workflowState === "submitting" ? "disabled" : ""} class="reopen-content" data-id="${escapeHtml(item.applicationId)}" data-snapshot="${escapeHtml(item.snapshotId)}">Edit answers</button></div>`}${!readOnly ? '<div class="save-status" role="status" aria-live="polite"></div>' : ""}</footer>
   </article>`;
 }
 
@@ -115,14 +119,33 @@ export function renderReviewPage(batch: ReviewBatch, selectedId?: string, submit
     .sort((a, b) => (positions.get(a.applicationId) ?? Number.MAX_SAFE_INTEGER) - (positions.get(b.applicationId) ?? Number.MAX_SAFE_INTEGER));
   const explicitSelection = visible.find((item) => item.applicationId === selectedId);
   const selected = explicitSelection?.applicationId ?? visible.find(item => pending.includes(item) || collecting.includes(item))?.applicationId ?? visible[0]?.applicationId;
-  const details = selected
-    ? visible.map((item) => reviewCard(item, item.applicationId === selected, reviewed.includes(item), workflowStates.get(item.applicationId))).join("")
-    : `<section class="review-complete" aria-labelledby="review-complete-title"><h1 id="review-complete-title">No applications pending review</h1><p>View application progress in Status.</p><a href="/status">View application status <span aria-hidden="true">↗</span></a></section>`;
-  const queueRows = (items: ReviewItem[]) => items.map((item) => `<button class="queue-item" data-application="${escapeHtml(item.applicationId)}" aria-pressed="${item.applicationId === selected}"><span class="queue-copy"><strong>${escapeHtml(item.company)}</strong><span class="queue-role">${escapeHtml(item.title)}</span><small>${escapeHtml(item.location)}</small>${reviewed.includes(item) ? `<span class="review-label">${workflowStates.get(item.applicationId) === "submitting" ? "Submitting…" : workflowStates.get(item.applicationId) === "submission_failed" ? "Submission failed" : "Reviewed"}</span>` : ""}</span></button>`).join("");
-  const body = visible.length
-    ? `<main id="workspace-main" tabindex="-1" class="review-layout">${statusContext("in_review", "Review")}<aside class="queue" aria-label="Applications to review"><div class="queue-heading">Review <span>${visible.length}</span></div><label class="queue-picker-label" for="application-picker">Application</label><select class="queue-picker" id="application-picker">${visible.map(item => `<option value="${escapeHtml(item.applicationId)}" ${item.applicationId === selected ? "selected" : ""}>${escapeHtml(item.company)} — ${escapeHtml(item.title)}${reviewed.includes(item) ? " · Reviewed" : ""}</option>`).join("")}</select><div class="queue-list">${queueRows(visible)}</div></aside><div class="detail-wrap">${details}</div></main>`
-    : `<main id="workspace-main" tabindex="-1" class="review-empty-layout">${statusContext("in_review", "Review")}${details}</main>`;
-  const styles = reviewStyles;
+  const ready = visible.filter(item => reviewed.includes(item));
+  const drafts = visible.filter(item => !reviewed.includes(item));
+  const card = (item: ReviewItem) => reviewCard(item, reviewed.includes(item), workflowStates.get(item.applicationId));
+  const picker = `<details class="review-jump"${visible.length < 2 ? " hidden" : ""}><summary>Jump to application</summary><label for="application-picker">Application</label><select class="queue-picker" id="application-picker">${visible.map(item => `<option data-application="${escapeHtml(item.applicationId)}" value="${escapeHtml(item.applicationId)}" ${item.applicationId === selected ? "selected" : ""}>${escapeHtml(item.company)} — ${escapeHtml(item.title)}</option>`).join("")}</select></details>`;
+  const body = `<main id="workspace-main" tabindex="-1" class="review-page personal-review">
+    <a class="review-back" href="/status/us?stage=in_review">← Applications</a><h1>Review applications</h1>
+    ${visible.length ? picker : '<p class="review-complete">No applications pending review</p>'}
+    <div class="review-items">${drafts.map(card).join("")}</div>
+    ${ready.length ? `<details class="filled-drafts" ${ready.some(item => item.applicationId === selectedId) ? "open" : ""}><summary>Ready to submit (${ready.length})</summary><div class="review-items">${ready.map(card).join("")}</div></details>` : ""}
+  </main>`;
+  const styles = reviewStyles + `
+.personal-review{padding:36px clamp(18px,4vw,60px) 72px;min-width:0}
+.personal-review>h1{font-size:26px;margin:8px 0 18px;letter-spacing:-.025em}
+.personal-review .review-back,.review-jump,.review-source,.filled-drafts{font-size:13px;color:var(--muted)}
+.personal-review summary{cursor:pointer;width:fit-content}
+.personal-review .queue-picker{display:block;min-height:36px;max-width:100%}
+.personal-review .review-items{display:grid;gap:12px;margin:14px 0}
+.personal-review .detail{padding:16px 20px;background:white;border:1px solid var(--line);border-radius:10px}
+.personal-review .draft-company{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.personal-review .company-mark{display:grid;place-items:center;background:#eeded1;color:#79503b;border-radius:6px;min-width:30px;height:30px;font-weight:600}
+.personal-review .role-caption{color:var(--muted);font-size:13px}
+.personal-review .judgments{margin:12px 0}.personal-review .review-item{margin:0;padding:10px 0;border:0}
+.personal-review .choice-list{display:flex;flex-wrap:wrap;gap:7px}
+.personal-review .choice-row{min-height:34px;padding:6px 11px;border-radius:7px}
+.personal-review .detail-actions{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
+.personal-review .detail-actions .decision-dock{width:auto}
+`;
   const items = JSON.stringify(visible.map((item) => ({ applicationId: item.applicationId, snapshotId: item.snapshotId, decision: collecting.includes(item) ? "questions" : item.decision.state }))).replaceAll("<", "\\u003c");
   const desiredStates = JSON.stringify(batch.applications.map((item) => [item.applicationId, {
     desiredRevision: item.desiredState?.revision ?? 0,
@@ -136,7 +159,7 @@ const updateApproval=(detail,state)=>{const approve=detail.querySelector('.appro
 const setPickerBusy=busy=>document.querySelectorAll('.queue-picker').forEach(picker=>picker.disabled=busy);
 const disabledStates=new Map();const setBusy=busy=>document.querySelectorAll('.queue-item,.approve,.choice-input,.short-answer,.long-answer').forEach(control=>{if(busy){disabledStates.set(control,control.disabled);control.disabled=true}else{control.disabled=disabledStates.get(control)??false;disabledStates.delete(control)}});
 document.querySelectorAll('.queue-picker').forEach(picker=>picker.addEventListener('change',()=>{if(!picker.disabled)location.href='/review?application='+encodeURIComponent(picker.value)}));
-document.querySelectorAll('[data-application]').forEach(button=>button.addEventListener('click',()=>{if(!button.disabled)location.href='/review?application='+encodeURIComponent(button.dataset.application)}));
+
 document.querySelectorAll('.approve').forEach(button=>button.addEventListener('click',async()=>{
  if(button.disabled)return;
  const detail=button.closest('.detail'),id=detail.dataset.detail,item=items.find(i=>i.applicationId===id),state=desiredStates.get(id),status=detail.querySelector('.save-status');
@@ -153,7 +176,20 @@ document.querySelectorAll('.approve').forEach(button=>button.addEventListener('c
 }));`;
   const choiceScript = `document.querySelectorAll('.choice-input').forEach(radio=>radio.addEventListener('change',async()=>{if(radio.disabled)return;const detail=radio.closest('.detail'),item=items.find(i=>i.applicationId===detail.dataset.detail),state=item&&desiredStates.get(item.applicationId),status=detail.querySelector('.save-status');if(!item||!state||!status)return;const questionId=radio.dataset.question,optionId=radio.value,previous=state.selectedOptions[questionId],controls=[...document.querySelectorAll('.choice-input,.queue-item,.approve,.short-answer,.long-answer')].map(c=>[c,c.disabled]);controls.forEach(([c])=>c.disabled=true);document.querySelectorAll('.queue-picker').forEach(picker=>picker.disabled=true);status.textContent='Saving…';let saved=false;try{const response=await fetch('/api/review/answer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({applicationId:item.applicationId,snapshotId:item.snapshotId,questionId,optionId,expectedRevision:state.desiredRevision})}),data=await response.json();if(!response.ok||data.applicationId!==item.applicationId||data.snapshotId!==item.snapshotId||data.questionId!==questionId||data.selectedOptionId!==optionId||!Number.isSafeInteger(data.desiredState?.revision)||data.desiredState.revision<1||data.desiredState.revision<state.desiredRevision||data.desiredState.syncState!=='pending')throw Error('Could not save');state.selectedOptions[questionId]=optionId;state.desiredRevision=data.desiredState.revision;state.syncState='pending';saved=true;status.textContent='Saved'}catch{status.textContent='Could not save. Previous choice restored.';detail.querySelectorAll('.choice-input').forEach(input=>{if(input.dataset.question===questionId)input.checked=input.value===previous})}finally{document.querySelectorAll('.queue-picker').forEach(picker=>picker.disabled=false);controls.forEach(([c,disabled])=>c.disabled=disabled);state.saveErrors??=new Set();if(saved)state.saveErrors.delete(questionId);else state.saveErrors.add(questionId);updateApproval(detail,state)}}));`;
   const completionStyles = `.review-empty-layout{display:grid;place-items:center;min-height:calc(100vh - 48px);padding:48px 24px}.review-complete{max-width:520px;text-align:center;padding-bottom:10vh}.review-complete h1{font-size:clamp(22px,3vw,30px);font-weight:500;line-height:1.4;margin:0 0 14px}.review-complete p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 28px}.review-complete a{display:inline-block;font-size:14px;text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0}.review-complete a:hover,.review-complete a:focus-visible{border-color:var(--ink)}`;
-  const textScript = `document.querySelectorAll('.short-answer,.question-answer,.generated-answer').forEach(input=>{
+  const textScript = `let textQueue=Promise.resolve(),pendingText=0;
+  const textLocks=new Map();
+  function lockReviewNavigation(){
+    if(pendingText++>0)return;
+    for(const control of document.querySelectorAll('.choice-input,.queue-item,.queue-picker,.approve')){
+      textLocks.set(control,control.disabled);control.disabled=true;
+    }
+  }
+  function unlockReviewNavigation(){
+    if(--pendingText)return;
+    for(const [control,disabled] of textLocks)control.disabled=disabled;
+    textLocks.clear();
+  }
+  document.querySelectorAll('.short-answer,.question-answer,.generated-answer').forEach(input=>{
     let savedValue=input.value;
     input.addEventListener('input',()=>{const detail=input.closest('.detail'),state=desiredStates.get(detail.dataset.detail);if(!state)return;state.dirtyInputs??=new Set();if(input.value===savedValue)state.dirtyInputs.delete(input);else state.dirtyInputs.add(input);updateApproval(detail,state)});
     input.addEventListener('keydown',event=>{if(event.key==='Enter'&&input.tagName==='INPUT'){event.preventDefault();input.blur()}});
@@ -161,14 +197,17 @@ document.querySelectorAll('.approve').forEach(button=>button.addEventListener('c
       if(input.disabled||input.value===savedValue)return;
       const detail=input.closest('.detail'),item=items.find(i=>i.applicationId===detail.dataset.detail),state=item&&desiredStates.get(item.applicationId),status=detail.querySelector('.save-status');
       if(!item||!state||!status)return;
-      const controls=[...document.querySelectorAll('.choice-input,.queue-item,.approve,.short-answer,.long-answer')].map(c=>[c,c.disabled]);controls.forEach(([c])=>c.disabled=true);
-      document.querySelectorAll('.queue-picker').forEach(picker=>picker.disabled=true);status.textContent='Saving…';let saved=false;
+      lockReviewNavigation();input.disabled=true;
+      status.textContent='Saving…';let saved=false;
+      const previous=textQueue;
+      let release;textQueue=new Promise(resolve=>release=resolve);
       try{
+        await previous;
         const generated=input.classList.contains('generated-answer');const response=await fetch(generated?'/api/review/generated-answer':'/api/review/text',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({applicationId:item.applicationId,snapshotId:item.snapshotId,...(generated?{answerIndex:Number(input.dataset.answerIndex)}:{questionId:input.dataset.question}),value:input.value,expectedRevision:state.desiredRevision})}),data=await response.json();
         if(!response.ok||data.applicationId!==item.applicationId||data.snapshotId!==item.snapshotId||(generated?data.answerIndex!==Number(input.dataset.answerIndex):data.questionId!==input.dataset.question)||typeof data.value!=='string'||!Number.isSafeInteger(data.desiredState?.revision)||data.desiredState.revision<1||data.desiredState.revision<state.desiredRevision||data.desiredState.syncState!=='pending')throw Error('Could not save');
         input.value=data.value;savedValue=data.value;state.desiredRevision=data.desiredState.revision;state.syncState='pending';if(!generated)state.missingText=data.missingText===true;saved=true;status.textContent='Saved';
       }catch{input.value=savedValue;status.textContent='Could not save. Previous answer restored.'}
-      finally{document.querySelectorAll('.queue-picker').forEach(picker=>picker.disabled=false);controls.forEach(([c,disabled])=>c.disabled=disabled);state.dirtyInputs?.delete(input);state.saveErrors??=new Set();const key=input.dataset.question??('answer:'+input.dataset.answerIndex);if(saved)state.saveErrors.delete(key);else state.saveErrors.add(key);updateApproval(detail,state);input.fitContent?.()}
+      finally{release();input.disabled=false;unlockReviewNavigation();state.dirtyInputs?.delete(input);state.saveErrors??=new Set();const key=input.dataset.question??('answer:'+input.dataset.answerIndex);if(saved)state.saveErrors.delete(key);else state.saveErrors.add(key);updateApproval(detail,state);input.fitContent?.()}
     });
   });`;
   const sizingScript = `document.querySelectorAll('textarea.long-answer').forEach(input=>{
@@ -176,7 +215,8 @@ document.querySelectorAll('.approve').forEach(button=>button.addEventListener('c
     input.fitContent=fit;input.addEventListener('input',fit);input.addEventListener('change',()=>setTimeout(fit,0));fit();
     if(typeof ResizeObserver!=='undefined'){let width=input.getBoundingClientRect().width;new ResizeObserver(()=>{const next=input.getBoundingClientRect().width;if(next!==width){width=next;fit()}}).observe(input)}
   });`;
-  return reviewShell(body, styles + completionStyles, script + choiceScript + textScript + sizingScript);
+  const focusDraft = explicitSelection ? "document.getElementById(" + JSON.stringify("draft-" + explicitSelection.applicationId).replaceAll("<", "\\u003c") + ")?.scrollIntoView();" : "";
+  return reviewShell(body, styles + completionStyles, script + choiceScript + textScript + sizingScript + focusDraft);
 }
 
 function marketSwitch(active: "us" | "china"): string {
@@ -189,12 +229,12 @@ const marketSwitchStyles = `.market-switch{display:flex;gap:8px;margin-bottom:28
 const statusFilterScript = `const statusFilters=document.querySelectorAll('[data-status-filter]'),statusRows=document.querySelectorAll('[data-status]'),statusCount=document.querySelector('[data-status-count]'),statusCountLabel=document.querySelector('[data-status-count-label]'),statusEmpty=document.querySelector('[data-status-empty]');statusFilters.forEach(filter=>filter.addEventListener('click',()=>{const selected=filter.dataset.statusFilter;let visible=0;statusRows.forEach(row=>{const show=selected==='all'||row.dataset.status===selected;row.hidden=!show;if(show){visible+=1;const link=row.querySelector('.row-link'),ordinal=String(visible).padStart(2,'0');if(link){link.textContent=ordinal+' ↗';link.setAttribute('aria-label',(link.getAttribute('aria-label')||'').replace(/^(Open (?:application|Boss job)) [0-9]+:/,'$1 '+ordinal+':'))}}});statusFilters.forEach(candidate=>candidate.setAttribute('aria-pressed',String(candidate===filter)));if(statusCount)statusCount.textContent=String(visible);if(statusCountLabel)statusCountLabel.textContent='shown';if(statusEmpty)statusEmpty.hidden=visible!==0;document.querySelectorAll('[data-stage-task]').forEach(link=>link.hidden=link.dataset.stageTask!==selected);const apply=document.getElementById('snapshot-apply');if(apply)apply.hidden=!['all','shortlisted'].includes(selected)}))`;
 
 const demoInterviewScript = `;document.querySelectorAll('[data-demo-interview]').forEach(button=>button.addEventListener('click',async()=>{
- if(button.disabled)return;const target=JSON.parse(button.dataset.demoInterview),message=button.parentElement.querySelector('[data-demo-message]');
+ if(button.disabled)return;const originalLabel=button.textContent,target=JSON.parse(button.dataset.demoInterview),message=button.parentElement.querySelector('[data-demo-message]');
  button.disabled=true;button.setAttribute('aria-busy','true');button.textContent='Moving…';message.textContent='';
  try{const response=await fetch('/api/demo/interviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(target)}),data=await response.json();
   if(!response.ok||data.jobId!==target.jobId||data.applicationId!==target.applicationId||typeof data.interviewId!=='string')throw Error(data.error==='runner_unavailable'?'Codex is disconnected. Restart the website from your project chat.':data.error==='task_already_active'?'Wait for the current interview request to finish, then try again.':data.error==='demo_interview_unavailable'?'This action is available for fictional demos only.':data.error==='demo_interview_changed'?'This rehearsal changed. Reload Status before trying again.':'Could not create the demo interview. Try again.');
   location.assign('/interviews?interview='+encodeURIComponent(data.interviewId)+'&view=preparation&filter=all');
- }catch(error){message.textContent=error.message;button.disabled=false;button.removeAttribute('aria-busy');button.textContent='Simulate interview'}
+ }catch(error){message.textContent=error.message;button.disabled=false;button.removeAttribute('aria-busy');button.textContent=originalLabel}
 }));`;
 
 function resumeTag(item: StatusViewItem, example = false): string {
@@ -210,7 +250,7 @@ function resumeTag(item: StatusViewItem, example = false): string {
 function companyInitial(company: string): string { return (company.trim().match(/[\p{L}\p{N}]/u)?.[0] ?? "?").toUpperCase(); }
 function companyTone(company: string): number { let hash = 0; for (const char of company) hash = (hash * 31 + char.codePointAt(0)!) >>> 0; return hash % 6; }
 
-export function renderUsStatusPage(applications: readonly StatusViewItem[], example = false, exampleReviewUrl?: string): string {
+export function renderUsStatusPage(applications: readonly StatusViewItem[], example = false, exampleReviewUrl?: string, walkthrough = false): string {
   const activeApplications = applications.filter((item) => item.status !== "closed");
   const lifecycle = ["Shortlisted", "In Review", "Submitted", "Interviewing", "Offer"] as const;
   const allFictional = activeApplications.length > 0 && activeApplications.every(item => /\(fictional\)$/i.test(item.company));
@@ -220,7 +260,12 @@ export function renderUsStatusPage(applications: readonly StatusViewItem[], exam
     const city = compactLocation(item.location);
     const ordinal = String(index + 1).padStart(2, "0");
 
-    return `<tr class="status-row" data-job="${escapeHtml(item.jobId)}" data-status="${statusGroup(item.status)}"><td class="row-selection-cell"><label class="row-selection">${example && !exampleReviewUrl && item.status === "shortlisted" ? `<input class="snapshot-select" type="checkbox" form="snapshot-apply" name="job" value="${escapeHtml(item.jobId)}" aria-label="Select ${escapeHtml(item.company)}">` : !example && item.status === "shortlisted" ? `<input class="job-select" type="checkbox" value="${escapeHtml(item.jobId)}" data-resume-ready="${Boolean(item.resumeProfile || (!item.resumeStale && item.resumeRecommendation?.status === "matched"))}" aria-label="Prepare ${escapeHtml(item.company)} — ${escapeHtml(item.title)}">` : ""}</label></td><td><a class="row-link" href="${href}"${target} aria-label="Open application ${ordinal}: ${escapeHtml(item.company)} — ${escapeHtml(item.title)}">${ordinal} ↗</a></td><td class="row-application"><div class="company-cell"><span class="company-avatar" data-tone="${companyTone(item.company)}" aria-hidden="true">${escapeHtml(companyInitial(item.company))}</span><div><div class="company-line">${escapeHtml(allFictional ? item.company.replace(/\s*\(fictional\)$/i, "") : item.company)}</div><div class="row-location">${escapeHtml(city)}</div></div></div></td><td class="row-role"><a class="role" href="${href}"${target}>${escapeHtml(item.title)}</a>${item.preparationNeedsRetry ? '<p class="preparation-retry">Apply again to prepare.</p>' : ""}${item.demoInterviewTarget ? `<div class="row-demo-actions"><button class="demo-interview-button" type="button" data-demo-interview="${escapeHtml(JSON.stringify(item.demoInterviewTarget))}" aria-label="Simulate interview for ${escapeHtml(item.company)} — ${escapeHtml(item.title)}">Simulate interview</button><p class="demo-interview-message" data-demo-message role="status" aria-live="polite"></p></div>` : ""}</td><td><span class="row-stage" data-stage="${statusGroup(item.status)}">${statusLabels[item.status]}</span></td><td class="row-resume">${resumeTag(item, example)}</td><td><time datetime="${escapeHtml(item.dateTime)}" aria-label="Updated ${escapeHtml(item.dateLabel)}">${escapeHtml(item.dateLabel)}</time></td></tr>`;
+    const stage = statusGroup(item.status);
+    const stageUrl = stage === "interviewing" ? item.interviewHref : stage === "in_review"
+      ? (example ? exampleReviewUrl : "/review" + (item.applicationId ? "?application=" + encodeURIComponent(item.applicationId) : "")) : undefined;
+    const stageCell = stageUrl ? `<a class="row-stage" data-stage="${stage}" href="${escapeHtml(stageUrl)}">${statusLabels[item.status]} ↗</a>`
+      : `<span class="row-stage" data-stage="${stage}">${statusLabels[item.status]}</span>`;
+    return `<tr class="status-row" data-job="${escapeHtml(item.jobId)}" data-status="${statusGroup(item.status)}"><td class="row-selection-cell"><label class="row-selection">${example && !exampleReviewUrl && item.status === "shortlisted" ? `<input class="snapshot-select" type="checkbox" form="snapshot-apply" name="job" value="${escapeHtml(item.jobId)}" aria-label="Select ${escapeHtml(item.company)}">` : !example && item.status === "shortlisted" ? `<input class="job-select" type="checkbox" value="${escapeHtml(item.jobId)}" data-resume-ready="${Boolean(item.resumeProfile || (!item.resumeStale && item.resumeRecommendation?.status === "matched"))}" aria-label="Prepare ${escapeHtml(item.company)} — ${escapeHtml(item.title)}">` : ""}</label></td><td><a class="row-link" href="${href}"${target} aria-label="Open application ${ordinal}: ${escapeHtml(item.company)} — ${escapeHtml(item.title)}">${ordinal} ↗</a></td><td class="row-application"><div class="company-cell"><span class="company-avatar" data-tone="${companyTone(item.company)}" aria-hidden="true">${escapeHtml(companyInitial(item.company))}</span><div><div class="company-line">${escapeHtml(allFictional ? item.company.replace(/\s*\(fictional\)$/i, "") : item.company)}</div><div class="row-location">${escapeHtml(city)}</div></div></div></td><td class="row-role"><a class="role" href="${href}"${target}>${escapeHtml(item.title)}</a>${item.status === "shortlisted" || item.resumeProfile ? resumeTag(item, example) : ""}${item.preparationNeedsRetry ? '<p class="preparation-retry">Apply again to prepare.</p>' : ""}${item.demoInterviewTarget ? `<div class="row-demo-actions"><button class="demo-interview-button" type="button" data-demo-interview="${escapeHtml(JSON.stringify(item.demoInterviewTarget))}" aria-label="${walkthrough ? "Interview preparation" : "Simulate interview"} for ${escapeHtml(item.company)} — ${escapeHtml(item.title)}">${walkthrough ? "Interview preparation ↗" : "Simulate interview"}</button><p class="demo-interview-message" data-demo-message role="status" aria-live="polite"></p></div>` : ""}</td><td>${stageCell}</td><td><time datetime="${escapeHtml(item.dateTime)}" aria-label="Updated ${escapeHtml(item.dateLabel)}">${escapeHtml(item.dateLabel)}</time></td></tr>`;
   }).join("");
   const lifecycleLabel = lifecycle.join(" → ");
   const count = (group: string) => activeApplications.filter(item => statusGroup(item.status) === group).length;
@@ -228,7 +273,7 @@ export function renderUsStatusPage(applications: readonly StatusViewItem[], exam
   const selectionScript = example ? `;const picks=[...document.querySelectorAll(".snapshot-select")],applyButton=document.querySelector(".snapshot-apply-button");function syncPicks(){if(applyButton){const n=picks.filter(p=>p.checked).length;applyButton.disabled=n===0;applyButton.textContent=n?"Apply ("+n+")":"Apply"}}picks.forEach(p=>p.addEventListener("change",syncPicks));window.addEventListener("pageshow",syncPicks);syncPicks();` : "";
   const reviewLink = example ? escapeHtml(exampleReviewUrl ?? "/example") : "/review";
   const interviewLink = example ? escapeHtml(activeApplications.find(i => i.status === "interviewing")?.interviewHref ?? "/example") : "/interviews?filter=upcoming&amp;view=preparation";
-  const body = `<main id="workspace-main" tabindex="-1" class="status-page"><header class="status-head"><div class="status-intro"><h1>Applications</h1>${allFictional ? '<span class="demo-badge" title="All companies in this workspace are fictional">Demo data</span>' : ""}</div><dl class="status-overview" aria-label="Application overview"><div><dt>Active opportunities</dt><dd>${activeApplications.length}</dd></div><div><dt>In review</dt><dd>${count("in_review") ? `<a class="overview-task-link" href="${reviewLink}" aria-label="Review ${count("in_review")} ${count("in_review") === 1 ? "application" : "applications"}">${count("in_review")}</a>` : "0"}</dd></div><div><dt>Interviewing</dt><dd>${count("interviewing") ? `<a class="overview-task-link" href="${interviewLink}" aria-label="Prepare ${count("interviewing")} ${count("interviewing") === 1 ? "interview" : "interviews"}">${count("interviewing")}</a>` : "0"}</dd></div></dl></header><section data-search-refresh-placeholder></section><section class="status-list" aria-label="Tracked applications"><div class="pipeline-heading"><h2>Your pipeline</h2><div class="total" aria-live="polite"><strong data-status-count>${activeApplications.length}</strong><span data-status-count-label>shown</span></div><div class="pipeline-actions">${apply}${count("in_review") ? `<a class="stage-task-link" data-stage-task="in_review" href="${reviewLink}" hidden>Review applications <span aria-hidden="true">↗</span></a>` : ""}${count("interviewing") ? `<a class="stage-task-link" data-stage-task="interviewing" href="${interviewLink}" hidden>Prepare interviews <span aria-hidden="true">↗</span></a>` : ""}</div></div><section class="lifecycle-guide" aria-label="Filter applications by status. Lifecycle: ${lifecycleLabel}"><div class="lifecycle-stages us-stages"><button class="status-filter" type="button" data-status-filter="all" aria-pressed="true">All<span class="tab-count">${activeApplications.length}</span></button>${lifecycle.map((status) => `<button class="status-filter" type="button" data-status-filter="${status.toLowerCase().replace(" ", "_")}" aria-pressed="false">${status}<span class="tab-count">${count(status.toLowerCase().replace(" ", "_"))}</span></button>`).join("")}</div></section><div class="status-table-scroll"><table class="status-table"><thead><tr><th aria-label="Selection"></th><th scope="col">#</th><th scope="col">Company · Location</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Resume</th><th scope="col">Date</th></tr></thead><tbody>${rows}</tbody></table></div><div class="empty filter-empty" data-status-empty hidden>No applications match this status.</div>${activeApplications.length ? "" : `<div class="empty">No active applications.</div>`}</section></main>`;
+  const body = `<main id="workspace-main" tabindex="-1" class="status-page"><header class="status-head"><div class="status-intro"><h1>Applications</h1></div><dl class="status-overview" aria-label="Application overview"><div><dt>Active opportunities</dt><dd>${activeApplications.length}</dd></div><div><dt>In review</dt><dd>${count("in_review") ? `<a class="overview-task-link" href="${reviewLink}" aria-label="Review ${count("in_review")} ${count("in_review") === 1 ? "application" : "applications"}">${count("in_review")}</a>` : "0"}</dd></div><div><dt>Interviewing</dt><dd>${count("interviewing") ? `<a class="overview-task-link" href="${interviewLink}" aria-label="Prepare ${count("interviewing")} ${count("interviewing") === 1 ? "interview" : "interviews"}">${count("interviewing")}</a>` : "0"}</dd></div></dl></header><div class="status-toolbar"><section data-search-refresh-placeholder></section>${apply}<div data-apply-slot></div></div><section class="status-list" aria-label="Tracked applications"><div class="pipeline-heading"><h2>Your pipeline</h2><div class="total" aria-live="polite"><strong data-status-count>${activeApplications.length}</strong><span data-status-count-label>shown</span></div><div class="pipeline-actions">${count("in_review") ? `<a class="stage-task-link" data-stage-task="in_review" href="${reviewLink}" hidden>Review applications <span aria-hidden="true">↗</span></a>` : ""}${count("interviewing") ? `<a class="stage-task-link" data-stage-task="interviewing" href="${interviewLink}" hidden>Prepare interviews <span aria-hidden="true">↗</span></a>` : ""}</div></div><section class="lifecycle-guide" aria-label="Filter applications by status. Lifecycle: ${lifecycleLabel}"><div class="lifecycle-stages us-stages"><button class="status-filter" type="button" data-status-filter="all" aria-pressed="true">All<span class="tab-count">${activeApplications.length}</span></button>${lifecycle.map((status) => `<button class="status-filter" type="button" data-status-filter="${status.toLowerCase().replace(" ", "_")}" aria-pressed="false">${status}<span class="tab-count">${count(status.toLowerCase().replace(" ", "_"))}</span></button>`).join("")}</div></section><div class="status-table-scroll"><table class="status-table"><thead><tr><th aria-label="Selection"></th><th scope="col">#</th><th scope="col">Company · Location</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Date</th></tr></thead><tbody>${rows}</tbody></table></div><div class="empty filter-empty" data-status-empty hidden>No applications match this status.</div>${activeApplications.length ? "" : `<div class="empty">No active applications.</div>`}</section></main>`;
   return shell("Status", "status", body, `${marketSwitchStyles}${statusStyles}${statusLayout}${example ? ".snapshot-apply-button{font:600 14px/1.4 var(--font);padding:8px 18px;border:0;border-radius:7px;background:#202326;color:#fff;cursor:pointer}.snapshot-apply-button:disabled{background:#e5e8ec;color:#5d6670;cursor:default}.snapshot-select{width:17px;height:17px;accent-color:#202326}" : ""}`, statusFilterScript + demoInterviewScript + `;const savedStage=new URLSearchParams(location.search).get('stage');if(savedStage)[...statusFilters].find(button=>button.dataset.statusFilter===savedStage)?.click();` + selectionScript, example).replace("<body>", '<body class="status-workspace">');
 }
 

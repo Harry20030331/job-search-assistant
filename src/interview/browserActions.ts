@@ -17,6 +17,14 @@ export const interviewBrowserScript = String.raw`
       const response = await fetch('/api/interviews/state', {credentials:'same-origin'});
       if (!response.ok) return;
       const state = await response.json(); token = state.csrf;
+      try{
+        const key='careeros:interview-rounds';
+        const previous=JSON.parse(sessionStorage.getItem(key));
+        const active=state.rounds.filter(round=>!round.cancelled);
+        const added=previous && active.find(round=>!previous.includes(round.id));
+        if(added)window.careerNotice?.('Interview invitation · '+added.company);
+        sessionStorage.setItem(key,JSON.stringify(active.map(round=>round.id)));
+      }catch{}
       const nextNotices = JSON.stringify(state.notifications);
       if (notices && noticeSignature !== nextNotices) {
         noticeSignature = nextNotices;

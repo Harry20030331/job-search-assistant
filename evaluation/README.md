@@ -1,19 +1,36 @@
-# Evaluation
+# Memory evaluation
 
 ![Evaluation workflow](../docs/eval-workflow-v2.png)
 
-*Evaluation protocol. For each of 7 candidates' multi-session job-search traces, the history before each of 5 checkpoints is turned into memory by one of four strategies (Core, Summary, Raw trace, Dreaming). A Codex actor answers the checkpoint turn with that memory, and an LLM judge grades it pass/fail (3 runs each).*
+At each checkpoint, four strategies use the same prior conversation history. An actor screens jobs, drafts an application, or prepares for an interview. The evaluator freezes the first task result and a separate judge grades it against the checkpoint rubric.
 
-The Chinese team handoff is maintained in [docs/erica-evaluation-handoff.md](../docs/erica-evaluation-handoff.md).
+## Evaluate Maya
 
-- `cases/<case-id>/data/`: authored fictional seeds.
-- `runs/<case-id>/<run-id>/data/`: isolated working data.
-- `runs/<case-id>/<run-id>/results/`: captures, scores and evidence.
-- `job-pool/`: pinned shared listing assets and provenance.
-- `tools/`: import, authoring, policy and validation helpers.
+`npm run maya` runs all 47 scripted turns with Dreaming and grades the first response at each of Maya’s five checkpoints. If TypeSafe is unconfigured, it automatically follows the same path as `npm run maya:judge`. Both commands use your signed-in Codex CLI and consume model quota.
 
-Use `npm run memory:eval -- list` or `npm run memory:eval -- run --case noah --run-id teammate-001 --strategy source-linked-preferences`. The default actor transport is a real-chat file bridge, not unattended dispatch.
+`npm run maya:judge` grades the [bundled Dreaming trajectory](evidence/maya-dreaming/) on a fresh checkout. If you have local recordings, it prefers the team's original `evaluation/runs/maya/core-auto-001/` when present, then the latest completed local Maya run for the current case revision. The bundled trajectory was recorded separately from the [published comparison](case-analysis/MAYA-P4.md#7-evidence). Each grading attempt writes to its own directory under `evaluation/runs/maya/`.
 
-Baselines, the unattended Codex actor, checkpoint comparisons and the report are described in [docs/hannah-eval-memory-comparison.md](../docs/hannah-eval-memory-comparison.md).
+| Output | Contents |
+| --- | --- |
+| `trajectory.md` | All 12 sessions with Maya’s requests, the agent’s recorded replies, and saved actions. |
+| `score.md` | The five checkpoint verdicts, explanations, and links to the evidence. |
+| `scores/report.json` | Machine-readable judgments, actor usage and environment-validity status. |
 
-Results: [runs/report-shortlist.md](runs/report-shortlist.md) (main result, 7 cases; case selection in `runs/_shortlist/case-review.json`) and [runs/comparison-report.md](runs/comparison-report.md) (all 10 authored cases).
+## Reproduce the full comparison
+
+From the repository root, record one complete reference history, then branch all four memory strategies from the same checkpoint snapshots. Choose a new reference run ID for a new history.
+
+```sh
+npm run memory:eval -- actor-check
+npm run memory:eval -- run --case maya --run-id maya-reference --strategy core-interaction --actor codex
+npm run memory:eval -- batch --reference evaluation/runs/maya/maya-reference --actor codex
+```
+
+The batch runs three repetitions per strategy. Other authored cases follow the same procedure using their case IDs. The [protocol](../docs/hannah-eval-memory-comparison.md) describes actor setup, evidence, judging, and retry behavior.
+
+| Location | Contents |
+| --- | --- |
+| [cases/](cases/) and [job-pool/](job-pool/) | Fictional candidate inputs, scripted sessions, checkpoint rubrics, and pinned job listings. |
+| [runs/_shortlist/](runs/_shortlist/) | Archived judge labels and case-selection records. |
+| `runs/<case>/<run-id>/` | Locally generated full runs. Working state lives in `data/`; frozen responses and scores live in `results/`. |
+| [Primary results](runs/report-shortlist.md) · [All ten cases](runs/comparison-report.md) · [Case analyses](case-analysis/README.md) | Reported results and explanations of individual successes and failures. |

@@ -55,7 +55,7 @@ test("queued tasks recheck the pinned PDF before an existing chat can claim them
 });
 test("the website displays matched resume tags and accepts a mixed-resume Apply request without a global key",async()=>{
  const f=await fixture();const server=await startReviewServer({...f.taskPaths,tasks:f.service,workspaceRoot:f.root,port:0});servers.push(server);
- const html=await(await fetch(server.address+"/status")).text();expect(html).toContain('<th scope="col">Resume</th>');expect(html).toContain('title="Matched by Jev">engineering</span>');expect(html).toContain('title="Matched by Jev">product</span>');expect(html).not.toContain('id="application-resume"');
+ const html=await(await fetch(server.address+"/status")).text();expect(html).not.toContain('<th scope="col">Resume</th>');expect(html).toContain('title="Matched by Jev">engineering</span>');expect(html).toContain('title="Matched by Jev">product</span>');expect(html).not.toContain('id="application-resume"');
  const response=await fetch(server.address+"/api/tasks",{method:"POST",headers:{origin:server.address,"content-type":"application/json"},body:JSON.stringify(f.command)});
  expect(response.status).toBe(202);expect((await response.json()).tasks.map((task:any)=>task.target.resumeCategory)).toEqual(["engineering","product"]);
 });

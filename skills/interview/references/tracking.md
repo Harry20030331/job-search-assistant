@@ -1,6 +1,6 @@
 # Shared application tracking and interview view
 
-Read [the workbench contract](../../../docs/interview-workbench.md) for payloads, revisions, ownership and preview commands. Use the selected candidate runtime, canonical profile and existing job/application IDs. This mode records local recruiting progress; it grants no calendar, material-generation or application-submission approval.
+Read [the workbench contract](../../../docs/interview/interview-workbench.md) for payloads, revisions, ownership and preview commands. Use the selected candidate runtime, canonical profile and existing job/application IDs. This mode records local recruiting progress; it grants no calendar, material-generation or application-submission approval.
 
 After actually verifying the account, message/thread, company, exact role and round association, construct a private `interview:track link` payload. Use its real source/reference/time, or `synthetic_test_script` for an explicitly fictional exercise. Do not use title/sender similarity alone as proof. Unknown time remains null and the round stays invited. A scheduled time is not a claim that Google Calendar was written.
 

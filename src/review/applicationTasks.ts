@@ -1,3 +1,4 @@
+import { walkthroughQuestions } from "../workbench/walkthroughCase.js";
 import { dataForTracker, filesInData } from "../storage/userWorkspace.js";
 import { matchingContext, type MatchingPaths } from "../matching/matching.js";
 import { runPreflight } from "../preflight.js";
@@ -30,7 +31,7 @@ const taskSchema = z.object({
 });
 const documentSchema = z.object({ version: z.literal(1), tasks: z.array(taskSchema) }).strict();
 export type ApplicationTask = z.infer<typeof taskSchema>;
-export interface TaskPaths { reviewPath: string; trackerPath: string; jobsPath: string; taskPath: string; matchingPaths?: MatchingPaths }
+export interface TaskPaths { walkthrough?: boolean; reviewPath: string; trackerPath: string; jobsPath: string; taskPath: string; matchingPaths?: MatchingPaths }
 export interface ChatTaskDispatcher { threadId: string; send(tasks: ApplicationTask[]): Promise<string> }
 export type TaskExecutor = (task: ApplicationTask, paths: TaskPaths, signal: AbortSignal) => Promise<string>;
 export function reviewContentHash(item: ReviewItem): string {
@@ -348,7 +349,7 @@ export const demoTaskExecutor: TaskExecutor = async (task, paths) => {
   let record = tracker.applications.find(a => a.jobId === job.jobId);
   if (!record) record = await createApplication(paths.trackerPath, {
     applicationId: `demo-${randomUUID()}`, jobId: job.jobId, company: job.company, title: job.title, location: job.location,
-    ats: "long-tail", jobUrl: job.officialUrl, applicationUrl: job.officialUrl, category: task.target.resumeCategory ?? job.category, cvFilename: "demo-resume.pdf"
+    ats: "long-tail", jobUrl: job.officialUrl, applicationUrl: job.officialUrl, category: task.target.resumeCategory ?? job.category, cvFilename: paths.walkthrough ? "Alex-Liu-Resume.pdf" : "demo-resume.pdf"
   });
   const existing = (await readReviewBatch(paths.reviewPath)).applications.find(i => i.applicationId === record!.applicationId);
   if (existing) return "Existing draft ready for review";
@@ -356,7 +357,7 @@ export const demoTaskExecutor: TaskExecutor = async (task, paths) => {
     applicationId: record.applicationId, snapshotId: `demo:${randomUUID()}`, company: record.company, title: record.title,
     location: record.location, ats: record.ats, officialUrl: record.jobUrl, applicationUrl: record.applicationUrl, category: record.category,
     cv: { filename: record.cvFilename, verified: false }, answers: [], consents: [],
-    questions: [{ id: "demo-motivation", prompt: "Why are you interested in this role? (Local rehearsal)", required: true },
+    questions: paths.walkthrough && paths.matchingPaths ? walkthroughQuestions(job.jobId, (await matchingContext(paths.matchingPaths)).policy?.relocationAnswer ?? "") : [{ id: "demo-motivation", prompt: "Why are you interested in this role? (Local rehearsal)", required: true },
       { id: "demo-start", prompt: "When could you start? (Local rehearsal)", required: true, inputType: "short-text" }],
     validationErrors: [], friction: ["Local rehearsal; employer form and resume have not been verified."],
     snapshotCurrent: false, reviewStage: "questions", preparedAt: new Date().toISOString(), decision: { state: "pending" }
